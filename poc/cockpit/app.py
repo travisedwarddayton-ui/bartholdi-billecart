@@ -324,12 +324,13 @@ class EventIn(BaseModel):
     capacity: int = Field(ge=1, le=10000)
     status: str = Field(pattern="^(in_preparation|confirmed|held|cancelled)$")
     invitation_count: int | None = Field(default=None, ge=0)
+    attended_count: int | None = Field(default=None, ge=0)
 
 
 @app.get("/api/events")
 def api_events(role: str = Depends(current_role)):
     return _guard(lambda: store.q(
-        "SELECT e.event_id, e.title, e.event_date, e.capacity, e.status, e.invited_by, e.invitation_count, p.name AS partner, p.partner_id, "
+        "SELECT e.event_id, e.title, e.event_date, e.capacity, e.status, e.invited_by, e.invitation_count, e.attended_count, p.name AS partner, p.partner_id, p.account_id, "
         "(SELECT count(*) FROM registration r WHERE r.event_id = e.event_id) AS registrations, "
         "(SELECT count(*) FROM registration r WHERE r.event_id = e.event_id AND r.attended) AS attended "
         "FROM event e JOIN partner p USING (partner_id) WHERE e.tenant=%s AND e.market=%s ORDER BY e.event_date", (TENANT, MARKET)))
@@ -339,11 +340,11 @@ def api_events(role: str = Depends(current_role)):
 def api_event_put(event_id: str, body: EventIn, role: str = Depends(current_role)):
     _operator(role)
     return _guard(lambda: store.q(
-        "INSERT INTO event (event_id, tenant, market, partner_id, title, event_date, capacity, status, invitation_count, entered_by) "
-        "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT (event_id) DO UPDATE SET partner_id=excluded.partner_id, title=excluded.title, "
+        "INSERT INTO event (event_id, tenant, market, partner_id, title, event_date, capacity, status, invitation_count, attended_count, entered_by) "
+        "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT (event_id) DO UPDATE SET partner_id=excluded.partner_id, title=excluded.title, "
         "event_date=excluded.event_date, capacity=excluded.capacity, status=excluded.status, invitation_count=excluded.invitation_count, "
-        "entered_by=excluded.entered_by, entered_at=now() RETURNING event_id, status",
-        (event_id, TENANT, MARKET, body.partner_id, body.title, body.event_date, body.capacity, body.status, body.invitation_count, role)))
+        "attended_count=excluded.attended_count, entered_by=excluded.entered_by, entered_at=now() RETURNING event_id, status",
+        (event_id, TENANT, MARKET, body.partner_id, body.title, body.event_date, body.capacity, body.status, body.invitation_count, body.attended_count, role)))
 
 
 class RegisterIn(BaseModel):
@@ -411,6 +412,86 @@ def api_action_put(action_id: str, body: ActionIn, role: str = Depends(current_r
         "ON CONFLICT (action_id) DO UPDATE SET title=excluded.title, geography=excluded.geography, account_ids=excluded.account_ids, partner_id=excluded.partner_id, "
         "status=excluded.status, entered_by=excluded.entered_by, entered_at=now() RETURNING action_id, status",
         (action_id, TENANT, MARKET, body.title, body.geography, body.account_ids, body.partner_id, body.status, role)))
+
+
+
+# ------------------------------------------------------------ day 90 read (FR25)
+@app.get("/api/club/read")
+def api_club_read(role: str = Depends(current_role)):
+    """The three figures of deck slide 11, each with its derivation. Counts only."""
+    def go():
+        by_partner = store.q(
+            "SELECT p.partner_id, p.name AS partner, p.account_id, count(DISTINCT e.event_id) AS events, "
+            "count(r.*) AS registrations, coalesce(sum(e.attended_count), 0) AS attended_reported "
+            "FROM partner p LEFT JOIN event e ON e.partner_id = p.partner_id AND e.status IN ('confirmed','held') "
+            "LEFT JOIN registration r ON r.event_id = e.event_id WHERE p.tenant=%s AND p.market=%s "
+            "GROUP BY p.partner_id, p.name, p.account_id ORDER BY registrations DESC, p.name", (TENANT, MARKET))
+        tot = store.one("SELECT count(*) AS registrations, count(*) FILTER (WHERE door='plus_one') AS via_plus_one FROM registration WHERE tenant=%s", (TENANT,))
+        att = store.one("SELECT coalesce(sum(attended_count),0) AS attended, count(*) FILTER (WHERE attended_count IS NOT NULL) AS events_reported, "
+                        "count(*) FILTER (WHERE status='held') AS events_held FROM event WHERE tenant=%s AND market=%s", (TENANT, MARKET))
+        nine = [a for a in lake("accounts_projection") if a.get("tenant") == TENANT and a.get("market") == MARKET and a.get("client_status")]
+        linked = {p["account_id"] for p in by_partner if p["account_id"]}
+        return {
+            "registrations": {"value": tot["registrations"], "how": "rows in registration for the tenant; each one a person who registered themself"},
+            "attendance": {"value": att["attended"], "events_reported": att["events_reported"], "events_held": att["events_held"],
+                           "how": "sum of the partners' own reported counts per held event; not derived from named people"},
+            "referral_effect": {"value": tot["via_plus_one"], "share": (round(tot["via_plus_one"] / tot["registrations"], 3) if tot["registrations"] else None),
+                                "how": "registrations whose door was a +1, divided by all registrations"},
+            "base": {"client_accounts": len(nine), "linked_to_a_partner": len(linked & {a["account_id"] for a in nine}),
+                     "how": "the deck's accounts are the client input rows; a partner is linked when its account_id points at one"},
+            "by_partner": by_partner,
+        }
+    return _guard(go)
+
+
+# ---------------------------------------------------------------- operations
+@app.get("/healthz")
+def healthz():
+    """For the monitor, unauthenticated by design: it says whether the parts are up, never what is in them."""
+    out = {"lakehouse": False, "store": False, "ingest": _last_ingest()}
+    try:
+        out["lakehouse"] = bool(lancedb.connect(LAKEHOUSE).open_table("accounts_projection"))
+    except Exception:
+        pass
+    try:
+        store.one("SELECT 1 AS ok")
+        out["store"] = True
+    except Exception:
+        pass
+    ok = out["lakehouse"] and out["store"] and not out["ingest"].get("late", True)
+    return JSONResponse(out, status_code=200 if ok else 503)
+
+
+@app.get("/api/export")
+def api_export(role: str = Depends(current_role)):
+    """QAW-019: everything the house owns, in open formats, on demand. Accounts, presence,
+    source facts, partners, events, actions as CSV inside one zip. Members are NOT in the
+    export by default: the person consented to the club, not to a spreadsheet; a member
+    export is a separate, logged, operator action when the house leaves (v0.3)."""
+    import csv, io, zipfile
+    _operator(role)
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        def add(name, rows):
+            if not rows:
+                z.writestr(name, "")
+                return
+            cols = list(rows[0].keys())
+            s = io.StringIO(); w = csv.DictWriter(s, fieldnames=cols); w.writeheader()
+            for r in rows:
+                w.writerow({k: (json.dumps(v, ensure_ascii=False, default=str) if isinstance(v, (list, dict)) else v) for k, v in r.items()})
+            z.writestr(name, s.getvalue())
+        add("accounts_projection.csv", [{k: v for k, v in a.items() if k != "vector"} for a in lake("accounts_projection") if a.get("tenant") == TENANT])
+        add("brand_presence.csv", [p for p in lake("brand_presence") if p.get("tenant") == TENANT])
+        add("source_facts.csv", [f for f in lake("source_facts") if f.get("tenant") == TENANT])
+        add("partners.csv", _guard(lambda: store.q("SELECT * FROM partner WHERE tenant=%s", (TENANT,))))
+        add("events.csv", _guard(lambda: store.q("SELECT * FROM event WHERE tenant=%s", (TENANT,))))
+        add("actions.csv", _guard(lambda: store.q("SELECT * FROM action WHERE tenant=%s", (TENANT,))))
+        add("community_potential.csv", _guard(lambda: store.q("SELECT * FROM community_potential WHERE tenant=%s", (TENANT,))))
+        z.writestr("README.txt", f"Billecart Lovers export, tenant {TENANT}, market {MARKET}, {datetime.now(timezone.utc).isoformat(timespec='seconds')}.\n"
+                   "Every source_facts row carries url, fetched_at and content_sha256. Members are not included; see the cockpit documentation.\n")
+    return Response(buf.getvalue(), media_type="application/zip",
+                    headers={"Content-Disposition": f'attachment; filename="billecart_lovers_{TENANT}_{MARKET}.zip"'})
 
 
 # ------------------------------------------------------------------------ page

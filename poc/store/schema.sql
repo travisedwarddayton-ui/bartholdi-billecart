@@ -29,8 +29,10 @@ CREATE TABLE IF NOT EXISTS event (
   status TEXT NOT NULL CHECK (status IN ('in_preparation','confirmed','held','cancelled')),
   invited_by TEXT NOT NULL DEFAULT 'partner' CHECK (invited_by = 'partner'),   -- FR18: the partner invites, always
   invitation_count INTEGER CHECK (invitation_count IS NULL OR invitation_count >= 0),
+  attended_count INTEGER CHECK (attended_count IS NULL OR attended_count >= 0),   -- the partner's own count, reported, never derived from names
   entered_by TEXT NOT NULL, entered_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE event ADD COLUMN IF NOT EXISTS attended_count INTEGER CHECK (attended_count IS NULL OR attended_count >= 0);
 
 -- a member is created ONLY by the register() function below; direct INSERT is revoked
 CREATE TABLE IF NOT EXISTS member (

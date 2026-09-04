@@ -17,7 +17,8 @@ what is open). Then, in order:
 | operational store | `poc/docker-compose.yml`, schema `poc/store/schema.sql` | container `billecart-store`, 127.0.0.1:55434 |
 | cockpit | `uvicorn poc.cockpit.app:app` (systemd user unit `billecart-cockpit`) | https://deathstar.tail944d3b.ts.net:8447 |
 | seed the club from the deck | `python -m poc.store.seed_deck_UK` (operator password from `pass`) | partners pending or excluded; events refused until a host is confirmed |
-| acceptance tests | `python -m pytest -q poc/tests` | 16 tests: design section 9 plus the club guardrails |
+| acceptance tests | `python -m pytest -q poc/tests` | 23 tests: all ten items of design section 9, the club guardrails, operations |
+| health | `python -m poc.ops.healthcheck` (hourly timer `billecart-health`) | `/healthz`; mails on state change through the Bridge |
 
 Python: `~/.venvs/billecart` (uv, 3.12). Design: `documents/DESIGN_poc_20260904.md`.
 Lakehouse tenant: `Billecart` in `/mnt/projects/Deathstar-Lakehouse`, created 2026-09-04 on
