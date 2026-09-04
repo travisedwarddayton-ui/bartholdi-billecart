@@ -208,7 +208,14 @@ def _last_ingest() -> dict:
     if not p.exists():
         return {}
     j = json.loads(p.read_text("utf-8"))
-    return {k: j.get(k) for k in ("run_id", "finished_at", "ok", "facts", "sources_enabled")}
+    out = {k: j.get(k) for k in ("run_id", "finished_at", "ok", "facts", "sources_enabled")}
+    try:
+        age = (datetime.now(timezone.utc) - datetime.fromisoformat(j["finished_at"])).total_seconds() / 3600
+        out["age_hours"] = round(age, 2)
+        out["late"] = age > 26  # the timer is daily; a run older than a day plus slack is a missed run
+    except Exception:
+        out["age_hours"], out["late"] = None, True
+    return out
 
 
 @app.get("/api/presence")

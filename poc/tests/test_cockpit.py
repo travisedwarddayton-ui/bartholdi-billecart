@@ -126,3 +126,10 @@ def test_resolve_accounts_is_deterministic():
     assert strip(a1["accounts"]) == strip(a2["accounts"])
     assert [p["presence_id"] for p in a1["presence"]] == [p["presence_id"] for p in a2["presence"]]
     assert len({a["account_id"] for a in a1["accounts"].values()}) == len(a1["accounts"])
+
+
+def test_summary_reports_ingest_freshness():
+    op = login(TestClient(A.app), "operator")
+    li = op.get("/api/summary").json()["last_ingest"]
+    assert "late" in li and "age_hours" in li
+    assert li["late"] is False, li  # an ingest ran today
