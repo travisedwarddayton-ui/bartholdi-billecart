@@ -232,9 +232,13 @@ def api_presence(request: Request, role: str = Depends(current_role)):
 
 @app.get("/api/facts/{account_id}")
 def api_facts(account_id: str, role: str = Depends(current_role)):
-    facts = [f for f in lake("source_facts") if f.get("account_name") and
-             any(f["fact_id"] == i for a in lake("accounts_projection") if a["account_id"] == account_id
-                 for i in (a.get("fact_ids") or []))]
+    # one account's fact ids first, then one pass over the facts: linear, not accounts x facts
+    wanted = set()
+    for a in lake("accounts_projection"):
+        if a["account_id"] == account_id:
+            wanted = set(a.get("fact_ids") or [])
+            break
+    facts = [f for f in lake("source_facts") if f["fact_id"] in wanted]
     for f in facts:
         try:
             f["extra"] = json.loads(f.get("extra") or "{}")
