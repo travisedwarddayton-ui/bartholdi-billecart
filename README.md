@@ -14,8 +14,10 @@ what is open). Then, in order:
 | non-functional, SEI QAW, verified | `tools/qaw.py [--write]` | `documents/QAW_20260904.md`, `Billecart.qaw_*` |
 | evidence into the tenant | `tools/lakehouse_load.py` | `Billecart.artifacts` |
 | ingest graph (LangGraph) | `python -m poc.ingest.run --market UK` | `Billecart.source_facts`, `accounts_projection`, `brand_presence`, `logs/ingest_*.json` |
+| operational store | `poc/docker-compose.yml`, schema `poc/store/schema.sql` | container `billecart-store`, 127.0.0.1:55434 |
 | cockpit | `uvicorn poc.cockpit.app:app` (systemd user unit `billecart-cockpit`) | https://deathstar.tail944d3b.ts.net:8447 |
-| acceptance tests | `python -m pytest -q poc/tests` | 9 tests, design section 9 |
+| seed the club from the deck | `python -m poc.store.seed_deck_UK` (operator password from `pass`) | partners pending or excluded; events refused until a host is confirmed |
+| acceptance tests | `python -m pytest -q poc/tests` | 16 tests: design section 9 plus the club guardrails |
 
 Python: `~/.venvs/billecart` (uv, 3.12). Design: `documents/DESIGN_poc_20260904.md`.
 Lakehouse tenant: `Billecart` in `/mnt/projects/Deathstar-Lakehouse`, created 2026-09-04 on

@@ -14,10 +14,10 @@ verification status with its basis, and overlays the benchmark brands. It is the
 "tableau de bord d'intelligence compte" of deck slide 6 made real, plus the
 benchmark toggle of E6, on the nine deck accounts plus whatever the connectors find.
 
-v0 does NOT include: events and partner directory (UC3, FR14 to FR17), registration
-and referral (UC4, FR18 to FR21), actions (FR24), the day 90 read (FR25). They are
-designed in section 8 so the schema does not have to change to add them (QAW-009,
-QAW-013), and they are v0.2. v0 does not include social reconnaissance (FR27,
+v0 did NOT include: events and partner directory (UC3, FR14 to FR17), registration
+and referral (UC4, FR18 to FR21), actions (FR24), the day 90 read (FR25). They were
+designed in section 8 and built as v0.2 the same evening (section 8.1). The day 90 read
+is the club summary's counts; attendance marking is still API only. v0 does not include social reconnaissance (FR27,
 QAW-016); it is a disabled source class and stays so until the decision exists.
 
 ## 2. Services (hard rule 8, microservice; rule 3, modularity)
@@ -234,7 +234,7 @@ is a connection string. No person table exists in v0 by construction (FR23, QAW-
 * Tenant and market are environment variables to both services; there is no
   Billecart specific code path.
 
-## 8. v0.2, designed now so the schema holds
+## 8. v0.2, designed now so the schema holds (BUILT the same evening, see 8.1)
 
 Partners, events, registrations and actions (UC3, UC4, UC5, UC7) go in the operational
 store as Postgres tables with the constraints the QAW demands:
@@ -257,6 +257,32 @@ CREATE TABLE action (action_id TEXT PRIMARY KEY, tenant TEXT, geography TEXT, ac
 Only a host partner with `independence_status='confirmed'` can be referenced by an
 event (trigger, FR15). Erasure (QAW-015) deletes the registration rows for a
 `person_ref`; every count is computed, never stored.
+
+### 8.1 As built (2026-09-04, later)
+
+`poc/store/schema.sql`, Postgres 17 in the `billecart-store` container bound to
+127.0.0.1:55434, role `billecart_app` for the cockpit. Differences from the sketch above,
+each forced by a test:
+
+* `member` replaces `person_ref`: a person who registers gives a name and a contact,
+  and that is the record the club needs to invite them. It is created ONLY by the
+  `register()` function (SECURITY DEFINER); the application role has no INSERT on
+  `member` or `registration`. The cockpit never returns member fields; the club
+  endpoints return counts and event or partner rows only.
+* `registration.door` records how the person came in (`event` or `plus_one`). Without
+  it, erasing a referrer nulled `referred_by` and orphaned the +1's registration
+  against the CHECK. Now the door survives erasure and names nobody.
+* `event.invited_by` is constrained to `'partner'` (FR18), not merely defaulted.
+* `community_potential` and sessions moved from SQLite into the same store, so there
+  is one operational store, not two.
+* The seed from the deck (`poc/store/seed_deck_UK.py`) loads nine partners as
+  `pending` or `excluded` and its four events were refused by the FR15 trigger, which
+  is the intended outcome: the deck's "Confirmé" cannot exist in the tool before an
+  operator confirms a host with a basis.
+* `/register?event=<id>` or `?ref=<member>` is the person's page, public and noindex.
+
+Tests: `poc/tests/test_club.py`, seven cases, each one trying to break a guardrail
+through the API and expecting the database to refuse.
 
 ## 9. Acceptance tests for v0 (what "done" means)
 

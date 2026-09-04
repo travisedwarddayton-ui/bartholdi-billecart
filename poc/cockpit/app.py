@@ -22,7 +22,6 @@ import json
 import os
 import pathlib
 import secrets
-import sqlite3
 import time
 from datetime import datetime, timezone
 
@@ -36,7 +35,6 @@ from starlette.middleware.base import BaseHTTPMiddleware
 POC = pathlib.Path(__file__).resolve().parent.parent
 STATIC = POC / "cockpit" / "static"
 LAKEHOUSE = os.environ.get("BILLECART_LAKEHOUSE", "/mnt/projects/Deathstar-Lakehouse/lance/Billecart")
-STATE_DB = pathlib.Path(os.environ.get("BILLECART_STATE_DB", str(POC / "cockpit" / "state.sqlite")))
 TENANT = os.environ.get("BILLECART_TENANT", "billecart")
 MARKET = os.environ.get("BILLECART_MARKET", "UK")
 HOUSE = json.loads((POC / "registry" / "brands.json").read_text("utf-8"))["house"]
@@ -54,17 +52,11 @@ COOKIE_SECURE = os.environ.get("BILLECART_COOKIE_SECURE", "1") != "0"
 
 
 # ------------------------------------------------------------ operational store
-def db() -> sqlite3.Connection:
-    STATE_DB.parent.mkdir(parents=True, exist_ok=True)
-    c = sqlite3.connect(STATE_DB)
-    c.execute("""CREATE TABLE IF NOT EXISTS community_potential (
-        account_id TEXT PRIMARY KEY, tenant TEXT NOT NULL,
-        rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 4),
-        basis TEXT NOT NULL CHECK (length(basis) > 0),
-        entered_by TEXT NOT NULL, entered_at TEXT NOT NULL)""")
-    c.execute("""CREATE TABLE IF NOT EXISTS sessions (
-        token TEXT PRIMARY KEY, role TEXT NOT NULL, created_at REAL NOT NULL)""")
-    return c
+# Postgres, loopback, role billecart_app (poc/store/schema.sql). Sessions, community
+# potential, partners, events, registrations and actions live here. Never evidence.
+from poc.store import db as store  # noqa: E402
+from poc.store.db import StoreUnavailable, new_id  # noqa: E402
+import psycopg  # noqa: E402
 
 
 # --------------------------------------------------------------------- headers
@@ -85,11 +77,13 @@ def current_role(request: Request) -> str:
     tok = request.cookies.get("bl_session", "")
     if not tok:
         raise HTTPException(401, "login required")
-    with db() as c:
-        row = c.execute("SELECT role, created_at FROM sessions WHERE token=?", (tok,)).fetchone()
-    if not row or time.time() - row[1] > SESSION_TTL_S:
+    try:
+        row = store.one("SELECT role, created_at FROM session WHERE token=%s", (tok,))
+    except StoreUnavailable as e:
+        raise HTTPException(503, f"store unavailable: {e}")
+    if not row or time.time() - row["created_at"] > SESSION_TTL_S:
         raise HTTPException(401, "session expired")
-    return row[0]
+    return row["role"]
 
 
 class Login(BaseModel):
@@ -104,8 +98,10 @@ def login(body: Login, response: Response):
         time.sleep(0.5)
         raise HTTPException(401, "invalid credentials")
     tok = secrets.token_urlsafe(32)
-    with db() as c:
-        c.execute("INSERT INTO sessions VALUES (?,?,?)", (tok, body.role, time.time()))
+    try:
+        store.q("INSERT INTO session (token, role, created_at) VALUES (%s,%s,%s)", (tok, body.role, time.time()))
+    except StoreUnavailable as e:
+        raise HTTPException(503, f"store unavailable: {e}")
     response.set_cookie("bl_session", tok, httponly=True, samesite="strict", secure=COOKIE_SECURE, max_age=SESSION_TTL_S)
     return {"role": body.role}
 
@@ -113,8 +109,7 @@ def login(body: Login, response: Response):
 @app.post("/logout")
 def logout(request: Request, response: Response):
     tok = request.cookies.get("bl_session", "")
-    with db() as c:
-        c.execute("DELETE FROM sessions WHERE token=?", (tok,))
+    store.q("DELETE FROM session WHERE token=%s", (tok,))
     response.delete_cookie("bl_session")
     return {"ok": True}
 
@@ -133,10 +128,9 @@ def lake(name: str) -> list[dict]:
 
 
 def potential_map() -> dict[str, dict]:
-    with db() as c:
-        rows = c.execute("SELECT account_id, rating, basis, entered_by, entered_at FROM community_potential WHERE tenant=?",
-                         (TENANT,)).fetchall()
-    return {r[0]: {"rating": r[1], "basis": r[2], "entered_by": r[3], "entered_at": r[4]} for r in rows}
+    rows = store.q("SELECT account_id, rating, basis, entered_by, entered_at FROM community_potential WHERE tenant=%s", (TENANT,))
+    return {r["account_id"]: {"rating": r["rating"], "basis": r["basis"], "entered_by": r["entered_by"],
+                              "entered_at": r["entered_at"].isoformat()} for r in rows}
 
 
 def reject_unknown_filters(request: Request):
@@ -253,10 +247,9 @@ def api_potential(account_id: str, body: Potential, role: str = Depends(current_
         raise HTTPException(403, "operator role required")
     if account_id not in {a["account_id"] for a in lake("accounts_projection")}:
         raise HTTPException(404, "unknown account")
-    with db() as c:
-        c.execute("INSERT INTO community_potential VALUES (?,?,?,?,?,?) ON CONFLICT(account_id) DO UPDATE SET "
-                  "rating=excluded.rating, basis=excluded.basis, entered_by=excluded.entered_by, entered_at=excluded.entered_at",
-                  (account_id, TENANT, body.rating, body.basis, role, datetime.now(timezone.utc).isoformat(timespec="seconds")))
+    store.q("INSERT INTO community_potential (account_id, tenant, rating, basis, entered_by, entered_at) VALUES (%s,%s,%s,%s,%s,now()) "
+            "ON CONFLICT (account_id) DO UPDATE SET rating=excluded.rating, basis=excluded.basis, entered_by=excluded.entered_by, entered_at=now()",
+            (account_id, TENANT, body.rating, body.basis, role))
     return {"account_id": account_id, "rating": body.rating, "basis": body.basis}
 
 
@@ -265,7 +258,161 @@ def api_me(role: str = Depends(current_role)):
     return {"role": role, "tenant": TENANT, "market": MARKET}
 
 
+
+# ------------------------------------------------------------- the club, v0.2
+# Partners, events, registrations, actions. Every guardrail is a database rule in
+# poc/store/schema.sql; these handlers only translate a constraint violation into a
+# 409 with the rule's name, so a refused write says which promise it would break.
+def _guard(fn):
+    try:
+        return fn()
+    except psycopg.errors.CheckViolation as e:
+        raise HTTPException(409, str(e).split("\n")[0])
+    except psycopg.errors.UniqueViolation as e:
+        raise HTTPException(409, "already exists, or a member already has a +1 (FR20): " + str(e).split("\n")[0])
+    except psycopg.errors.ForeignKeyViolation as e:
+        raise HTTPException(409, "refers to something that does not exist: " + str(e).split("\n")[0])
+    except psycopg.errors.InsufficientPrivilege as e:
+        raise HTTPException(403, "the application role may not do that by design: " + str(e).split("\n")[0])
+    except StoreUnavailable as e:
+        raise HTTPException(503, f"store unavailable: {e}")
+
+
+def _operator(role: str):
+    if role != "operator":
+        raise HTTPException(403, "operator role required")
+
+
+class PartnerIn(BaseModel):
+    name: str = Field(min_length=2, max_length=120)
+    category: str = Field(min_length=2, max_length=40)
+    city: str = ""
+    independence_status: str = Field(pattern="^(confirmed|excluded|pending)$")
+    independence_basis: str = ""
+    account_id: str | None = None
+
+
+@app.get("/api/partners")
+def api_partners(role: str = Depends(current_role)):
+    return _guard(lambda: store.q("SELECT partner_id, name, category, city, independence_status, independence_basis, confirmed_at, account_id "
+                                  "FROM partner WHERE tenant=%s AND market=%s ORDER BY name", (TENANT, MARKET)))
+
+
+@app.put("/api/partners/{partner_id}")
+def api_partner_put(partner_id: str, body: PartnerIn, role: str = Depends(current_role)):
+    _operator(role)
+    confirmed_at = "now()" if body.independence_status == "confirmed" else "NULL"
+    return _guard(lambda: store.q(
+        f"INSERT INTO partner (partner_id, tenant, market, name, category, city, independence_status, independence_basis, confirmed_at, account_id, entered_by) "
+        f"VALUES (%s,%s,%s,%s,%s,%s,%s,%s,{confirmed_at},%s,%s) ON CONFLICT (partner_id) DO UPDATE SET name=excluded.name, category=excluded.category, "
+        f"city=excluded.city, independence_status=excluded.independence_status, independence_basis=excluded.independence_basis, "
+        f"confirmed_at=excluded.confirmed_at, account_id=excluded.account_id, entered_by=excluded.entered_by, entered_at=now() RETURNING partner_id, independence_status",
+        (partner_id, TENANT, MARKET, body.name, body.category, body.city, body.independence_status, body.independence_basis, body.account_id, role)))
+
+
+class EventIn(BaseModel):
+    partner_id: str
+    title: str = Field(min_length=2, max_length=160)
+    event_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    capacity: int = Field(ge=1, le=10000)
+    status: str = Field(pattern="^(in_preparation|confirmed|held|cancelled)$")
+    invitation_count: int | None = Field(default=None, ge=0)
+
+
+@app.get("/api/events")
+def api_events(role: str = Depends(current_role)):
+    return _guard(lambda: store.q(
+        "SELECT e.event_id, e.title, e.event_date, e.capacity, e.status, e.invited_by, e.invitation_count, p.name AS partner, p.partner_id, "
+        "(SELECT count(*) FROM registration r WHERE r.event_id = e.event_id) AS registrations, "
+        "(SELECT count(*) FROM registration r WHERE r.event_id = e.event_id AND r.attended) AS attended "
+        "FROM event e JOIN partner p USING (partner_id) WHERE e.tenant=%s AND e.market=%s ORDER BY e.event_date", (TENANT, MARKET)))
+
+
+@app.put("/api/events/{event_id}")
+def api_event_put(event_id: str, body: EventIn, role: str = Depends(current_role)):
+    _operator(role)
+    return _guard(lambda: store.q(
+        "INSERT INTO event (event_id, tenant, market, partner_id, title, event_date, capacity, status, invitation_count, entered_by) "
+        "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT (event_id) DO UPDATE SET partner_id=excluded.partner_id, title=excluded.title, "
+        "event_date=excluded.event_date, capacity=excluded.capacity, status=excluded.status, invitation_count=excluded.invitation_count, "
+        "entered_by=excluded.entered_by, entered_at=now() RETURNING event_id, status",
+        (event_id, TENANT, MARKET, body.partner_id, body.title, body.event_date, body.capacity, body.status, body.invitation_count, role)))
+
+
+class RegisterIn(BaseModel):
+    display_name: str = Field(min_length=1, max_length=120)
+    contact: str = Field(min_length=3, max_length=200)
+    consent_text: str = Field(min_length=1, max_length=1000)
+    event_id: str | None = None
+    referred_by: str | None = None
+
+
+@app.post("/api/register")
+def api_register(body: RegisterIn):
+    """The person's own act (FR19). No session: the link comes from the partner's invitation.
+    The database refuses it without consent and a door (event or referring member)."""
+    row = _guard(lambda: store.one("SELECT * FROM register(%s,%s,%s,%s,%s,%s)",
+                                   (TENANT, body.display_name, body.contact, body.consent_text, body.event_id, body.referred_by)))
+    return {"member_id": row["out_member_id"], "registration_id": row["out_registration_id"]}
+
+
+class EraseIn(BaseModel):
+    contact: str = Field(min_length=3, max_length=200)
+
+
+@app.post("/api/erase")
+def api_erase(body: EraseIn, role: str = Depends(current_role)):
+    _operator(role)
+    n = _guard(lambda: store.one("SELECT erase_member(%s,%s) AS n", (TENANT, body.contact)))["n"]
+    return {"erased_members": n}
+
+
+@app.get("/api/club/summary")
+def api_club_summary(role: str = Depends(current_role)):
+    """Counts only. No member field ever leaves the store through the cockpit (FR23)."""
+    def go():
+        m = store.one("SELECT count(*) AS n FROM member WHERE tenant=%s", (TENANT,))["n"]
+        r = store.one("SELECT count(*) AS n, count(*) FILTER (WHERE door = 'plus_one') AS via_plus_one, "
+                      "count(*) FILTER (WHERE attended) AS attended FROM registration WHERE tenant=%s", (TENANT,))
+        by_event = store.q("SELECT e.title, p.name AS partner, count(r.*) AS registrations FROM event e JOIN partner p USING (partner_id) "
+                           "LEFT JOIN registration r ON r.event_id = e.event_id WHERE e.tenant=%s GROUP BY e.event_id, e.title, p.name ORDER BY e.event_date", (TENANT,))
+        return {"members": m, "registrations": r["n"], "via_plus_one": r["via_plus_one"], "attended": r["attended"],
+                "founding_band": [150, 300], "by_event": by_event,
+                "how": "members = rows created by register(); via_plus_one = registrations whose door was a +1 (kept even if the referrer was erased); "
+                       "attended = registrations marked attended; the 150 to 300 band is deck slide 3"}
+    return _guard(go)
+
+
+class ActionIn(BaseModel):
+    title: str = Field(min_length=2, max_length=160)
+    geography: str = Field(min_length=2, max_length=120)
+    account_ids: list[str] = []
+    partner_id: str | None = None
+    status: str = Field(pattern="^(draft|planned|deployed|closed)$")
+
+
+@app.get("/api/actions")
+def api_actions(role: str = Depends(current_role)):
+    return _guard(lambda: store.q("SELECT action_id, title, geography, account_ids, partner_id, status FROM action WHERE tenant=%s AND market=%s ORDER BY entered_at", (TENANT, MARKET)))
+
+
+@app.put("/api/actions/{action_id}")
+def api_action_put(action_id: str, body: ActionIn, role: str = Depends(current_role)):
+    _operator(role)
+    return _guard(lambda: store.q(
+        "INSERT INTO action (action_id, tenant, market, title, geography, account_ids, partner_id, status, entered_by) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) "
+        "ON CONFLICT (action_id) DO UPDATE SET title=excluded.title, geography=excluded.geography, account_ids=excluded.account_ids, partner_id=excluded.partner_id, "
+        "status=excluded.status, entered_by=excluded.entered_by, entered_at=now() RETURNING action_id, status",
+        (action_id, TENANT, MARKET, body.title, body.geography, body.account_ids, body.partner_id, body.status, role)))
+
+
 # ------------------------------------------------------------------------ page
+@app.get("/register")
+def register_page():
+    # the person's page. Public by design (FR19: the partner's invitation carries the link); noindex like everything else.
+    return FileResponse(STATIC / "register.html", headers={"X-Robots-Tag": "noindex, nofollow, noarchive"})
+
+
 @app.get("/")
 def index(request: Request):
     # the page itself is served to everyone; every byte of data behind it needs a session

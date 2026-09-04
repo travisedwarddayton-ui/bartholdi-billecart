@@ -5,7 +5,13 @@ import pytest
 os.environ["BILLECART_OPERATOR_PW"] = "op-test"
 os.environ["BILLECART_REVIEWER_PW"] = "rev-test"
 os.environ["BILLECART_COOKIE_SECURE"] = "0"
-os.environ["BILLECART_STATE_DB"] = str(pathlib.Path(tempfile.mkdtemp()) / "state.sqlite")
+os.environ["BILLECART_TENANT"] = "billecart"          # projections are read from the real tenant
+# the operational store is the real loopback Postgres; writes below use tenant-scoped ids
+# and are cleaned up at the end of the module
+if not os.environ.get("BILLECART_STORE_URL"):
+    for line in pathlib.Path.home().joinpath(".config/billecart-cockpit/env").read_text().splitlines():
+        if line.startswith("BILLECART_STORE_URL="):
+            os.environ["BILLECART_STORE_URL"] = line.split("=", 1)[1]
 
 from fastapi.testclient import TestClient
 from poc.cockpit import app as A

@@ -40,6 +40,10 @@
   form.login button { background:var(--navy); color:#fff; border:0; cursor:pointer } .err { color:var(--bad); font-size:12px }
   .potform { display:flex; gap:6px; margin-top:6px } .potform select, .potform input { flex:1; padding:5px 8px; border:1px solid #d5d8de; border-radius:6px; font-size:12px } .potform button { padding:5px 10px; border:0; border-radius:6px; background:var(--gold); color:var(--navy); font-weight:700; cursor:pointer }
   .toggles label { display:flex; align-items:center; gap:8px; padding:4px 0; font-size:13px }
+  .ev { display:flex; gap:10px; padding:8px 0; border-bottom:1px solid #eee; font-size:12px } .ev .d { min-width:44px; text-align:center; background:#f4f5f7; border-radius:8px; padding:4px 0; font-weight:700 }
+  .ev .st { margin-left:auto; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--warn) } .ev .st.confirmed, .ev .st.held { color:var(--ok) }
+  .pt { font-size:12px; padding:5px 0; border-bottom:1px solid #f1f1f1; display:flex; justify-content:space-between } .pt .ind { font-size:10px; font-weight:700; text-transform:uppercase } .pt .ind.confirmed { color:var(--ok) } .pt .ind.excluded { color:var(--bad) } .pt .ind.pending { color:var(--warn) }
+  .clubstats { display:flex; gap:10px; margin:8px 0 } .clubstats div { background:#f4f5f7; border-radius:8px; padding:6px 10px; font-size:12px } .clubstats b { display:block; font-size:16px }
   footer { padding:14px 28px; font-size:11px; color:var(--muted) }
 </style>
 </head>
@@ -76,6 +80,12 @@
       <div class="t">Règle de lecture</div>
       <div>Chaque chiffre affiché porte son mode de calcul et renvoie aux faits sources. Ce que l'opérateur voit est exactement ce qu'une revue de conformité verrait.</div>
     </div>
+    <div class="panel" id="club">
+      <h3>Le club</h3>
+      <div id="clubSummary" class="how">chargement</div>
+      <div id="events"></div>
+      <div id="partners"></div>
+    </div>
     <div class="panel" id="factsPanel"><h3>Faits sources</h3><div class="how">Cliquer une carte pour voir les faits derrière son statut.</div><div class="facts" id="facts"></div></div>
   </aside>
 </main>
@@ -97,7 +107,13 @@ async function doLogin(e){ e.preventDefault(); const f=e.target; try { await api
 
 function qs(){ const p = new URLSearchParams(); for (const [k,v] of Object.entries(S.filters)) if (v) p.set(k,v); const s=p.toString(); return s?"?"+s:""; }
 
-async function load(){ [S.accounts, S.summary, S.presence] = await Promise.all([api("/api/accounts"+qs()), api("/api/summary"+qs()), api("/api/presence")]); render(); }
+async function load(){ [S.accounts, S.summary, S.presence] = await Promise.all([api("/api/accounts"+qs()), api("/api/summary"+qs()), api("/api/presence")]); render(); loadClub(); }
+async function loadClub(){ try { const [sum, events, partners] = await Promise.all([api("/api/club/summary"), api("/api/events"), api("/api/partners")]);
+  $("#clubSummary").innerHTML = `<div class="clubstats"><div><b>${sum.members}</b>membres</div><div><b>${sum.registrations}</b>inscriptions</div><div><b>${sum.via_plus_one}</b>via un +1</div><div><b>${sum.attended}</b>présents</div></div><div class="how">Cohorte fondatrice visée : ${sum.founding_band[0]} à ${sum.founding_band[1]}. ${sum.how}</div>`;
+  const MON=["JAN","FÉV","MAR","AVR","MAI","JUN","JUL","AOÛ","SEP","OCT","NOV","DÉC"];
+  $("#events").innerHTML = "<h3 style='margin-top:12px'>Événements</h3>" + (events.length? events.map(e=>{const d=new Date(e.event_date); return `<div class="ev"><div class="d">${d.getDate()}<br><span style="font-size:9px">${MON[d.getMonth()]}</span></div><div><b>${escapeHtml(e.title)}</b><div class="how">chez ${escapeHtml(e.partner)} · ${e.capacity} places · ${e.registrations} inscrit(s) · invitation par le partenaire${S.role==="operator"?` · <a href="/register?event=${encodeURIComponent(e.event_id)}" target="_blank" rel="noopener">lien d'inscription</a>`:""}</div></div><div class="st ${e.status}">${e.status.replace("_"," ")}</div></div>`;}).join("") : "<div class='how'>aucun événement saisi</div>");
+  $("#partners").innerHTML = "<h3 style='margin-top:12px'>Répertoire des partenaires</h3><div class='how'>Uniquement des lieux indépendants vérifiés ; chaque partenaire détient et utilise sa propre liste d'invités.</div>" + (partners.length? partners.map(p=>`<div class="pt"><span><b>${escapeHtml(p.name)}</b> <span class="how">${escapeHtml(p.category)}${p.city?" · "+escapeHtml(p.city):""}</span></span><span class="ind ${p.independence_status}" title="${escapeHtml(p.independence_basis||"")}">${p.independence_status==="confirmed"?"Vérifié":p.independence_status==="excluded"?"Écarté":"À confirmer"}</span></div>`).join("") : "<div class='how'>aucun partenaire saisi</div>");
+ } catch(e) { $("#clubSummary").textContent = "magasin opérationnel indisponible : " + e.message; } }
 
 function render(){
   const c = S.summary.counts;
