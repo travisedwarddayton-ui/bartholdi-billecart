@@ -7,7 +7,7 @@ import pytest
 os.environ.setdefault("BILLECART_OPERATOR_PW", "op-test")
 os.environ.setdefault("BILLECART_REVIEWER_PW", "rev-test")
 os.environ["BILLECART_COOKIE_SECURE"] = "0"
-if not os.environ.get("BILLECART_STORE_URL"):
+if not os.environ.get("BILLECART_STORE_URL") and pathlib.Path.home().joinpath(".config/billecart-cockpit/env").exists():
     for line in pathlib.Path.home().joinpath(".config/billecart-cockpit/env").read_text().splitlines():
         if line.startswith("BILLECART_STORE_URL="):
             os.environ["BILLECART_STORE_URL"] = line.split("=", 1)[1]
@@ -28,10 +28,12 @@ def op():
     assert c.post("/login", json={"role": "operator", "password": os.environ["BILLECART_OPERATOR_PW"]}).status_code == 200
     yield c
     # cleanup: admin-only deletes go through the admin url if present, else leave test rows (tenant scoped ids)
-    admin = ""
-    for line in pathlib.Path.home().joinpath(".config/billecart-cockpit/env").read_text().splitlines():
-        if line.startswith("BILLECART_STORE_ADMIN_URL="):
-            admin = line.split("=", 1)[1]
+    admin = os.environ.get("BILLECART_STORE_ADMIN_URL", "")
+    envf = pathlib.Path.home().joinpath(".config/billecart-cockpit/env")
+    if not admin and envf.exists():
+        for line in envf.read_text().splitlines():
+            if line.startswith("BILLECART_STORE_ADMIN_URL="):
+                admin = line.split("=", 1)[1]
     if admin:
         import psycopg
         with psycopg.connect(admin) as conn:
@@ -43,6 +45,7 @@ def op():
             conn.commit()
 
 
+@pytest.mark.req("FR15", "DR-Q2", "DR-T2")
 def test_partner_confirmed_needs_basis(op):
     r = op.put(f"/api/partners/{PID_OK}", json={"name": f"Sautter {RUN}", "category": "cigars", "city": "London",
                                                "independence_status": "confirmed", "independence_basis": ""})
@@ -55,6 +58,7 @@ def test_partner_confirmed_needs_basis(op):
     assert op.put(f"/api/partners/{PID_PENDING}", json={"name": f"Pending {RUN}", "category": "sailing", "independence_status": "pending"}).status_code == 200
 
 
+@pytest.mark.req("FR15", "FR14", "DR-T3")
 def test_only_confirmed_partner_can_host(op):
     ev = {"title": "Soirée cigare", "event_date": "2026-10-14", "capacity": 24, "status": "confirmed"}
     r = op.put(f"/api/events/{EID}", json={**ev, "partner_id": PID_BAD})
@@ -65,6 +69,7 @@ def test_only_confirmed_partner_can_host(op):
     assert op.put(f"/api/events/{EID_PREP}", json={**ev, "title": "Not yet", "status": "in_preparation", "partner_id": PID_OK}).status_code == 200
 
 
+@pytest.mark.req("FR29")
 def test_reviewer_cannot_write(op):
     rev = TestClient(A.app)
     rev.post("/login", json={"role": "reviewer", "password": os.environ["BILLECART_REVIEWER_PW"]})
@@ -72,6 +77,7 @@ def test_reviewer_cannot_write(op):
     assert rev.get("/api/partners").status_code == 200
 
 
+@pytest.mark.req("FR19", "FR20", "FR18", "QAW-001", "DR-T4", "DR-C2")
 def test_person_enters_only_through_registration_with_consent(op):
     anon = TestClient(A.app)  # the person, no session
     # no consent
@@ -101,6 +107,7 @@ def test_person_enters_only_through_registration_with_consent(op):
     assert r.status_code == 409 and "FR20" in r.text, r.text
 
 
+@pytest.mark.req("FR25", "DR-N3")
 def test_club_summary_is_counts_only(op):
     s = op.get("/api/club/summary").json()
     assert s["members"] >= 2 and s["via_plus_one"] >= 1 and s["how"]
@@ -111,6 +118,7 @@ def test_club_summary_is_counts_only(op):
     assert e["registrations"] == 1 and e["invited_by"] == "partner"
 
 
+@pytest.mark.req("QAW-015")
 def test_erasure_removes_person_and_registrations(op):
     before = store.one("SELECT count(*) AS n FROM registration r JOIN member m USING (member_id) WHERE m.contact=%s", (C1,))["n"]
     assert before == 1
@@ -123,6 +131,7 @@ def test_erasure_removes_person_and_registrations(op):
     assert store.one("SELECT count(*) AS n FROM registration r JOIN member m USING (member_id) WHERE m.contact=%s", (C2,))["n"] == 1
 
 
+@pytest.mark.req("DR-T6", "DR-N2")
 def test_action_targets_accounts_not_people(op):
     aid = f"t-{RUN}-act"
     r = op.put(f"/api/actions/{aid}", json={"title": "Masterclass Mayfair", "geography": "London W1", "account_ids": ["billecart|UK|hedonism-wines"],

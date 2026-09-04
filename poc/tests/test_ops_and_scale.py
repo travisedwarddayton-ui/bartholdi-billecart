@@ -6,7 +6,7 @@ import pytest
 os.environ.setdefault("BILLECART_OPERATOR_PW", "op-test")
 os.environ.setdefault("BILLECART_REVIEWER_PW", "rev-test")
 os.environ["BILLECART_COOKIE_SECURE"] = "0"
-if not os.environ.get("BILLECART_STORE_URL"):
+if not os.environ.get("BILLECART_STORE_URL") and pathlib.Path.home().joinpath(".config/billecart-cockpit/env").exists():
     for line in pathlib.Path.home().joinpath(".config/billecart-cockpit/env").read_text().splitlines():
         if line.startswith("BILLECART_STORE_URL="):
             os.environ["BILLECART_STORE_URL"] = line.split("=", 1)[1]
@@ -31,6 +31,7 @@ def test_healthz_is_public_and_says_nothing_about_content():
     assert "noindex" in r.headers["x-robots-tag"]
 
 
+@pytest.mark.req("QAW-019", "DR-CN3")
 def test_export_is_open_formats_without_members():
     r = op().get("/api/export")
     assert r.status_code == 200 and r.headers["content-type"].startswith("application/zip")
@@ -44,6 +45,7 @@ def test_export_is_open_formats_without_members():
     assert rev.get("/api/export").status_code == 403
 
 
+@pytest.mark.req("FR25", "DR-N3")
 def test_day_90_read_is_counts_with_derivations():
     j = op().get("/api/club/read").json()
     for k in ("registrations", "attendance", "referral_effect", "base"):
@@ -52,6 +54,7 @@ def test_day_90_read_is_counts_with_derivations():
         assert set(p) == {"partner_id", "partner", "account_id", "events", "registrations", "attended_reported"}
 
 
+@pytest.mark.req("FR31", "QAW-009")
 def test_market_is_a_parameter(tmp_path, monkeypatch):
     """QAW-009: a second market is a registry file, not a code change."""
     from poc.ingest import graph as G
@@ -78,6 +81,7 @@ def test_market_is_a_parameter(tmp_path, monkeypatch):
     assert set(a) == set(next(iter(G.resolve_accounts({"tenant": "fixture", "market": "DE", "run_id": "t", "facts": facts})["accounts"].values())))
 
 
+@pytest.mark.req("QAW-012", "FR9")
 def test_filter_round_trip_under_one_second_on_1000_accounts(tmp_path, monkeypatch):
     """QAW-012, on a synthetic projection in a throwaway lakehouse, never in the real tenant."""
     import lancedb, pyarrow as pa
@@ -104,6 +108,7 @@ def test_filter_round_trip_under_one_second_on_1000_accounts(tmp_path, monkeypat
     assert r.status_code == 200 and dt2 < 1.0, f"summary {dt2:.3f}s"
 
 
+@pytest.mark.req("FR3", "FR7", "QAW-004", "DR-Q1", "DR-S1")
 def test_client_input_account_becomes_verified_on_external_fact():
     """Design section 9 item 3 (QAW-004), on fixture facts, no network."""
     from poc.ingest import graph as G

@@ -13,11 +13,13 @@ what is open). Then, in order:
 | functional and data requirements, verified | `tools/requirements.py [--write]` | `documents/REQUIREMENTS_20260904.md`, `Billecart.requirements` |
 | non-functional, SEI QAW, verified | `tools/qaw.py [--write]` | `documents/QAW_20260904.md`, `Billecart.qaw_*` |
 | evidence into the tenant | `tools/lakehouse_load.py` | `Billecart.artifacts` |
-| ingest graph (LangGraph) | `python -m poc.ingest.run --market UK` | `Billecart.source_facts`, `accounts_projection`, `brand_presence`, `logs/ingest_*.json` |
+| ingest graph (LangGraph) | `docker compose run --rm ingest` (timer `billecart-ingest`, 06:40) | `Billecart.source_facts`, `accounts_projection`, `brand_presence`, `logs/ingest_*.json` |
 | operational store | `poc/docker-compose.yml`, schema `poc/store/schema.sql` | container `billecart-store`, 127.0.0.1:55434 |
-| cockpit | `uvicorn poc.cockpit.app:app` (systemd user unit `billecart-cockpit`) | https://deathstar.tail944d3b.ts.net:8447 |
+| the app, one isolated container | `docker compose up -d app store` (unit `billecart-stack`) | https://deathstar.tail944d3b.ts.net:8447 via 127.0.0.1:8163 |
+| everything at once | `./validation/all.sh` | build, suite inside the container, traceability gate, loopback rule |
 | seed the club from the deck | `python -m poc.store.seed_deck_UK` (operator password from `pass`) | partners pending or excluded; events refused until a host is confirmed |
-| acceptance tests | `python -m pytest -q poc/tests` | 23 tests: all ten items of design section 9, the club guardrails, operations |
+| acceptance tests | `python -m pytest -q poc/tests` | 34 tests, each marked with the requirement ids it proves |
+| traceability gate | `python tools/trace.py` | every FR, DR and QAW in one state; fails on failing or untraced |
 | health | `python -m poc.ops.healthcheck` (hourly timer `billecart-health`) | `/healthz`; mails on state change through the Bridge |
 
 Python: `~/.venvs/billecart` (uv, 3.12). Design: `documents/DESIGN_poc_20260904.md`.

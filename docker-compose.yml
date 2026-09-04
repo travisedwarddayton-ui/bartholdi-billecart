@@ -1,0 +1,76 @@
+# Billecart Lovers stack. Three services from one image plus Postgres.
+#
+#   app     the cockpit; read only root fs, loopback publish. It sits on the bridge as well as the
+#           internal network because Docker will not publish a port from an internal only network;
+#           the cockpit makes no outbound call by construction (it reads the lake and the store).
+#   ingest  the LangGraph ingest, run on demand by the host timer; needs egress for the connectors
+#   store   Postgres 17, loopback publish for host side administration only
+#
+# Docker publishes ports past UFW on this box (DOCKER-USER precedes ufw), so every
+# `ports:` entry binds 127.0.0.1 and the tailnet reaches the cockpit through tailscale serve.
+# The lakehouse tenant is bind mounted from the one lakehouse on the box; the container
+# owns nothing it could turn into a second lakehouse.
+x-app: &app
+  build: .
+  image: billecart-lovers:v0.2
+  env_file: ${BILLECART_ENV_FILE:-/home/deathstar/.config/billecart-cockpit/env}
+  environment:
+    BILLECART_LAKEHOUSE: /lake
+    BILLECART_STORE_URL: postgresql://billecart_app:${BILLECART_STORE_APP_PW}@store:5432/billecart
+    BILLECART_STORE_ADMIN_URL: postgresql://billecart:${BILLECART_STORE_ADMIN_PW}@store:5432/billecart
+    BILLECART_IN_CONTAINER: "1"
+  user: "1000:1000"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: [/tmp]
+  volumes:
+    - /mnt/projects/Deathstar-Lakehouse/lance/Billecart:/lake
+    - ./logs:/srv/logs
+    - ./poc/data:/srv/poc/data
+  depends_on:
+    store:
+      condition: service_healthy
+
+services:
+  app:
+    <<: *app
+    container_name: billecart-app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8163:8162"
+    networks: [internal, egress]
+
+  ingest:
+    <<: *app
+    container_name: billecart-ingest
+    profiles: [ingest]
+    command: ["python", "-m", "poc.ingest.run", "--market", "${BILLECART_MARKET:-UK}"]
+    networks: [internal, egress]
+
+  store:
+    image: postgres:17-alpine
+    container_name: billecart-store
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: billecart
+      POSTGRES_USER: billecart
+      POSTGRES_PASSWORD: ${BILLECART_STORE_ADMIN_PW:?set in the env file}
+    ports:
+      - "127.0.0.1:55434:5432"
+    volumes:
+      - store:/var/lib/postgresql/data
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U billecart -d billecart"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+networks:
+  internal:
+    internal: true
+  egress: {}
+
+volumes:
+  store:

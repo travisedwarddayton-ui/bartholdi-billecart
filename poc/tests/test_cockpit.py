@@ -8,7 +8,7 @@ os.environ["BILLECART_COOKIE_SECURE"] = "0"
 os.environ["BILLECART_TENANT"] = "billecart"          # projections are read from the real tenant
 # the operational store is the real loopback Postgres; writes below use tenant-scoped ids
 # and are cleaned up at the end of the module
-if not os.environ.get("BILLECART_STORE_URL"):
+if not os.environ.get("BILLECART_STORE_URL") and pathlib.Path.home().joinpath(".config/billecart-cockpit/env").exists():
     for line in pathlib.Path.home().joinpath(".config/billecart-cockpit/env").read_text().splitlines():
         if line.startswith("BILLECART_STORE_URL="):
             os.environ["BILLECART_STORE_URL"] = line.split("=", 1)[1]
@@ -32,6 +32,7 @@ def login(client, role):
     return c
 
 
+@pytest.mark.req("FR28", "QAW-007", "DR-C4")
 def test_unauthenticated_is_401_and_noindex(client):
     for path in ("/api/accounts", "/api/summary", "/api/presence", "/api/me", "/api/facts/x"):
         r = client.get(path)
@@ -42,11 +43,13 @@ def test_unauthenticated_is_401_and_noindex(client):
     assert "noindex" in client.get("/").headers.get("x-robots-tag", "")
 
 
+@pytest.mark.req("FR28")
 def test_bad_credentials(client):
     assert client.post("/login", json={"role": "operator", "password": "wrong"}).status_code == 401
     assert client.post("/login", json={"role": "root", "password": "op-test"}).status_code == 401
 
 
+@pytest.mark.req("FR29", "QAW-003", "DR-CN1", "DR-CN2")
 def test_operator_and_reviewer_see_identical_data():
     op, rev = login(TestClient(A.app), "operator"), login(TestClient(A.app), "reviewer")
     for path in ("/api/accounts", "/api/presence", "/api/accounts?type=merchant"):
@@ -56,6 +59,7 @@ def test_operator_and_reviewer_see_identical_data():
     assert so == sr
 
 
+@pytest.mark.req("FR22", "QAW-002", "DR-N2")
 def test_filter_set_is_exactly_four():
     op = login(TestClient(A.app), "operator")
     assert op.get("/api/accounts?type=merchant&region=London&partnership=verified&potential=3").status_code == 200
@@ -64,6 +68,7 @@ def test_filter_set_is_exactly_four():
     assert op.get("/api/accounts?person=x").status_code == 400
 
 
+@pytest.mark.req("FR23", "FR6", "DR-C1")
 def test_no_forbidden_fields_anywhere():
     op = login(TestClient(A.app), "operator")
     rows = op.get("/api/accounts").json()
@@ -75,6 +80,7 @@ def test_no_forbidden_fields_anywhere():
         assert not [k for k in p if FORBIDDEN.search(k)]
 
 
+@pytest.mark.req("FR13", "QAW-020", "FR2", "DR-N4", "QAW-005")
 def test_every_figure_has_a_how_and_resolves():
     op = login(TestClient(A.app), "operator")
     s = op.get("/api/summary").json()
@@ -89,6 +95,7 @@ def test_every_figure_has_a_how_and_resolves():
     assert set(f["fact_id"] for f in facts) <= set(a["fact_ids"])
 
 
+@pytest.mark.req("FR8")
 def test_potential_needs_operator_and_basis():
     op, rev = login(TestClient(A.app), "operator"), login(TestClient(A.app), "reviewer")
     aid = op.get("/api/accounts").json()[0]["account_id"]
@@ -100,6 +107,7 @@ def test_potential_needs_operator_and_basis():
     assert row["potential"] == 3 and row["potential_basis"] == "hosts a masterclass"
 
 
+@pytest.mark.req("QAW-016")
 def test_social_source_cannot_be_enabled_without_decision(tmp_path, monkeypatch):
     from poc.ingest import graph as G
     reg = json.loads((POC / "registry" / "UK.json").read_text("utf-8"))
@@ -115,6 +123,7 @@ def test_social_source_cannot_be_enabled_without_decision(tmp_path, monkeypatch)
     assert any("refused" in p["problem"] for p in out["problems"])
 
 
+@pytest.mark.req("FR5", "QAW-006")
 def test_resolve_accounts_is_deterministic():
     from poc.ingest import graph as G
     facts = json.loads((POC.parent / "logs" / "ingest_last.json").read_text("utf-8")) and None
