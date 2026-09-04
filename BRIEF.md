@@ -177,7 +177,9 @@ deck; the data pipeline behind it does not exist yet.
 - Pricing model to put in front of the client (setup + subscription vs
   project fee) and the cost-to-host homework Travis said he would do.
 
-No git repo fits this engagement yet. `~/clients/bartholdi-invivo` and
+Since the evening of 2026-09-04 this folder IS the repo (private GitHub `travisedwarddayton-ui/bartholdi-billecart`, branch `billecart/v0-requirements-and-poc`). Current state: `documents/STATE_20260904.md`. Requirements: `documents/REQUIREMENTS_20260904.md`, `documents/QAW_20260904.md`. Design: `documents/DESIGN_poc_20260904.md`. Cost: `documents/COST_TO_HOST_20260904.md`. Decisions pending: `documents/DECISION_MEMO_*.md`.
+
+Earlier note, superseded: no git repo fits this engagement yet. `~/clients/bartholdi-invivo` and
 `~/clients/bartholdi-barcelona-re` are plain folders; `~/clients/bartholdi-cto`
 is a repo but is the roadmap, not client work. Create a repo here if the POC
 becomes code.
