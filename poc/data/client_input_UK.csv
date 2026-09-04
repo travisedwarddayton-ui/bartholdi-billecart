@@ -1,0 +1,10 @@
+name,account_type,city,region,address,client_status,client_note,source_unit
+67 Pall Mall,club,London,London,"67 Pall Mall, St James's, London SW1Y 5ES",VÉRIFIÉ,Club privé,D5
+Berry Bros & Rudd,distributor,London,London,"63 Pall Mall, London SW1Y 5HZ",VÉRIFIÉ,"Distributeur, depuis 1698",D5
+Maybourne Group,hotel,London,London,"Claridge's, Brook Street, London W1K 4HR",VÉRIFIÉ,"Hôtellerie, 6 adresses",D5
+Harvey Nichols,department_store,London,London,"109-125 Knightsbridge, London SW1X 7RJ",VÉRIFIÉ,Grand magasin,D5
+Selfridges,department_store,London,London,"400 Oxford Street, London W1A 1AB",VÉRIFIÉ,Grand magasin,D5
+The Wine Society,distributor,Stevenage,East of England,"Gunnels Wood Road, Stevenage SG1 2BT",VÉRIFIÉ,Distributeur,D5
+Huntsman Savile Row,partner,London,London,"11 Savile Row, London W1S 3PS",VÉRIFIÉ,Partenaire signé,D5
+Bonhams Fine & Rare Wines,auction,London,London,"101 New Bond Street, London W1S 1SR",À CONFIRMER,Maison de vente,D5
+Relais & Châteaux,network,London,London,"",À CONFIRMER,Réseau mondial,D5

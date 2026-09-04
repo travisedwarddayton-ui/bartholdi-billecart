@@ -1,0 +1,130 @@
+Quick chat - Travis x François, Thu 2026-09-03, live-transcribe session 20260903-110738.
+'you' is Travis, 'them' is every other voice mixed (François). ASR confidence medium.
+Locator T:<n> is the segment index below, one segment per line.
+
+T:1 [11:07:51] François: projects are taking care of because I think beta is really important. We're going to have a two days audit also for a French company. Probably we won't need you at that point, but.
+T:2 [11:07:52] François: Thank you.
+T:3 [11:08:12] François: Let's see how we manage that, but that's also can also become a very big project. And I think that's part also of the discussion when it comes to the back of the back of his discussions. I think once we have a bit more cash in the bank, we can also go towards easier solution because I like the approach of layering.
+T:4 [11:08:21] Travis: Mm-hmm.
+T:5 [11:08:31] François: bring the danger of the data because I think we do need as we said like laptops and so on that's not really the problem it's more about we need a structure that understands what are the risks at each and every level and then we can go forward with that so we are working also on the cash injection problematics
+T:6 [11:08:35] Travis: Yes, sir.
+T:7 [11:08:49] François: because we are only at the very beginning. But you know, it's going to also come with all the projects we are able to land. So that's, it's a rat race in the end. So I'm not really worried about that. It's just like for the next few weeks, few months, we just need to be a bit creative, let's call it this way. But.
+T:8 [11:09:04] François: 100 times, 100 times.
+T:9 [11:09:07] Travis: Yeah, hybrid. Hybrid approach is completely reasonable. And it allows us more importantly, I'm sorry, to answer how do we manage our client data? And we're going to be asked that question under pressure when we do a next project. Yeah, 100. And we should be able to show, here's the architecture, right? That's why I want to be able to show.
+T:10 [11:09:09] Travis: I want to get it down as soon as possible.
+T:11 [11:09:29] François: Of course and whatever we will have to add we will add that on top. So we need to be sure that the basis, the foundation is good still. So that's good to hear and I'm really happy that we have you on board because now we know that this part first delivers value but also delivers security.
+T:12 [11:09:33] Travis: Mm-hmm.
+T:13 [11:09:48] François: and I would say stability also to the overall project because we will of course move from consulting to IT delivery very fast. That's that's also part of the objective. Regarding that we had a discussion on Monday with a prospect that I found which is a very luxury champagne house.
+T:14 [11:10:07] Travis: Super easy.
+T:15 [11:10:08] François: They have a bit of the same problem as the watchmaker we are discussing with, which is also a very high-end watchmaker. And I think we can impress them easily. I don't know how easy, because that's more on your table than mine. But so basically what they do, they sell champagne, but they...
+T:16 [11:10:14] François: They don't sell in retail. They are a luxury brand. They are sold to Somelier or Star Restaurant.
+T:17 [11:10:33] François: And they want to create this kind of community sense of their high network's value in whatever. And they don't know how to start. And they manage their sales on one side, which is fine. But they don't really know who's consuming what. And I think we can with a small POC on one country.
+T:18 [11:10:38] Travis: Mm-hmm.
+T:19 [11:10:40] François: and I think UK can be a very interesting one, deliver them kind of a platform.
+T:20 [11:10:51] François: Because their end goal is to say, and I quote, if I go to Hong Kong or Tokyo, I would like to have a dinner with my 10 best client. And I don't really know how to do that.
+T:21 [11:10:53] Travis: That's a big problem.
+T:22 [11:11:00] Travis: Okay. What else do they mean by a community?
+T:23 [11:11:20] François: So I think they would like to enlarge their understanding of community and that's what we discussed. So 10 best clients, yes, but who are your next 100, you know, and who are your next thousand? Because the best selling point you have is to be able to contact them directly, whether it's true information.
+T:24 [11:11:39] François: luxury brands they don't really do that or whether it's through exclusivity, exclusive events, deliveries and so on. And I think that's the first step and the second step which is of course behind is how do I contact people that look like this, but they don't consume me and they take another fancy brand. And that's a bit...
+T:25 [11:11:42] François: the idea behind. So it's just like a
+T:26 [11:11:42] Travis: Visibility.
+T:27 [11:11:53] Travis: Mm-hmm.
+T:28 [11:12:01] François: Exactly. I think it's just like a small cockpit of okay those are the places in London where you can potentially find my brand and these are the type of people we can match. I think for me it's geography and also scrapping some networks. They mention a lot.
+T:29 [11:12:04] François: Instagram, LinkedIn.
+T:30 [11:12:09] François: They are like, yeah, on Instagram, we know who are our consumer because they post about us.
+T:31 [11:12:10] Travis: Mm-hmm.
+T:32 [11:12:14] François: But there are people who are actually consuming a lot and they are quite discreet about that. So we need to kind of...
+T:33 [11:12:15] Travis: Mm-hmm.
+T:34 [11:12:17] François: cross-fact this.
+T:35 [11:12:22] François: Thank you.
+T:36 [11:12:37] Travis: Yeah, so there are, as we're talking, a couple of things coming to mind. Do they also cross-sell into other industries, say cigars or luxury food items that that kind of cross well? Or do they just really focus on their main product?
+T:37 [11:12:44] Travis: Yeah.
+T:38 [11:12:57] François: That's a very good question. I would naturally say yes. You mentioned caviar or stuff like that. So I'm a cigar. I'm not sure that caviar I would say so. That would need some more exploration on my side. But what I can do for you so that it doesn't take you to risk because that's not the point is to kind of imagine.
+T:39 [11:13:07] Travis: Mm-hmm.
+T:40 [11:13:16] François: on the list where we can find those. And I can also look at the partnerships they sign and so on. Even if they are quite discrete, you can scrap that. And probably we would say, okay, UK looks like this. You have London, you have few other key cities where you might find those high networks people. And...
+T:41 [11:13:26] François: Those are the commercial partnership or the Somelier or the small caves, you know, very discreet caves where you can buy those very expensive stuff.
+T:42 [11:13:46] Travis: Yeah. So this is what we need to do, that research, cross products, their tendencies to be in certain industries. Are they more IT guys? Are they more banking? Are they more golf players? Right. We need to build that database.
+T:43 [11:13:48] Travis: for management database.
+T:44 [11:13:51] Travis: That's a requirement.
+T:45 [11:14:02] Travis: I could start kind of idea, you know, create the ideation or what the user flow would look like. I think that's probably the first tangible thing to do.
+T:46 [11:14:22] Travis: Yeah, I think there's a huge opportunity here. I can see it. I would also do some research on this is a task that I can do is what do other people do in the industry, right? Like, does Ferrari do the same thing? Does Porsche do the same thing? And how do they do it? We can kind of clone their app to some degree and like, okay, what?
+T:47 [11:14:31] Travis: I can do some research from a technical replication standpoint. And then, you know, in our next check-in, I can tell you where I've come from.
+T:48 [11:14:43] Travis: Mm-hmm.
+T:49 [11:14:51] François: Yeah, I think that's the great idea and what I would like to envision is I don't know, it's a map of those are your potential current customers and potential customers and you know you have an off switch and you say this is Ferrari you mentioned or this is Petrochion for the caviar you know because which I just need to find.
+T:50 [11:14:54] François: find what's the closest in terms of DNA plus
+T:51 [11:14:55] Travis: Right? Exactly.
+T:52 [11:15:12] François: consumer that I can do because that's really customer markets and that's something I know how to do and then we just say okay this this company they have more data and they already do it this is how we can support you and that's what we've done in two days can you imagine if we do that in 30 or 60 days
+T:53 [11:15:31] Travis: Right. Right. Okay. Another thing is this sounds fantastic. The business question is why, why now? What problem does it really solve? Is it a shiny thing? Or, you mentioned a problem with, I can't schedule dinner with my top 10 clients.
+T:54 [11:15:46] Travis: That's a huge opportunity cost. Like if you don't know who your clients are, you can't engage with them. But how are they measuring the real business value of that seemingly good concept?
+T:55 [11:16:04] Travis: Mm-hmm.
+T:56 [11:16:04] François: That's a question we need to ask them. My understanding would be if I would be the business owner, it would be I can communicate with people who are not our client yet, but they look so much like potential clients. That's probably how it's it. Because I don't know how you put value a value tag on okay, now I know basically all.
+T:57 [11:16:07] François: All my customers, what's the point behind that?
+T:58 [11:16:25] Travis: Yeah, it's super speculative. It's always expensive up front. And then usually it results in disappointment. That's always the pattern. So if we hold, if we could tell them like, okay, this product we can bring to you will increase your revenue by 30%.
+T:59 [11:16:42] François: Yeah, exactly.
+T:60 [11:16:44] Travis: in 12 months. Like that's the ideal state. There's some research that needs to be done here. And I think we can use, again, I'll go back to using analogous industries. And by the way, your Porsche drivers are probably the wine drinkers too, right? And they're probably wearing that same watch that you're talking about.
+T:61 [11:16:54] François: Yeah.
+T:62 [11:16:56] Travis: thinking about, right? So they're probably wearing a Rolex, they're probably driving a Porsche, they're probably, you know, so these problems and these tendencies actually travel in clusters and that's kind of what we need to know.
+T:63 [11:17:09] Travis: Mm-hmm.
+T:64 [11:17:13] Travis: Exactly.
+T:65 [11:17:16] François: I think so and the end goal exactly as you mentioned for me it's not the repeat for your current customers. It's more like how do I convince somebody who drinks brand A to switch to your brain? That's probably how I would approach that because otherwise it's just a fancy nice tool and nobody and nobody will finance that because it's still a small.
+T:66 [11:17:17] François: out, you know, so.
+T:67 [11:17:33] Travis: That's why I call that risk out now. And that's what it's, you know, that's what it smells like to me. It's like, it's a shiny thing. I really want to get to a number. How much money can we make them in 12 months? And then that's going to be the closing deal in my mind.
+T:68 [11:17:42] Travis: Mm-hmm.
+T:69 [11:17:51] François: Yeah, and that's also the ability to replicate. They have a huge focus on Germany, for instance, and I think Germany will be the pilot if we sign with them. And that's really a market. I know people are super discreet. They are connoisseur or they are not, you know, there is no in between. Like in France, we would randomly buy such a bottle. That's...
+T:70 [11:17:51] Travis: Mm-hmm.
+T:71 [11:18:00] François: And I think that's a very good example versus what we do with the watchmaking. So, Ode-Marie Pige, their problem is not about
+T:72 [11:18:20] François: knowing their customers because they know their customers but it's knowing what to offer them next that's their big problem because you don't buy every day a hundred thousand euro watch so and they want to engage with a community and they decided to go through towards health you know so creating health products they
+T:73 [11:18:38] François: They are creating a house which is called Odomar Pigge house. They have three now in the world. And you can enter, do medical checks, have a coffee there just because you are owner. So that's the sense of exclusivity. But I'm not sure that's really the direction we should go to. But the Odermarpige is still a good example.
+T:74 [11:18:40] Travis: And...
+T:75 [11:18:42] Travis: Strategically,
+T:76 [11:18:45] Travis: Are you thinking that...
+T:77 [11:18:49] Travis: we could create a generic luxury brand platform.
+T:78 [11:18:51] François: I think so.
+T:79 [11:19:10] Travis: Yeah, so I see this pattern, right? And maybe there are other clients too that tailored to the luxurious what's that common platform connecting different other luxury brands and then getting a commission for the referral, right, and then a hosting platform cost. And then obviously there's a
+T:80 [11:19:21] Travis: Data Insights and then we start pushing product like an Amazon almost like luxury cigar brands luxury Porsche right like like like we can kind of create the standard what that looks like on a global level so I kind of
+T:81 [11:19:24] Travis: I see an opportunity in that segment.
+T:82 [11:19:42] François: For me, I don't know if you know them, Nilsen or Kantar, those are the data specialists for retail. And they sometimes do those insights for luxury, but they just discuss with potential clients, you know. And then they map you. And for instance, they would say to, let's say, a new fancy car brand. Okay, this is you.
+T:83 [11:19:52] Travis: Mm-hmm.
+T:84 [11:20:02] François: Okay, these are the current customers of fancy cars and this is your market share that you could go and this is what it would cost you. But I think that's still a handmade way of doing things and we could do the same and say, okay, guys, you have this new caviar brand or whatever or you want to enter this market.
+T:85 [11:20:14] François: with this app, but of course it requires a lot of data crunching behind, but we could set, we could install that for you. The point is to have the app and then the data management is part of the consulting project.
+T:86 [11:20:21] François: Okay.
+T:87 [11:20:32] Travis: Yeah, of course. Yeah, this is interesting. So I'm reflecting on a project I did. I really enjoy cigars. And so what I did is I scrubbed the universe of cigar data like Reddit forums and private forums. And I found a database of a
+T:88 [11:20:44] Travis: Of all the cigar brands, like ever known, I scrubbed that and, like, I made a big database of cigar brands. And then I started asking questions against the data. Like, like...
+T:89 [11:21:04] Travis: what like in a given year where where is the flavor trend right and and where and where is the where are the flavor gaps right so we have like a sweet we have a spicy we have more earthy and and what and like you can you can begin to explore and then become more intimate with uh what season what
+T:90 [11:21:24] Travis: flavor, what income level, sentiment analysis. Why are people enjoying the product is actually more important than if they do, because then you can engage with that and evolve it. And I kind of get the sense there's a similar process.
+T:91 [11:21:25] Travis: problem set
+T:92 [11:21:27] Travis: baked in there as well.
+T:93 [11:21:34] François: Yeah, that's probably the next step and that's also why I think it can be universal, you know
+T:94 [11:21:38] Travis: Yeah, yeah, this is cool. I think there's a big opportunity for sure
+T:95 [11:21:57] François: I'm not sure that this house can pay so much, but ultimately we'll just tailor-made something for our, you know, we can even just do snapshot of a potential app and just, okay, that's the app we could build in two days. We focus on the UK. Can you imagine what we can do if we focus on your 10 key markets? Our goal is to say we...
+T:96 [11:22:04] François: Do an uplift of 15, 30% of your revenue by targeting potential new customers that you cannot reach.
+T:97 [11:22:21] Travis: Yeah. Yeah, that's what I was getting into with the referral, which it goes back to that problem set. What business problem are they solving? Like, I agree in principle. They should do it. But like, okay, why? I think a really good monetization play would be what is it going to cost us to host? And then what is it?
+T:98 [11:22:24] Travis: How can we build a revenue?
+T:99 [11:22:37] Travis: pathway so that it could be a subscription and maybe we can connect these retailers for these luxury brand and maybe it's just a percentage like a marketing cut or a flat fee or both.
+T:100 [11:22:56] Travis: like an implementation for a thousand euros and then a 200 euro a month follow up but then you multiply that out by a couple hundred or a thousand places it yeah it's a revenue center and um it's relative you know i'll need to do homework on what is the cost to host um but i i see it as a big opportunity
+T:101 [11:23:16] Travis: Yeah.
+T:102 [11:23:16] François: Yeah, I think we can do the setup easy for them and then we do this revenue stream and say we start by the UK and we say that every six months we do a new country. We follow first your roadmap and then we keep the IP and say now we start to sell that to other other brands.
+T:103 [11:23:35] Travis: Yeah, this is a data monetization play. I don't really see it. I mean, I don't know anything about the product, but I don't think we can really get to, we can increase your revenue by X percentage. But I think it's a really good data monetization play. For the same reason why Facebook.
+T:104 [11:23:54] Travis: makes money, right? It's a free product. How is it that they're a trillion euro company, right? Google, same thing. Fundamentally, it's free. Well, how do they generate revenue? Well, it's actually the data insights and we can sell back the analytics to the people who need and drive revenue.
+T:105 [11:23:55] François: Yeah, with dashboards and some, yeah.
+T:106 [11:24:05] Travis: Exactly. And you can just nickel and dime, you know, 10 years, 100 euros, and then multiply that out by a global footprint. And suddenly it's a million a euro product.
+T:107 [11:24:24] François: Yeah, that's okay, that sounds like a plan I like to hear. So I'll do the structure on my own, just tell you, okay, that's how it should look like, the data crunch. And then on your side, you just tell me, okay, that's what's feasible in one day to day, just to have an impression. But I think what's more...
+T:108 [11:24:42] François: The important is we agree now on the structure and how it should look like. And for them, we say, okay, we install you the product, it doesn't cost you so much. We can support you with the sales, but that's another part. And you register to our product and every month we make it evolve for you.
+T:109 [11:24:43] Travis: Yeah, exactly.
+T:110 [11:24:44] François: That could be an option.
+T:111 [11:24:56] François: Yeah.
+T:112 [11:24:58] Travis: Yeah, exactly. That's totally a viable thing. And then lay in their like payment milestones, right? Like basically pay for the future. It almost sounds like a good longer play product, you know. That's what I sense going on here.
+T:113 [11:25:01] Travis: Happy.
+T:114 [11:25:03] François: rather than just short advisory.
+T:115 [11:25:07] Travis: Yeah, or a big bang like you know drop 200k on a product you know I don't I don't think that
+T:116 [11:25:27] Travis: the way the project seems doesn't sound like we'll get to a point where it's like, okay, it's going to cost you, you know, it's going to cost us 30K, but we can charge them 100K and make the difference. I don't really see that happening unless we can detect, you know, unless we can do the homework and say, well, we can increase your revenue. That tends to be super...
+T:117 [11:25:30] Travis: speculative and I don't know if that that approach would work in this case.
+T:118 [11:25:37] Travis: Yeah. Yeah.
+T:119 [11:25:39] François: No, and I'm not even sure that what they had in mind at first. So I think they are just focused on this community. That's where it's basically data monetization for us.
+T:120 [11:25:40] Travis: Yeah, exactly.
+T:121 [11:25:53] François: Okay, then thank you, Travis, for your time in this discussion. I'll do my homework and share a stream of content with you and Eve and we see how we can propose them something, but I think we are on good track now.
+T:122 [11:25:54] Travis: Yeah, sounds good.
+T:123 [11:25:56] François: Thank you so much, Travis.
+T:124 [11:25:58] Travis: Thanks for that. Thank you. Right now.
+T:125 [11:25:59] François: Have a nice day. Bye.
+T:126 [11:26:00] François: Thank you.

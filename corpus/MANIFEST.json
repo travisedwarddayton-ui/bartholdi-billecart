@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-09-04T12:03:16+00:00",
+  "generator": "tools/corpus_build.py",
+  "sources": {
+    "E": {
+      "corpus_file": "email_2026-09-04_first_deck_and_poc.txt",
+      "origin_path": "/home/deathstar/clients/bartholdi-billecart/inbound-2026-09-04/2026-09-04_francois_billecart_first_deck_and_poc.eml",
+      "origin_sha256": "22f847075c97fb4ea14fc0487ec7032f347255e498541adbb47d9d6a793470dd",
+      "origin_bytes": 14286,
+      "extracted_by": "render_email",
+      "text_sha256": "5bf668ef1720baf3e0a25fcea5dfe57a7a6e6d3f2e77dbee41d3460666e8fa02",
+      "text_chars": 1953,
+      "title": "Billecart-Salmon : First deck & POC",
+      "authority": 1,
+      "occurred_at": "2026-09-04T13:31:42+02:00",
+      "note": "The ask. States scope, market, comparison brands, timeline and owners. Wins on all of those.",
+      "meta": {
+        "title": "Billecart-Salmon : First deck & POC",
+        "occurred_at": "2026-09-04T13:31:42+02:00",
+        "author": "François Hoehlinger <francois@bartholdi-advisory.com>",
+        "items": 12,
+        "links": [
+          "https://docs.google.com/presentation/d/1YvTAodyrINWkM7Dpknm-tX1opLNXnq1s/edit?slide=id.p10#slide=id.p10"
+        ]
+      }
+    },
+    "D": {
+      "corpus_file": "deck_2026-09-04_billecart_lovers_fr.txt",
+      "origin_path": "/home/deathstar/clients/bartholdi-billecart/inbound-2026-09-04/BillecartLovers_UKPilot_Deck_04Sept2026_FR.pptx",
+      "origin_sha256": "f11c9ba281619537c1c89c6825af840f0cf00f73a2acec03eec167489c106c66",
+      "origin_bytes": 1922229,
+      "extracted_by": "render_deck",
+      "text_sha256": "5fbe733c999dd5bfa4d2be35e152d9d2dbc7509c5e762fb68ffae6b6f98af2f4",
+      "text_chars": 10334,
+      "title": "BillecartLovers_UKPilot_Deck_04Sept2026_FR.pptx",
+      "authority": 2,
+      "occurred_at": "2026-09-04",
+      "note": "The concept. Fixes the grain (account, never individual), the guardrails, the cohort and the day 0/15/90 plan. Built on François's side with PptxGenJS; its 'verified' labels are mockup content with no evidence trail on our side.",
+      "meta": {
+        "title": "BillecartLovers_UKPilot_Deck_04Sept2026_FR.pptx",
+        "slides": 11,
+        "created": "2026-09-04T07:27:39",
+        "creator": "PptxGenJS",
+        "occurred_at": "2026-09-04"
+      }
+    },
+    "T": {
+      "corpus_file": "call_2026-09-03_quick_chat.txt",
+      "origin_path": "/home/deathstar/clients/bartholdi-billecart/transcripts/2026-09-03_quick_chat_travis_francois_segments.json",
+      "origin_sha256": "9626fe30e58f9fedc5d10d82e781534909b4822c77ac53e2a3837a00f26e5731",
+      "origin_bytes": 28049,
+      "extracted_by": "render_transcript",
+      "text_sha256": "cc05930ee56628a99bf2f6cb52c426f7b8a5ad3a7bd73b57757d778d1ded45b5",
+      "text_chars": 20816,
+      "title": "Quick chat - Travis x François, 2026-09-03",
+      "authority": 3,
+      "occurred_at": "2026-09-03T11:07:38+02:00",
+      "note": "Intent only. Machine transcription at medium confidence of a mixed far end. Carries the prospect's own words as relayed by François, and the positions Travis took.",
+      "meta": {
+        "title": "Quick chat - Travis x François, 2026-09-03",
+        "segments": 126,
+        "occurred_at": "2026-09-03T11:07:38+02:00",
+        "lakehouse_row": "Bartholdi.conversations conversation_id=meeting:cebdd7b6c15c8b58e70cddbf"
+      }
+    }
+  }
+}

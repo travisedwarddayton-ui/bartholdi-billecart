@@ -1,0 +1,234 @@
+===== SLIDE 1 =====
+BARTHOLDI LABS  ·  CONCEPT DE PILOTE ROYAUME-UNI
+Billecart Lovers
+Un pilote communautaire pour Billecart Salmon au Royaume-Uni, construit compte par compte et jamais sur un fichier client que la maison ne possède pas.
+9
+Comptes UK déjà cartographiés et vérifiés
+4
+Maisons indépendantes prises comme repères
+2
+Méthodes clés pour construire le pilote
+Préparé pour François Hoehlinger  —  4 septembre 2026
+[image Google Shape;30;p1 2126400x2126400 EMU]
+
+===== SLIDE 2 =====
+LE BRIEF
+Trois questions qui méritent une réponse
+CONTEXTE
+01
+QUESTION
+Comment toucher les bons acheteurs sans fichier client ?
+Billecart Salmon ne détient aujourd'hui aucune liste d'acheteurs finaux. Chaque vente au Royaume-Uni passe par un distributeur, un club ou un hôtel qui possède la relation.
+02
+QUESTION
+Comment bâtir une communauté sans devenir une liste de diffusion de plus ?
+Une maison indépendante capte l'attention par la rareté et l'accès, pas par la diffusion large. Le format doit se rapprocher d'une invitation plutôt que d'une newsletter, tout en protégeant la data et sa confidentialité.
+03
+QUESTION
+Que protège l'indépendance, et que coûte-t-elle en portée ?
+L'actionnariat familial est l'histoire que Billecart raconte. Le pilote doit gagner en portée sans emprunter les leviers d'échelle d'une maison de conglomérat.
+AUJOURD'HUI
+Aucun des neuf comptes (lieux) déjà cartographiés n'alimente aujourd'hui une vue partagée. Chaque relation vit dans une boîte mail séparée, et personne à la maison ne peut voir le motif d'ensemble.
+Bartholdi Labs  —  Pilote Billecart Lovers, Royaume-Uni
+2
+
+===== SLIDE 3 =====
+LA MÉTHODE
+Quatre décisions définissent le pilote
+MÉTHODE
+1
+CONTENANT
+Une plateforme privée, pas une page publique
+Le pilote vit derrière une connexion, construit et hébergé par Bartholdi Labs, jamais exposé aux moteurs de recherche ou aux réseaux sociaux.
+Le projet est hébergé sur des serveurs sécurisé et la date est complètement anonyme.
+2
+TAILLE
+150 à 300 membres fondateurs
+Amorcé à partir des neuf comptes UK cartographiés, croissance uniquement par parrainage. Assez restreint pour rester personnel, assez large pour compter.
+L’idée est de capter d’abord les “ambassadeurs de la marque” puis de recouper par géographies et habitudes de consommation.
+3
+LIEU
+Des lieux partenaires, aucun bien immobilier dédié
+Les événements se tiennent chez des clubs, cavistes à cigares et yacht clubs indépendants déjà existants.
+Création d’une cartographie claire par typologie, et point de comparaison avec la concurrence directe et indirecte.
+4
+PORTÉE
+Le partenaire invite, la personne s'inscrit
+Billecart n'assemble jamais seule une liste d'acheteurs. Un nom n'arrive qu'une fois la personne inscrite de son propre chef.
+RÈGLE
+Faire grandir la communauté comme une maison indépendante fait grandir une relation client : par des personnes qui se font déjà confiance, une introduction à la fois (comme le modèle Whispers de Rolls-Royce)
+Bartholdi Labs  —  Pilote Billecart Lovers, Royaume-Uni
+3
+
+===== SLIDE 4 =====
+LE BENCHMARK
+Quatre maisons indépendantes, quatre méthodes
+RECHERCHE
+CHAMPAGNE, CONTRÔLE FAMILIAL
+Bollinger
+Storytelling patrimonial et endorsement du circuit, outillage communautaire direct limité
+CHAMPAGNE, PROPRIÉTÉ FAMILIALE
+Pol Roger
+Relations institutionnelles (héritage Churchill) plutôt que construction communautaire digitale
+HORLOGERIE, INDÉPENDANTE
+H. Moser & Cie
+Contenu provocateur et réseau de collectionneurs bâti sur la rareté, pas sur le volume
+CAVIAR, FONDATION FAMILIALE
+Petrossian
+Présence portée par le retail, avec un cercle de fidélité plutôt qu'un club sur invitation
+VERDICT DE LA RECETTE
+Aucune des quatre ne fait tourner une communauté transverse sur invitation au niveau que propose ce pilote. Billecart-Salmon peut s’inspirer de la notion de communauté rare et exclusive au travers d’un système d’enregistrement et de parrainage, une fois le mapping clairement établi, sur le modèle de Whispers (présence mondiale, évènements exclusifs, conciergerie de luxe).
+Bartholdi Labs  —  Pilote Billecart Lovers, Royaume-Uni
+4
+[image Google Shape;138;p4 1117475x1117475 EMU]
+[image Google Shape;139;p4 1115568x1115568 EMU]
+[image Google Shape;140;p4 1115568x1115568 EMU]
+[image Google Shape;141;p4 1115568x1115568 EMU]
+
+===== SLIDE 5 =====
+LE SOCLE
+Neuf comptes, cartographiés et vérifiés
+POINT DE DÉPART
+Avant même qu'une plateforme n'existe, la cartographie des comptes au Royaume-Uni existe déjà. C'est la liste de départ que lit le tableau de bord du pilote dès le premier jour, et la raison pour laquelle la cohorte fondatrice ne part pas de zéro.
+67 Pall Mall
+Club privé
+VÉRIFIÉ
+Berry Bros & Rudd
+Distributeur, depuis 1698
+VÉRIFIÉ
+Maybourne Group
+Hôtellerie, 6 adresses
+VÉRIFIÉ
+Harvey Nichols
+Grand magasin
+VÉRIFIÉ
+Selfridges
+Grand magasin
+VÉRIFIÉ
+The Wine Society
+Distributeur
+VÉRIFIÉ
+Huntsman Savile Row
+Partenaire signé
+VÉRIFIÉ
+Bonhams Fine & Rare Wines
+Maison de vente
+À CONFIRMER
+Relais & Châteaux
+Réseau mondial
+À CONFIRMER
+Bartholdi Labs  —  Pilote Billecart Lovers, Royaume-Uni
+5
+[image Google Shape;191;p5 4572000x2743193 EMU]
+67 Pall Mall - Londres
+
+===== SLIDE 6 =====
+PILOTE EN ACTION — 1 SUR 3
+Tableau de bord d'intelligence compte
+PILOTE EN ACTION
+[image Google Shape;204;p6 7818120x4397693 EMU]
+CE QUE L'ON VOIT
+Le compte, pas l'individu
+Chaque carte est un club, un distributeur ou un hôtel. Aucun particulier n'est nommé ni suivi.
+Statut de vérification
+Chaque compte indique comment et quand la relation a été confirmée.
+Potentiel communautaire
+Une notation simple en quatre points signale où un partenariat pourrait s'étendre à des événements.
+Filtrable par type
+Clubs privés, distributeurs, hôtellerie et maisons de vente, filtrés en un clic.
+Bartholdi Labs  —  Pilote Billecart Lovers, Royaume-Uni
+6
+
+===== SLIDE 7 =====
+PILOTE EN ACTION — 2 SUR 3
+Événements et réseau de partenaires
+PILOTE EN ACTION
+[image Google Shape;231;p7 7818120x3713607 EMU]
+CE QUE L'ON VOIT
+Accueilli, jamais construit
+Chaque événement se tient dans un lieu déjà existant. Ni bien immobilier, ni bail, ni coût fixe.
+Indépendance vérifiée
+Chaque partenaire est confirmé comme familial ou détenu par ses membres avant de rejoindre le répertoire.
+Transverse aux catégories
+Cavistes à cigares, clubs de golf et yacht clubs figurent dans le même répertoire que la maison elle-même.
+Privilège réciproque
+Une visite de cave à Mareuil sur Aÿ est le seul événement que Billecart organise sur son propre terrain.
+Bartholdi Labs  —  Pilote Billecart Lovers, Royaume-Uni
+7
+
+===== SLIDE 8 =====
+PILOTE EN ACTION — 3 SUR 3
+Portée et ciblage, sans fichier client
+PILOTE EN ACTION
+[image Google Shape;258;p8 7818120x3371564 EMU]
+CE QUE L'ON VOIT
+Le partenaire détient la liste
+Le club ou le commerçant invite depuis sa propre liste d'invités, via son propre canal.
+L'auto-sélection d'abord
+Un nom n'atteint Billecart qu'une fois la personne inscrite de son propre chef.
+Ciblage au niveau compte
+Les filtres portent sur le type de compte, la région et le statut du partenariat, jamais sur une personne nommée.
+Une limite stricte
+L'identité individuelle, l'historique d'achat et le patrimoine déduit ne sont jamais disponibles comme filtres.
+Bartholdi Labs  —  Pilote Billecart Lovers, Royaume-Uni
+8
+
+===== SLIDE 9 =====
+EXEMPLES
+Un club, entre exclusivité et services de luxe : Whispers
+L’EXEMPLE
+CE QUE L'ON VOIT
+Une éligibilité simple
+Une clé d’entrée simple, qui rassemble des acheteurs autour d’une marque (posséder une RR produite à Goodwood depuis 2003)
+Un réseau discret et cooptant
+Chaque membre peut désigner un “+1” faisant grandir la communauté par cooptation.
+Un canal d’échanges privilégiés
+Un canal privé et sécurisé entre les membres et la direction, une place de marché de produits rares et curatés et contenus éditoriaux dédiés.
+Des expériences uniques
+Accès aux coulisses de grands évènements, expéditions organisées, essais sur circuits, évènements hébergés.
+Bartholdi Labs  —  Pilote Billecart Lovers, Royaume-Uni
+8
+LA CITATION
+(Thorsten Müller-Ötvos, ex-CEO de Rolls Royce)
+“Whispers est une offre totalement unique, une porte d’entrée numérique vers un monde de luxe curaté, offrant des expériences transformatrices, des produits rares et désirables”
+La cible : entrepreneurs, chefs d’Etat, membres de familles royales, personnalités, philanthropes, collectionneurs d’art.
+[image Google Shape;303;g3fa1aa5813a_0_5 7891200x3444600 EMU]
+
+===== SLIDE 10 =====
+GARDE-FOUS
+Ce que ce pilote exclut délibérément
+DISCIPLINE
+LIMITE
+Aucun fichier d'acheteurs
+Billecart ne construit, n'achète ni ne reçoit de liste de particuliers pour lancer ce pilote. Le compte reste l'unité d'enregistrement tant qu'une personne ne s'est pas inscrite elle-même.
+LIMITE
+Aucun lieu dédié
+Contrairement à la maison Whispers de Rolls Royce, le pilote emprunte des lieux partenaires plutôt que de louer ou construire sa propre adresse.
+LIMITE
+Aucun profilage silencieux
+Il n'y a aucun scoring d'individus en coulisses. Ce que le tableau de bord montre à un opérateur est exactement ce qu'une revue de conformité verrait.
+LIMITE
+Aucune échelle de conglomérat empruntée
+Chaque partenaire du répertoire est détenu de façon indépendante. Le Wentworth Club et les marinas opérées par MDL ont été examinés et écartés sur cette base.
+UTILISATION DES RESEAUX
+En parallèle de la construction de la plateforme, nous lancerons une reconnaissance complète sur le territoire des consommateurs “connus” de la marque (via Instagram, Linkedin, autres réseaux clés). Cette double vérification permettra d’établir un poids clé des consommateurs connus (vs non connus) et une cartographie claire.
+Bartholdi Labs  —  Pilote Billecart Lovers, Royaume-Uni
+9
+
+===== SLIDE 11 =====
+PROCHAINE ÉTAPE
+Confirmer la cohorte fondatrice et les trois premiers événements
+JOUR 0
+Décision
+Confirmer la cible de cohorte fondatrice et la géographie.
+Lancement de l’outil d’analyse des clients connus.
+Lancement de l’outil de plateforme pour évaluation de la cartographie.
+JOUR 15
+Premières invitations
+Sautter of Mount Street et Swinley Forest confirment les dates, les partenaires envoient leurs propres invitations.
+JOUR 90
+Première lecture
+Volume d'inscriptions, présence et effet de parrainage évalués au regard de la base des neuf comptes.
+Contact
+francois@bartholdi-advisory.com
+Bartholdi Labs  —  Pilote Billecart Lovers, Royaume-Uni

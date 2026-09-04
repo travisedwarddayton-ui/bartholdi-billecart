@@ -1,0 +1,25 @@
+150 units, 150 to embed, 0 vectors preserved
+created Billecart.artifacts with 150 rows
+REQ-BILLECART-V1-20260904 2026-09-04
+  stakeholder=7, driver=8, use_case=8, functional=32, data=27, open_question=11
+  functional: 26 stated, 3 derived, 3 open
+  every quote present verbatim in the row it cites
+  wrote documents/REQUIREMENTS_20260904.md
+created Billecart.requirements with 93 rows
+SEI Quality Attribute Workshop, CMU/SEI-2003-TR-016
+QAW-BILLECART-V1-20260904, 2026-09-04
+  13 quality attributes, 9 architectural drivers
+  20 scenarios, all refined, 9 gating a milestone
+  step 7: surrogate, stakeholder_votes null on every row
+   1.  4.5  Time to first tool           A first tool is shown to the client in September
+   2.  4.0  Privacy by data minimisation A partner tries to hand over its guest list
+   3.  4.0  Veracity and provenance      An account shows as verified
+   4.  3.5  Privacy by data minimisation An operator looks for a filter on a named person
+   5.  3.5  Transparency and auditabilit A compliance reviewer asks to see what the operator sees
+   6.  3.5  Security                     A crawler or anonymous visitor reaches the platform
+   7.  3.5  Data residency               The house's IT asks where the data is processed
+   8.  3.5  Regulatory compliance        A registered person asks to be forgotten
+  every quote present verbatim in the row it cites
+  wrote documents/QAW_20260904.md
+created Billecart.qaw_scenarios with 20 rows
+created Billecart.qaw_workshop with 14 rows

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+poc/cockpit/state.sqlite
+logs/*.json
+!logs/.keep

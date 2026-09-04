@@ -1,0 +1,63 @@
+{
+ "67 Pall Mall, St James's, London SW1Y 5ES, London, United Kingdom": {
+  "lat": 51.5057719,
+  "lon": -0.1363183,
+  "display": "Pall Mall, St. James's, Westminster, Victoria, City of Westminster, Greater London, England, SW1Y 5HD, United Kingdom"
+ },
+ "63 Pall Mall, London SW1Y 5HZ, London, United Kingdom": {
+  "lat": 51.5053464,
+  "lon": -0.1376862,
+  "display": "Pall Mall, St. James's, Westminster, Victoria, City of Westminster, Greater London, England, SW1Y 5HZ, United Kingdom"
+ },
+ "Claridge's, Brook Street, London W1K 4HR, London, United Kingdom": {
+  "lat": 51.5125194,
+  "lon": -0.1475256,
+  "display": "Claridge's, 47-57, Brook Street, East Marylebone, Mayfair, City of Westminster, Greater London, England, W1K 4HR, United Kingdom"
+ },
+ "109-125 Knightsbridge, London SW1X 7RJ, London, United Kingdom": {
+  "lat": 51.5015401,
+  "lon": -0.1597185,
+  "display": "Harvey Nichols, 109-125, Knightsbridge, Hans Town, Chelsea, Royal Borough of Kensington and Chelsea, Greater London, England, SW1X 7RJ, United Kingdom"
+ },
+ "400 Oxford Street, London W1A 1AB, London, United Kingdom": {
+  "lat": 51.5151766,
+  "lon": -0.1523899,
+  "display": "Pizza Pilgrims, 400, Oxford Street, East Marylebone, Mayfair, City of Westminster, Greater London, England, W1A 1AB, United Kingdom"
+ },
+ "Gunnels Wood Road, Stevenage SG1 2BT, Stevenage, United Kingdom": {
+  "lat": 51.8961681,
+  "lon": -0.2091091,
+  "display": "Gunnels Wood Road, Norton Green, Stevenage, Hertfordshire, England, SG1 2LP, United Kingdom"
+ },
+ "11 Savile Row, London W1S 3PS, London, United Kingdom": {
+  "lat": 51.5109328,
+  "lon": -0.1400346,
+  "display": "11, Savile Row, St. James's, East Marylebone, Mayfair, City of Westminster, Greater London, England, W1S 3QF, United Kingdom"
+ },
+ "101 New Bond Street, London W1S 1SR, London, United Kingdom": {
+  "lat": 51.5136098,
+  "lon": -0.1467428,
+  "display": "Bonhams, 101, New Bond Street, East Marylebone, Mayfair, City of Westminster, Greater London, England, W1S 1RX, United Kingdom"
+ },
+ "Relais & Châteaux, London, United Kingdom": null,
+ "3-7 Davies Street, Mayfair, London W1K 3LD, London, United Kingdom": {
+  "lat": 51.5107446,
+  "lon": -0.1476667,
+  "display": "Hedonism Wines, 3-7, Davies Street, East Marylebone, Mayfair, City of Westminster, Greater London, England, W1K 3LD, United Kingdom"
+ },
+ "London, London, United Kingdom": {
+  "lat": 51.5156177,
+  "lon": -0.0919983,
+  "display": "City of London, Greater London, England, United Kingdom"
+ },
+ "26 Wyle Cop, Shrewsbury SY1 1XD, Shrewsbury, United Kingdom": {
+  "lat": 52.7062587,
+  "lon": -2.7499219,
+  "display": "A Taste of Tanners, 26, Wyle Cop, Coleham, Shrewsbury, Shropshire, England, SY1 1XD, United Kingdom"
+ },
+ "21 Northcote Road, Battersea, London SW11 1NG, London, United Kingdom": {
+  "lat": 51.4541715,
+  "lon": -0.1640301,
+  "display": "Northcote Road, Clapham Junction, London Borough of Wandsworth, Greater London, England, SW11 6QE, United Kingdom"
+ }
+}

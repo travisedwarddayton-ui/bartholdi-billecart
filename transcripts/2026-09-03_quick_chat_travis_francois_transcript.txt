@@ -1,0 +1,126 @@
+[11:07:51] them: projects are taking care of because I think beta is really important. We're going to have a two days audit also for a French company. Probably we won't need you at that point, but.
+[11:07:52] them: Thank you.
+[11:08:12] them: Let's see how we manage that, but that's also can also become a very big project. And I think that's part also of the discussion when it comes to the back of the back of his discussions. I think once we have a bit more cash in the bank, we can also go towards easier solution because I like the approach of layering.
+[11:08:21] you : Mm-hmm.
+[11:08:31] them: bring the danger of the data because I think we do need as we said like laptops and so on that's not really the problem it's more about we need a structure that understands what are the risks at each and every level and then we can go forward with that so we are working also on the cash injection problematics
+[11:08:35] you : Yes, sir.
+[11:08:49] them: because we are only at the very beginning. But you know, it's going to also come with all the projects we are able to land. So that's, it's a rat race in the end. So I'm not really worried about that. It's just like for the next few weeks, few months, we just need to be a bit creative, let's call it this way. But.
+[11:09:04] them: 100 times, 100 times.
+[11:09:07] you : Yeah, hybrid. Hybrid approach is completely reasonable. And it allows us more importantly, I'm sorry, to answer how do we manage our client data? And we're going to be asked that question under pressure when we do a next project. Yeah, 100. And we should be able to show, here's the architecture, right? That's why I want to be able to show.
+[11:09:09] you : I want to get it down as soon as possible.
+[11:09:29] them: Of course and whatever we will have to add we will add that on top. So we need to be sure that the basis, the foundation is good still. So that's good to hear and I'm really happy that we have you on board because now we know that this part first delivers value but also delivers security.
+[11:09:33] you : Mm-hmm.
+[11:09:48] them: and I would say stability also to the overall project because we will of course move from consulting to IT delivery very fast. That's that's also part of the objective. Regarding that we had a discussion on Monday with a prospect that I found which is a very luxury champagne house.
+[11:10:07] you : Super easy.
+[11:10:08] them: They have a bit of the same problem as the watchmaker we are discussing with, which is also a very high-end watchmaker. And I think we can impress them easily. I don't know how easy, because that's more on your table than mine. But so basically what they do, they sell champagne, but they...
+[11:10:14] them: They don't sell in retail. They are a luxury brand. They are sold to Somelier or Star Restaurant.
+[11:10:33] them: And they want to create this kind of community sense of their high network's value in whatever. And they don't know how to start. And they manage their sales on one side, which is fine. But they don't really know who's consuming what. And I think we can with a small POC on one country.
+[11:10:38] you : Mm-hmm.
+[11:10:40] them: and I think UK can be a very interesting one, deliver them kind of a platform.
+[11:10:51] them: Because their end goal is to say, and I quote, if I go to Hong Kong or Tokyo, I would like to have a dinner with my 10 best client. And I don't really know how to do that.
+[11:10:53] you : That's a big problem.
+[11:11:00] you : Okay. What else do they mean by a community?
+[11:11:20] them: So I think they would like to enlarge their understanding of community and that's what we discussed. So 10 best clients, yes, but who are your next 100, you know, and who are your next thousand? Because the best selling point you have is to be able to contact them directly, whether it's true information.
+[11:11:39] them: luxury brands they don't really do that or whether it's through exclusivity, exclusive events, deliveries and so on. And I think that's the first step and the second step which is of course behind is how do I contact people that look like this, but they don't consume me and they take another fancy brand. And that's a bit...
+[11:11:42] them: the idea behind. So it's just like a
+[11:11:42] you : Visibility.
+[11:11:53] you : Mm-hmm.
+[11:12:01] them: Exactly. I think it's just like a small cockpit of okay those are the places in London where you can potentially find my brand and these are the type of people we can match. I think for me it's geography and also scrapping some networks. They mention a lot.
+[11:12:04] them: Instagram, LinkedIn.
+[11:12:09] them: They are like, yeah, on Instagram, we know who are our consumer because they post about us.
+[11:12:10] you : Mm-hmm.
+[11:12:14] them: But there are people who are actually consuming a lot and they are quite discreet about that. So we need to kind of...
+[11:12:15] you : Mm-hmm.
+[11:12:17] them: cross-fact this.
+[11:12:22] them: Thank you.
+[11:12:37] you : Yeah, so there are, as we're talking, a couple of things coming to mind. Do they also cross-sell into other industries, say cigars or luxury food items that that kind of cross well? Or do they just really focus on their main product?
+[11:12:44] you : Yeah.
+[11:12:57] them: That's a very good question. I would naturally say yes. You mentioned caviar or stuff like that. So I'm a cigar. I'm not sure that caviar I would say so. That would need some more exploration on my side. But what I can do for you so that it doesn't take you to risk because that's not the point is to kind of imagine.
+[11:13:07] you : Mm-hmm.
+[11:13:16] them: on the list where we can find those. And I can also look at the partnerships they sign and so on. Even if they are quite discrete, you can scrap that. And probably we would say, okay, UK looks like this. You have London, you have few other key cities where you might find those high networks people. And...
+[11:13:26] them: Those are the commercial partnership or the Somelier or the small caves, you know, very discreet caves where you can buy those very expensive stuff.
+[11:13:46] you : Yeah. So this is what we need to do, that research, cross products, their tendencies to be in certain industries. Are they more IT guys? Are they more banking? Are they more golf players? Right. We need to build that database.
+[11:13:48] you : for management database.
+[11:13:51] you : That's a requirement.
+[11:14:02] you : I could start kind of idea, you know, create the ideation or what the user flow would look like. I think that's probably the first tangible thing to do.
+[11:14:22] you : Yeah, I think there's a huge opportunity here. I can see it. I would also do some research on this is a task that I can do is what do other people do in the industry, right? Like, does Ferrari do the same thing? Does Porsche do the same thing? And how do they do it? We can kind of clone their app to some degree and like, okay, what?
+[11:14:31] you : I can do some research from a technical replication standpoint. And then, you know, in our next check-in, I can tell you where I've come from.
+[11:14:43] you : Mm-hmm.
+[11:14:51] them: Yeah, I think that's the great idea and what I would like to envision is I don't know, it's a map of those are your potential current customers and potential customers and you know you have an off switch and you say this is Ferrari you mentioned or this is Petrochion for the caviar you know because which I just need to find.
+[11:14:54] them: find what's the closest in terms of DNA plus
+[11:14:55] you : Right? Exactly.
+[11:15:12] them: consumer that I can do because that's really customer markets and that's something I know how to do and then we just say okay this this company they have more data and they already do it this is how we can support you and that's what we've done in two days can you imagine if we do that in 30 or 60 days
+[11:15:31] you : Right. Right. Okay. Another thing is this sounds fantastic. The business question is why, why now? What problem does it really solve? Is it a shiny thing? Or, you mentioned a problem with, I can't schedule dinner with my top 10 clients.
+[11:15:46] you : That's a huge opportunity cost. Like if you don't know who your clients are, you can't engage with them. But how are they measuring the real business value of that seemingly good concept?
+[11:16:04] you : Mm-hmm.
+[11:16:04] them: That's a question we need to ask them. My understanding would be if I would be the business owner, it would be I can communicate with people who are not our client yet, but they look so much like potential clients. That's probably how it's it. Because I don't know how you put value a value tag on okay, now I know basically all.
+[11:16:07] them: All my customers, what's the point behind that?
+[11:16:25] you : Yeah, it's super speculative. It's always expensive up front. And then usually it results in disappointment. That's always the pattern. So if we hold, if we could tell them like, okay, this product we can bring to you will increase your revenue by 30%.
+[11:16:42] them: Yeah, exactly.
+[11:16:44] you : in 12 months. Like that's the ideal state. There's some research that needs to be done here. And I think we can use, again, I'll go back to using analogous industries. And by the way, your Porsche drivers are probably the wine drinkers too, right? And they're probably wearing that same watch that you're talking about.
+[11:16:54] them: Yeah.
+[11:16:56] you : thinking about, right? So they're probably wearing a Rolex, they're probably driving a Porsche, they're probably, you know, so these problems and these tendencies actually travel in clusters and that's kind of what we need to know.
+[11:17:09] you : Mm-hmm.
+[11:17:13] you : Exactly.
+[11:17:16] them: I think so and the end goal exactly as you mentioned for me it's not the repeat for your current customers. It's more like how do I convince somebody who drinks brand A to switch to your brain? That's probably how I would approach that because otherwise it's just a fancy nice tool and nobody and nobody will finance that because it's still a small.
+[11:17:17] them: out, you know, so.
+[11:17:33] you : That's why I call that risk out now. And that's what it's, you know, that's what it smells like to me. It's like, it's a shiny thing. I really want to get to a number. How much money can we make them in 12 months? And then that's going to be the closing deal in my mind.
+[11:17:42] you : Mm-hmm.
+[11:17:51] them: Yeah, and that's also the ability to replicate. They have a huge focus on Germany, for instance, and I think Germany will be the pilot if we sign with them. And that's really a market. I know people are super discreet. They are connoisseur or they are not, you know, there is no in between. Like in France, we would randomly buy such a bottle. That's...
+[11:17:51] you : Mm-hmm.
+[11:18:00] them: And I think that's a very good example versus what we do with the watchmaking. So, Ode-Marie Pige, their problem is not about
+[11:18:20] them: knowing their customers because they know their customers but it's knowing what to offer them next that's their big problem because you don't buy every day a hundred thousand euro watch so and they want to engage with a community and they decided to go through towards health you know so creating health products they
+[11:18:38] them: They are creating a house which is called Odomar Pigge house. They have three now in the world. And you can enter, do medical checks, have a coffee there just because you are owner. So that's the sense of exclusivity. But I'm not sure that's really the direction we should go to. But the Odermarpige is still a good example.
+[11:18:40] you : And...
+[11:18:42] you : Strategically,
+[11:18:45] you : Are you thinking that...
+[11:18:49] you : we could create a generic luxury brand platform.
+[11:18:51] them: I think so.
+[11:19:10] you : Yeah, so I see this pattern, right? And maybe there are other clients too that tailored to the luxurious what's that common platform connecting different other luxury brands and then getting a commission for the referral, right, and then a hosting platform cost. And then obviously there's a
+[11:19:21] you : Data Insights and then we start pushing product like an Amazon almost like luxury cigar brands luxury Porsche right like like like we can kind of create the standard what that looks like on a global level so I kind of
+[11:19:24] you : I see an opportunity in that segment.
+[11:19:42] them: For me, I don't know if you know them, Nilsen or Kantar, those are the data specialists for retail. And they sometimes do those insights for luxury, but they just discuss with potential clients, you know. And then they map you. And for instance, they would say to, let's say, a new fancy car brand. Okay, this is you.
+[11:19:52] you : Mm-hmm.
+[11:20:02] them: Okay, these are the current customers of fancy cars and this is your market share that you could go and this is what it would cost you. But I think that's still a handmade way of doing things and we could do the same and say, okay, guys, you have this new caviar brand or whatever or you want to enter this market.
+[11:20:14] them: with this app, but of course it requires a lot of data crunching behind, but we could set, we could install that for you. The point is to have the app and then the data management is part of the consulting project.
+[11:20:21] them: Okay.
+[11:20:32] you : Yeah, of course. Yeah, this is interesting. So I'm reflecting on a project I did. I really enjoy cigars. And so what I did is I scrubbed the universe of cigar data like Reddit forums and private forums. And I found a database of a
+[11:20:44] you : Of all the cigar brands, like ever known, I scrubbed that and, like, I made a big database of cigar brands. And then I started asking questions against the data. Like, like...
+[11:21:04] you : what like in a given year where where is the flavor trend right and and where and where is the where are the flavor gaps right so we have like a sweet we have a spicy we have more earthy and and what and like you can you can begin to explore and then become more intimate with uh what season what
+[11:21:24] you : flavor, what income level, sentiment analysis. Why are people enjoying the product is actually more important than if they do, because then you can engage with that and evolve it. And I kind of get the sense there's a similar process.
+[11:21:25] you : problem set
+[11:21:27] you : baked in there as well.
+[11:21:34] them: Yeah, that's probably the next step and that's also why I think it can be universal, you know
+[11:21:38] you : Yeah, yeah, this is cool. I think there's a big opportunity for sure
+[11:21:57] them: I'm not sure that this house can pay so much, but ultimately we'll just tailor-made something for our, you know, we can even just do snapshot of a potential app and just, okay, that's the app we could build in two days. We focus on the UK. Can you imagine what we can do if we focus on your 10 key markets? Our goal is to say we...
+[11:22:04] them: Do an uplift of 15, 30% of your revenue by targeting potential new customers that you cannot reach.
+[11:22:21] you : Yeah. Yeah, that's what I was getting into with the referral, which it goes back to that problem set. What business problem are they solving? Like, I agree in principle. They should do it. But like, okay, why? I think a really good monetization play would be what is it going to cost us to host? And then what is it?
+[11:22:24] you : How can we build a revenue?
+[11:22:37] you : pathway so that it could be a subscription and maybe we can connect these retailers for these luxury brand and maybe it's just a percentage like a marketing cut or a flat fee or both.
+[11:22:56] you : like an implementation for a thousand euros and then a 200 euro a month follow up but then you multiply that out by a couple hundred or a thousand places it yeah it's a revenue center and um it's relative you know i'll need to do homework on what is the cost to host um but i i see it as a big opportunity
+[11:23:16] you : Yeah.
+[11:23:16] them: Yeah, I think we can do the setup easy for them and then we do this revenue stream and say we start by the UK and we say that every six months we do a new country. We follow first your roadmap and then we keep the IP and say now we start to sell that to other other brands.
+[11:23:35] you : Yeah, this is a data monetization play. I don't really see it. I mean, I don't know anything about the product, but I don't think we can really get to, we can increase your revenue by X percentage. But I think it's a really good data monetization play. For the same reason why Facebook.
+[11:23:54] you : makes money, right? It's a free product. How is it that they're a trillion euro company, right? Google, same thing. Fundamentally, it's free. Well, how do they generate revenue? Well, it's actually the data insights and we can sell back the analytics to the people who need and drive revenue.
+[11:23:55] them: Yeah, with dashboards and some, yeah.
+[11:24:05] you : Exactly. And you can just nickel and dime, you know, 10 years, 100 euros, and then multiply that out by a global footprint. And suddenly it's a million a euro product.
+[11:24:24] them: Yeah, that's okay, that sounds like a plan I like to hear. So I'll do the structure on my own, just tell you, okay, that's how it should look like, the data crunch. And then on your side, you just tell me, okay, that's what's feasible in one day to day, just to have an impression. But I think what's more...
+[11:24:42] them: The important is we agree now on the structure and how it should look like. And for them, we say, okay, we install you the product, it doesn't cost you so much. We can support you with the sales, but that's another part. And you register to our product and every month we make it evolve for you.
+[11:24:43] you : Yeah, exactly.
+[11:24:44] them: That could be an option.
+[11:24:56] them: Yeah.
+[11:24:58] you : Yeah, exactly. That's totally a viable thing. And then lay in their like payment milestones, right? Like basically pay for the future. It almost sounds like a good longer play product, you know. That's what I sense going on here.
+[11:25:01] you : Happy.
+[11:25:03] them: rather than just short advisory.
+[11:25:07] you : Yeah, or a big bang like you know drop 200k on a product you know I don't I don't think that
+[11:25:27] you : the way the project seems doesn't sound like we'll get to a point where it's like, okay, it's going to cost you, you know, it's going to cost us 30K, but we can charge them 100K and make the difference. I don't really see that happening unless we can detect, you know, unless we can do the homework and say, well, we can increase your revenue. That tends to be super...
+[11:25:30] you : speculative and I don't know if that that approach would work in this case.
+[11:25:37] you : Yeah. Yeah.
+[11:25:39] them: No, and I'm not even sure that what they had in mind at first. So I think they are just focused on this community. That's where it's basically data monetization for us.
+[11:25:40] you : Yeah, exactly.
+[11:25:53] them: Okay, then thank you, Travis, for your time in this discussion. I'll do my homework and share a stream of content with you and Eve and we see how we can propose them something, but I think we are on good track now.
+[11:25:54] you : Yeah, sounds good.
+[11:25:56] them: Thank you so much, Travis.
+[11:25:58] you : Thanks for that. Thank you. Right now.
+[11:25:59] them: Have a nice day. Bye.
+[11:26:00] them: Thank you.

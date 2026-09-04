@@ -1,0 +1,10 @@
+{
+  "_note": "Canonical brand spellings and the aliases a page may use. The tenant's own brand is 'house'. Benchmarks come from E6 (Bollinger, Pol Roger, Petrossian) and deck slide 4 (H. Moser & Cie is a watchmaker and has no retail wine presence, so it is listed but not searched at wine merchants).",
+  "house": "Billecart-Salmon",
+  "brands": {
+    "Billecart-Salmon": {"aliases": ["Billecart Salmon", "Billecart-Salmon", "Billecart"], "slug": "billecart-salmon", "category": "champagne"},
+    "Bollinger": {"aliases": ["Bollinger"], "slug": "bollinger", "category": "champagne"},
+    "Pol Roger": {"aliases": ["Pol Roger", "Pol-Roger"], "slug": "pol-roger", "category": "champagne"},
+    "Petrossian": {"aliases": ["Petrossian"], "slug": "petrossian", "category": "caviar"}
+  }
+}

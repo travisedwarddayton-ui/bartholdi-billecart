@@ -1,0 +1,44 @@
+From: François Hoehlinger <francois@bartholdi-advisory.com>
+To: "Travis Dayton" <travis@bartholdi-advisory.com>, "Yves Cabanac"
+ <yves@bartholdi-advisory.com>
+Cc: À: Arnaud Sliwa-Biset <arnaud@wegrow-app.com>
+Date: Fri, 04 Sep 2026 13:31:42 +0200
+Subject: Billecart-Salmon : First deck & POC
+Message-ID: <CABR2vWsdgdzF757ZJo3pdF3DuOUnSBW6nRAVaGgjf2y2zUZu0g@mail.gmail.com>
+Links: https://docs.google.com/presentation/d/1YvTAodyrINWkM7Dpknm-tX1opLNXnq1s/edit?slide=id.p10#slide=id.p10
+
+===== E1 =====
+Dear Team,
+
+===== E2 =====
+Following our conversation with Billecart-Salmon, I would like to provide you an update on the work done and the next steps.
+
+===== E3 =====
+Our target: present a PPT with a community-based pilot for them to track their best customers and engage with them. For this presentation, we will use the United Kingdom, second market of champagne in volume, where Billecart-Salmon already has a presence.
+
+===== E4 =====
+The pilot: I would like to present to them a Pilot tool capable of tracking the date from various external sources + their input to map their customers and track their habits (data visualization).
+
+===== E5 =====
+This first source should allow us to push a proposal of a "Billecart Lovers" Club with the same blueprint as the Whispers club from Rolls-Royce.
+
+===== E6 =====
+The pilot will allow BS to visualize, understand, target and deploy exclusive actions on specific geographies. To serve this pilot, we decided with Travis to put comparison points with matching brands such as Bollinger, Pol Roger or Petrossian.
+
+===== E7 =====
+Happy to cross-check ideas.
+
+===== E8 =====
+The next steps : organize the pilot by EOW to be able to present them a first tool during the month of september.
+
+===== E9 =====
+Validate the framework of the pilot (Travis/François)
+
+===== E10 =====
+Organize the next client meeting (François)
+
+===== E11 =====
+Thank you for your help on this account,
+
+===== E12 =====
+Best regards

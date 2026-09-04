@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Billecart Lovers · Intelligence compte</title>
+<link rel="stylesheet" href="/static/leaflet.css">
+<style>
+  :root { --navy:#1c2a45; --gold:#c9a24a; --ink:#1b1f2a; --muted:#6b7280; --bg:#f4f5f7; --card:#fff; --ok:#1f7a4d; --warn:#b7791f; --bad:#9b2c2c; }
+  * { box-sizing:border-box } body { margin:0; font:14px/1.45 -apple-system, "Segoe UI", Inter, system-ui, sans-serif; color:var(--ink); background:var(--bg) }
+  header { background:var(--navy); color:#fff; display:flex; align-items:center; gap:18px; padding:12px 28px }
+  header .logo { width:36px; height:36px; border-radius:50%; border:2px solid var(--gold); display:grid; place-items:center; font-weight:700; color:var(--gold) }
+  header h1 { font-size:18px; margin:0 } header .sub { font-size:12px; opacity:.75 }
+  header .pill { margin-left:auto; border:1px solid var(--gold); color:var(--gold); border-radius:20px; padding:6px 14px; font-size:11px; letter-spacing:.08em; text-transform:uppercase }
+  header .role { background:var(--gold); color:var(--navy); border-radius:50%; width:32px; height:32px; display:grid; place-items:center; font-weight:700; font-size:12px }
+  main { padding:22px 28px; display:grid; grid-template-columns: 1.4fr 1fr; gap:20px; align-items:start }
+  h2 { margin:0 0 4px; font-size:24px } .lead { color:var(--muted); margin:0 0 14px }
+  .stats { display:flex; gap:12px; margin-bottom:12px } .stat { background:var(--card); border-radius:10px; padding:10px 16px; min-width:110px; box-shadow:0 1px 2px rgba(0,0,0,.06) }
+  .stat b { display:block; font-size:22px } .stat span { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 14px } .chip { border:1px solid #d5d8de; background:#fff; border-radius:20px; padding:6px 12px; cursor:pointer; font-size:13px }
+  .chip.on { background:var(--navy); color:#fff; border-color:var(--navy) } select { border:1px solid #d5d8de; border-radius:20px; padding:6px 10px; background:#fff }
+  #map { height:420px; border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,.08); background:#e8ebef }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:12px; margin-top:14px }
+  .card { background:var(--card); border-radius:12px; padding:14px 16px; box-shadow:0 1px 2px rgba(0,0,0,.06); cursor:pointer; border:1px solid transparent }
+  .card:hover { border-color:var(--gold) } .card .type { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:700 }
+  .card h3 { margin:2px 0 8px; font-size:16px } .badge { float:right; font-size:10px; font-weight:700; letter-spacing:.06em; border-radius:6px; padding:3px 7px; text-transform:uppercase }
+  .badge.verified { background:#e3f3ea; color:var(--ok) } .badge.to_confirm { background:#fbf1dc; color:var(--warn) } .badge.unverified { background:#f6e3e3; color:var(--bad) }
+  .kv { display:flex; justify-content:space-between; font-size:12px; margin:3px 0 } .kv span:first-child { color:var(--muted) } .kv span:last-child { font-weight:600; text-align:right; max-width:62% }
+  .brands { margin-top:8px; display:flex; gap:6px; flex-wrap:wrap } .brand { font-size:11px; border-radius:6px; padding:2px 7px; background:#eef0f3 } .brand.house { background:#e9e2cf; color:#6b5316; font-weight:700 }
+  .pot { margin-top:10px; border-top:1px solid #eee; padding-top:8px; font-size:12px; color:var(--muted) } .dots span { display:inline-block; width:22px; height:6px; border-radius:3px; background:#e5e7eb; margin-right:3px } .dots span.on { background:var(--gold) }
+  aside .panel { background:var(--card); border-radius:12px; padding:16px 18px; box-shadow:0 1px 2px rgba(0,0,0,.06); margin-bottom:16px }
+  aside h3 { margin:0 0 6px; font-size:15px } .how { font-size:11px; color:var(--muted); margin-top:4px }
+  .cmp { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #eee; font-size:13px } .cmp b { font-size:16px }
+  aside .panel.rule { background:var(--navy); color:#fff } .rule .t { color:var(--gold); font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:700 }
+  .facts { font-size:12px } .fact { border-bottom:1px solid #eee; padding:8px 0 } .fact .src { font-weight:700 } .fact .m { font-size:11px; color:var(--muted); word-break:break-all }
+  .fact.matched .src::before { content:"● "; color:var(--ok) } .fact.nomatch .src::before { content:"○ "; color:var(--bad) }
+  form.login { max-width:360px; margin:80px auto; background:#fff; padding:28px; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,.08) }
+  form.login input, form.login select, form.login button { width:100%; padding:10px; margin:6px 0 12px; border:1px solid #d5d8de; border-radius:8px; font-size:14px }
+  form.login button { background:var(--navy); color:#fff; border:0; cursor:pointer } .err { color:var(--bad); font-size:12px }
+  .potform { display:flex; gap:6px; margin-top:6px } .potform select, .potform input { flex:1; padding:5px 8px; border:1px solid #d5d8de; border-radius:6px; font-size:12px } .potform button { padding:5px 10px; border:0; border-radius:6px; background:var(--gold); color:var(--navy); font-weight:700; cursor:pointer }
+  .toggles label { display:flex; align-items:center; gap:8px; padding:4px 0; font-size:13px }
+  footer { padding:14px 28px; font-size:11px; color:var(--muted) }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">BL</div>
+  <div><h1>Billecart Lovers</h1><div class="sub">Intelligence compte, pilote Royaume-Uni</div></div>
+  <div class="pill">Niveau compte uniquement</div>
+  <div class="role" id="role">–</div>
+</header>
+
+<div id="login"></div>
+<main id="main" hidden>
+  <section>
+    <h2>Comptes Royaume-Uni</h2>
+    <p class="lead">Chaque carte est un compte, jamais une personne. Un statut « vérifié » indique comment, quand et depuis quelle source.</p>
+    <div class="stats" id="stats"></div>
+    <div class="chips" id="typeChips"></div>
+    <div class="chips">
+      <select id="region"><option value="">Toutes régions</option></select>
+      <select id="partnership"><option value="">Tout statut de partenariat</option><option value="verified">Vérifié</option><option value="to_confirm">À confirmer</option><option value="unverified">Non vérifié</option><option value="signed">Signé</option></select>
+      <select id="potential"><option value="">Tout potentiel</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    </div>
+    <div id="map"></div>
+    <div class="cards" id="cards"></div>
+  </section>
+  <aside>
+    <div class="panel">
+      <h3>Comparaison, marques repères</h3>
+      <div class="toggles" id="toggles"></div>
+      <div id="compare"></div>
+    </div>
+    <div class="panel rule">
+      <div class="t">Règle de lecture</div>
+      <div>Chaque chiffre affiché porte son mode de calcul et renvoie aux faits sources. Ce que l'opérateur voit est exactement ce qu'une revue de conformité verrait.</div>
+    </div>
+    <div class="panel" id="factsPanel"><h3>Faits sources</h3><div class="how">Cliquer une carte pour voir les faits derrière son statut.</div><div class="facts" id="facts"></div></div>
+  </aside>
+</main>
+<footer id="foot"></footer>
+
+<script src="/static/leaflet.js"></script>
+<script>
+const S = { accounts:[], summary:null, presence:[], filters:{type:"",region:"",partnership:"",potential:""}, overlays:{}, map:null, layer:null, ring:null, role:"" };
+const TYPES = {club:"Club privé", distributor:"Distributeur", hotel:"Hôtellerie", department_store:"Grand magasin", auction:"Maison de vente", network:"Réseau", merchant:"Caviste", partner:"Partenariat (signé)"};
+const VER = {verified:"Vérifié", to_confirm:"À confirmer", unverified:"Non vérifié"};
+const $ = s => document.querySelector(s);
+
+async function api(path, opts){ const r = await fetch(path, {credentials:"same-origin", ...opts}); if (r.status===401) { showLogin(); throw new Error("401"); } if(!r.ok){ throw new Error((await r.json()).detail || r.status); } return r.json(); }
+
+function showLogin(msg){ $("#main").hidden = true; $("#login").innerHTML = `<form class="login" onsubmit="return doLogin(event)"><h3>Connexion</h3>
+  <select name="role"><option value="operator">Opérateur (maison)</option><option value="reviewer">Revue de conformité</option></select>
+  <input name="password" type="password" placeholder="Mot de passe" autocomplete="current-password"><button>Entrer</button><div class="err">${msg||""}</div></form>`; }
+async function doLogin(e){ e.preventDefault(); const f=e.target; try { await api("/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({role:f.role.value,password:f.password.value})}); $("#login").innerHTML=""; await boot(); } catch(err){ showLogin("Identifiants refusés."); } return false; }
+
+function qs(){ const p = new URLSearchParams(); for (const [k,v] of Object.entries(S.filters)) if (v) p.set(k,v); const s=p.toString(); return s?"?"+s:""; }
+
+async function load(){ [S.accounts, S.summary, S.presence] = await Promise.all([api("/api/accounts"+qs()), api("/api/summary"+qs()), api("/api/presence")]); render(); }
+
+function render(){
+  const c = S.summary.counts;
+  $("#stats").innerHTML = [["accounts","Comptes"],["verified","Vérifiés"],["to_confirm","À confirmer"],["unverified","Non vérifiés"]].map(([k,l])=>`<div class="stat"><b>${c[k]}</b><span>${l}</span></div>`).join("");
+  $("#role").textContent = S.role==="operator"?"OP":"REV";
+  const regions = [...new Set(S.accounts.map(a=>a.region).filter(Boolean))].sort();
+  const rs = $("#region"); const cur = rs.value; rs.innerHTML = '<option value="">Toutes régions</option>' + regions.map(r=>`<option ${r===cur?"selected":""}>${r}</option>`).join("");
+  $("#typeChips").innerHTML = `<span class="chip ${S.filters.type?"":"on"}" data-type="">Tous types</span>` + Object.entries(TYPES).map(([k,v])=>`<span class="chip ${S.filters.type===k?"on":""}" data-type="${k}">${v}</span>`).join("");
+  document.querySelectorAll("#typeChips .chip").forEach(ch=>ch.onclick=()=>{S.filters.type=ch.dataset.type; load();});
+  $("#cards").innerHTML = S.accounts.map(a=>`<div class="card" data-id="${a.account_id}">
+      <span class="badge ${a.verification}">${VER[a.verification]}</span>
+      <div class="type">${TYPES[a.account_type]||a.account_type}</div><h3>${a.name}</h3>
+      <div class="kv"><span>Ville</span><span>${a.city||"–"}${a.region&&a.region!==a.city?", "+a.region:""}</span></div>
+      <div class="kv"><span>Vérification</span><span>${a.verification_method||"–"}</span></div>
+      <div class="kv"><span>Quand</span><span>${a.verified_at? a.verified_at.slice(0,10): (a.client_status? "deck: "+a.client_status : "–")}</span></div>
+      <div class="brands">${a.brands_present.length? a.brands_present.map(b=>`<span class="brand ${b===S.summary.house?"house":""}">${b}</span>`).join("") : '<span class="brand">aucune présence sourcée</span>'}</div>
+      <div class="pot">Potentiel communautaire <span class="dots">${[1,2,3,4].map(i=>`<span class="${a.potential&&i<=a.potential?"on":""}"></span>`).join("")}</span>
+        ${a.potential? `<div class="how">${a.potential}/4, base : ${a.potential_basis}</div>`: `<div class="how">non noté</div>`}
+        ${S.role==="operator"? `<form class="potform" onsubmit="return setPot(event,'${a.account_id}')"><select name="r">${[1,2,3,4].map(i=>`<option ${a.potential===i?"selected":""}>${i}</option>`).join("")}</select><input name="b" placeholder="base de la note (obligatoire)" value="${(a.potential_basis||"").replace(/"/g,"&quot;")}"><button>Noter</button></form>`:""}
+      </div></div>`).join("");
+  document.querySelectorAll(".card").forEach(cd=>cd.onclick=(e)=>{ if(e.target.closest("form")) return; showFacts(cd.dataset.id); });
+  // comparison
+  const p = S.summary.presence, g = S.summary.gaps;
+  $("#toggles").innerHTML = S.summary.benchmarks.map(b=>`<label><input type="checkbox" data-b="${b}" ${S.overlays[b]?"checked":""}> ${b} <span class="how">(${p[b].accounts} compte${p[b].accounts>1?"s":""})</span></label>`).join("");
+  document.querySelectorAll("#toggles input").forEach(i=>i.onchange=()=>{S.overlays[i.dataset.b]=i.checked; drawMap();});
+  $("#compare").innerHTML = `<div class="cmp"><span>${S.summary.house}</span><b>${p[S.summary.house].accounts}</b></div><div class="how">${p[S.summary.house].how}</div>` +
+     S.summary.benchmarks.map(b=>`<div class="cmp"><span>${b} présent, ${S.summary.house} absent</span><b>${g[b].accounts}</b></div><div class="how">${g[b].how}</div>`).join("");
+  const li = S.summary.last_ingest||{}; $("#foot").textContent = `Dernière ingestion ${li.run_id||"–"} (${li.finished_at||"–"}), ${li.facts||0} faits, ${li.sources_enabled||0} sources actives. Tenant ${S.summary.tenant}, marché ${S.summary.market}. Rôle ${S.role}.`;
+  drawMap();
+}
+
+function drawMap(){
+  if(!S.map){ S.map = L.map("map",{scrollWheelZoom:false}).setView([51.51,-0.13],10); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(S.map); }
+  if(S.layer) S.layer.remove(); if(S.ring) S.ring.remove();
+  S.layer = L.layerGroup().addTo(S.map); S.ring = L.layerGroup().addTo(S.map);
+  const col = {verified:"#1f7a4d", to_confirm:"#b7791f", unverified:"#9b2c2c"};
+  const pts=[];
+  for(const a of S.accounts){ if(a.lat==null) continue; pts.push([a.lat,a.lon]);
+    L.circleMarker([a.lat,a.lon],{radius:8,color:col[a.verification],fillColor:col[a.verification],fillOpacity:.85,weight:2}).bindTooltip(`${a.name} · ${VER[a.verification]}`).on("click",()=>showFacts(a.account_id)).addTo(S.layer);
+    let k=0; for(const [b,on] of Object.entries(S.overlays)){ if(!on) continue; k++; const has = S.presence.some(p=>p.account_id===a.account_id&&p.brand===b&&p.present&&!p.stale); if(has) L.circleMarker([a.lat,a.lon],{radius:8+5*k,color:"#c9a24a",fill:false,weight:2,dashArray:"3 3"}).bindTooltip(`${b} présent à ${a.name}`).addTo(S.ring); }
+  }
+  if(pts.length && !S.fitted){ S.map.fitBounds(pts,{padding:[30,30],maxZoom:12}); S.fitted=true; }
+}
+
+async function showFacts(id){ const facts = await api("/api/facts/"+encodeURIComponent(id)); const a = S.accounts.find(x=>x.account_id===id);
+  $("#factsPanel").innerHTML = `<h3>Faits sources · ${a?a.name:id}</h3><div class="how">${a?a.how:""}</div><div class="facts">` + (facts.length? facts.map(f=>`<div class="fact ${f.matched?"matched":"nomatch"}"><div class="src">${f.source_id} · ${f.brand} · ${f.matched?"trouvé":"aucune correspondance"}</div><div>${escapeHtml(f.snippet)}</div><div class="m">${f.locator.startsWith("http")?`<a href="${f.locator}" target="_blank" rel="noopener noreferrer">${f.locator}</a>`:f.locator} · ${f.fetched_at} · HTTP ${f.http_status} · sha256 ${f.content_sha256.slice(0,12)} · ${f.parser}@${f.parser_version}</div></div>`).join("") : "<div class='how'>aucun fait</div>") + "</div>"; }
+function escapeHtml(s){ return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+async function setPot(e,id){ e.preventDefault(); const f=e.target; try{ await api("/api/potential/"+encodeURIComponent(id),{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({rating:+f.r.value,basis:f.b.value})}); await load(); }catch(err){ alert("Refusé : "+err.message); } return false; }
+["region","partnership","potential"].forEach(k=>$("#"+k).onchange=e=>{S.filters[k]=e.target.value; load();});
+
+async function boot(){ try{ const me = await api("/api/me"); S.role=me.role; $("#main").hidden=false; await load(); }catch(e){} }
+boot();
+</script>
+</body>
+</html>

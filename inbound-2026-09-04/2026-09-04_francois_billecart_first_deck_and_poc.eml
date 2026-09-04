@@ -1,0 +1,86 @@
+X-Pm-Gluon-Id: ded95dbf-64c3-4b30-8a3e-d81e9f8178e7
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+References: <c3soGYRpEUFB8IwzrRITuzkOLalXxmtxECaLIjU4z4MBkL6TNE-ZfHcm1QVkhKH9n9FySNFdevAJ6qdVDT3zJA==@protonmail.internalid>
+X-Pm-Date: Fri, 04 Sep 2026 11:31:59 +0000
+X-Pm-External-Id: <CABR2vWsdgdzF757ZJo3pdF3DuOUnSBW6nRAVaGgjf2y2zUZu0g@mail.gmail.com>
+X-Pm-Internal-Id: c3soGYRpEUFB8IwzrRITuzkOLalXxmtxECaLIjU4z4MBkL6TNE-ZfHcm1QVkhKH9n9FySNFdevAJ6qdVDT3zJA==
+Cc: =?utf-8?b?w4A6IEFybmF1ZCBTbGl3YS1CaXNldA==?= <arnaud@wegrow-app.com>
+To: "Travis Dayton" <travis@bartholdi-advisory.com>, "Yves Cabanac"
+ <yves@bartholdi-advisory.com>
+Reply-To: =?utf-8?q?Fran=C3=A7ois_Hoehlinger?=
+ <francois@bartholdi-advisory.com>
+From: =?utf-8?q?Fran=C3=A7ois_Hoehlinger?= <francois@bartholdi-advisory.com>
+Return-Path: <travis+caf_=travisdayton=protonmail.com@bartholdi-advisory.com>
+X-Original-To: travisdayton@protonmail.com
+Delivered-To: travisdayton@protonmail.com
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174]) (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)  key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA512) (No client certificate requested) by mailinosl112.protonmail.ch (Postfix) with ESMTPS id 4hbvSb4s6nz81 for <travisdayton@protonmail.com>; Fri, 04 Sep 2026 11:31:59 +0000 (UTC)
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-871c8a36fe3so5904797b3.1        for <travisdayton@protonmail.com>; Fri, 04 Sep 2026 04:31:59 -0700 (PDT)
+Received: by 2002:a05:7010:e20a:b0:549:a91f:d1a2 with SMTP id lr10csp8637264mdb;        Fri, 4 Sep 2026 04:31:56 -0700 (PDT)
+Received: from mail-sor-f65.google.com (mail-sor-f65.google.com. [209.85.220.65])        by mx.google.com with SMTPS id 46e09a7af769-7f9f6aa5d0asor1025277a34.3.2026.09.04.04.31.55        for <travis@bartholdi-advisory.com>        (Google Transport Security);        Fri, 04 Sep 2026 04:31:55 -0700 (PDT)
+Authentication-Results: mail.protonmail.ch; dmarc=pass (p=none dis=none) header.from=bartholdi-advisory.com
+Authentication-Results: mail.protonmail.ch; spf=pass smtp.mailfrom=bartholdi-advisory.com
+Authentication-Results: mail.protonmail.ch; arc=pass smtp.remote-ip=209.85.128.174 arc.chain=:google.com:google.com:google.com
+Authentication-Results: mail.protonmail.ch; dkim=pass (2048-bit key) header.d=bartholdi-advisory.com header.i=@bartholdi-advisory.com header.b="H0MwF24t"
+Authentication-Results: mx.google.com;       dkim=pass header.i=@bartholdi-advisory.com header.s=google header.b=H0MwF24t;       arc=pass (i=1);       spf=pass (google.com: domain of francois@bartholdi-advisory.com designates 209.85.220.65 as permitted sender) smtp.mailfrom=francois@bartholdi-advisory.com;       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=bartholdi-advisory.com;       dara=neutral header.i=@bartholdi-advisory.com
+Arc-Seal: i=3; a=rsa-sha256; t=1788521518; cv=pass;        d=google.com; s=arc-20260327;        b=tAjSwaBR7qJ2o8Or7sDYn4/DOQ29HkA4zERvKaM5TOjqkPCOizZulXB0Znip9QKqbG         lEni2zHp0mfU4uSDIzdxmUnkG3An0TovwcZr+RG6qCjrNU9D7YsIkWTBmsbrh58fS4Gh         NBi9Gun7ktmxhzGbEub8W9Twq8N6FbwTYwceZSqtc/GVQtDFXWMvnj2LSxxB7kQzRP7D         3BJUQvOlIj1bbScbnbosyrvwa3nV2weR+Ze2gOucHta0Y1G3aAvDPn8TbvO0kn7YdHN2         30U1f6aBV89b4aV8PiAdbbtKsDkUIZcn249yKIBAWT2cm0R4+UmDDOPTlJwt36qrS+Gz         AfVA==
+Arc-Seal: i=2; a=rsa-sha256; t=1788521515; cv=pass;        d=google.com; s=arc-20260327;        b=P137nje1QFKY9pZE8KqVATF+W3LCNHpTwUrz29K+q89IYwZcmQrFO0yjr01EsleAe6         Ivd5WeeF6TuCf1+gWS8q18Kust6nBqExtK5EWC4dBL08HeXUpKtoMBOPifp+0KIhN2HX         yAvLaCtwFU0hGRYNnpLOd3Dd7jYb9++Q0qBlsXRwhLF7QgJFHUWms84wviKJjmXoAhmG         I8pg7CDD9Ah6Rabo/0OqcaJ2uaa9zYs7WYjMtEPKBwRe1UXsf2cx5fpK9yVXJPeakZIz         jFJAuabAfXAeSOTj1KWmazP0oThY5FfyvzUCut3GRXksFwqxRa/SCM6BfP6tqz4rryTu         ma7g==
+Arc-Seal: i=1; a=rsa-sha256; t=1788521515; cv=none;        d=google.com; s=arc-20260327;        b=kDGi/rXtmglQtqtwj1dkvjxirSS5m9eX3cvra6JkIhbitF9xV7D0jwDVt428b4uhUM         5Xn80gXR9PJnO0aA1xxQ79VtfPbD8vLJpAk/K/kVCse2VW0wzKX3gIpWrSNJ7iKf23tV         KxVTu993J+ONkXLnYtuDjSny628/FkibeWQUWq97Y3jOlqCRam/ksBczm5cZ614jHtzV         PddzV0EaVqQZwJ5dllJLJQXF0gId4bC5k3yECPMAWTpU4byXJK8lCWdm7COk24LGssWz         cIB0prcY4BrtrW0BD2vPOT3d1T4ODxxdknBqK3+6eZKPWlAsSXAFHfLRYJbQpPE7uvdS         rcqQ==
+Arc-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature         :delivered-to;        bh=1/SMbscH/sq+XaDCFh1byw4WeqIOzOkHRqryiqxuhWE=;        fh=w8EIxJSu8OGvXJbUdObe12MPh65ak4Q1pXbLw3I0now=;        b=FEtWtmWvOemJCkJCDAw5WkdhlFj/Ul3/QGV6teBsdMuCyclQeJ6KyelM9EaTOqh3rP         2qNVi+6F5QSDGsVhsWEkXx+jDsZkLFXH3qh7iohZGFFRntgVmywjltxPb/WsC97qF7ho         NVcHoF2mQAi+pnkDlZ/t2Qgyx0EmWR7jgjX5082IrCGcUjPIREPouNg2O1afoSZ+4kVs         fN+fHfFpmfp8pzuOuhuUKRd65LpEtiBgpf77G+05Ld9wJE+eGRFXffrIPglzOZaAdxYy         9uQjg/c8euBcV3oVMHj2BR8vEFAI9UmUHLbWu1czOW4PtXcK2w9SSzcw4A58ZVLTX6zQ         B+Ig==;        darn=protonmail.com
+Arc-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;        bh=1/SMbscH/sq+XaDCFh1byw4WeqIOzOkHRqryiqxuhWE=;        fh=7rMxEGgpGvgQGPdEYdUEc2hG/e+t/efnStK3WGUWK4E=;        b=sRP5RlIC2P4+1dMbiy7SEdSI3vIfyLOgj6rphCbY2/s8Oevb4HyG+WThx1ucWWv7Sw         CWpGzLn2yJj0DsQx0q77Nary6bUT+CzquSUe5aA2efzpWnQc2/JSebFginxcVlA1XXIM         qXTODgRZrPKPsX1TZTdj59y+qmPnVFdEkBn1Ut5BrbXaI89z5f+kfGkLcuA5qLhfJVla         fEzuTMtAvDeMTh7keenEPBcxLUHoxvZwllrfaZVCn8jnV9h1W7kkOjfK5y6rDqKGK5OY         HEZuxRuZl9+HKoUFPY8pba2MBkA1o4H8isiw9tsZUV0UqAbeXD6zsIyZHbypt/7vSS+h         uoyg==;        dara=google.com
+Arc-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;        bh=1/SMbscH/sq+XaDCFh1byw4WeqIOzOkHRqryiqxuhWE=;        fh=7rMxEGgpGvgQGPdEYdUEc2hG/e+t/efnStK3WGUWK4E=;        b=JVsrPtKz1xxL8PRVnlB838ZHwJQCfGmZdbGnJe3e4i2wQWdnFZTgCI1j718SjiZDjn         umonI6Ho/f2YutLgUtedHsZoN85eEAUAIc8ZaqiRVJqgKdF5s/8IK3HnOG0UEaVFLh9T         v3KYzTvoPMz3jLo/u3djuXNJLvPG7lvjVsuhF8sOXaHKqJfgLeZxNrIEmTNqkkgFpG+j         geHUBaYDY/cOnsrV80jiSfiswZD2NVrFfsLG0ql3Ezl3iQa4JetgxVf1xAj3zcjP7VFA         PjjRL6JSlq+CXWsFUof/Akq5Wrau7QwXxv6f6x1cB5L2ajTZsCkvb5j4Z9skUv1V/zYY         ZPsw==;        darn=bartholdi-advisory.com
+Arc-Authentication-Results: i=3; mx.google.com;       dkim=pass header.i=@bartholdi-advisory.com header.s=google header.b=H0MwF24t;       arc=pass (i=1);       spf=pass (google.com: domain of francois@bartholdi-advisory.com designates 209.85.220.65 as permitted sender) smtp.mailfrom=francois@bartholdi-advisory.com;       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=bartholdi-advisory.com;       dara=neutral header.i=@bartholdi-advisory.com
+Arc-Authentication-Results: i=2; mx.google.com;       dkim=pass header.i=@bartholdi-advisory.com header.s=google header.b=H0MwF24t;       arc=pass (i=1);       spf=pass (google.com: domain of francois@bartholdi-advisory.com designates 209.85.220.65 as permitted sender) smtp.mailfrom=francois@bartholdi-advisory.com;       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=bartholdi-advisory.com;       dara=neutral header.i=@bartholdi-advisory.com
+Arc-Authentication-Results: i=1; mx.google.com; arc=none
+X-Google-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;        d=1e100.net; s=20251104; t=1788521518; x=1789126318;        h=content-type:cc:to:subject:message-id:date:from:mime-version         :x-gm-gg:dkim-signature:delivered-to:x-forwarded-for:x-forwarded-to         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to         :content-type;        bh=1/SMbscH/sq+XaDCFh1byw4WeqIOzOkHRqryiqxuhWE=;        b=L5pAnJW7oPhkxTlfCFIjst1r2OTQ1QUSOYFWUis93zMBMZnKAbzIcPknO73eMDoi4q         Jl8olUAUWvF01luor3jVNxYM1dTN6KjbcCeLd+XW+4prKW2H6CksmLc/fnn518rstiwe         +O8AsMvN6sEcB0tDWg8QrWd/EhGHY/bnRUE3vDR9JwXUGvMprKMyVxII1S98eauIsWZU         azqlod3B1MSmQaOTo+mkACKJR1HpoPCmbUQB5St//Ad7bM/PiGZPtNukwm+sXaLxHX73         1RjoQaZCLuJ5CXoMthuupa/jEbkf0yiZbrBZttRp9KlvBEttgLEJtc3CJRSMKxRMY1mz         /T2w==
+X-Forwarded-Encrypted: i=3; AKwUvBzkl2mRTWLYSWum1yDwZ6o6T3tSUwkNmMu27BLP/mXl0P6KbpCE5Sv4okHYLsq/LafiVfe45WQc4EqopXA=@protonmail.com
+X-Gm-Message-State: AFuF++kOatAmOCIcrh+d0lHMVguSrjiDiscSsOML8NOJ1JwmiaH05n+n dsv74DpCoKNXY/fSYuh83la284TfO5VMKe3w05dXkn06qbFOL4MvBZQwVbyYlqOeJib1zo7KFDs 2RL6I3QrxvtXwX2ddTpWtbHYl8ho0Pvvk3Yk07XCACn3OTpIWaEA2y3nMECzvoKihK3F+qzdRLg xkgGo2TvRE
+X-Received: by 2002:a05:690c:4f10:b0:86f:e98c:fbfb with SMTP id 00721157ae682-871284f6f3emr24081517b3.15.1788521518170;        Fri, 04 Sep 2026 04:31:58 -0700 (PDT)
+X-Received: by 2002:a05:6830:388a:b0:7dc:4a43:fb5c with SMTP id 46e09a7af769-7fa1fe61198mr5249554a34.11.1788521515981;        Fri, 04 Sep 2026 04:31:55 -0700 (PDT)
+X-Received: by 2002:a05:6820:60b:b0:6b1:afc8:314a with SMTP id 006d021491bc7-6b6faadde3cmr3469363eaf.8.1788521514771; Fri, 04 Sep 2026 04:31:54 -0700 (PDT)
+X-Forwarded-To: travisdayton@protonmail.com
+X-Forwarded-For: travis@bartholdi-advisory.com travisdayton@protonmail.com
+Received-Spf: pass (google.com: domain of francois@bartholdi-advisory.com designates 209.85.220.65 as permitted sender) client-ip=209.85.220.65;
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;        d=bartholdi-advisory.com; s=google; t=1788521515; x=1789126315; darn=bartholdi-advisory.com;        h=content-type:cc:to:subject:message-id:date:from:mime-version:from         :to:cc:subject:date:message-id:reply-to:content-type;        bh=1/SMbscH/sq+XaDCFh1byw4WeqIOzOkHRqryiqxuhWE=;        b=H0MwF24tJahYsTBSF3p3ISqYGwaT5KXNHPLSGNDeJAOwngHKNIbda9uXNmRaHRa1Eh         jJv4Znx2EK3L7EsATCnsGkKYt3fXANCq+ZldsRQE0o6SVMlJvuwGhOlEtODzjxlfNFcj         P+bRS653mpJyGWyswj9tq7gY6YaysnV6ICi46hvNSkqRgJOB+rRVRxQQTA8AiVnSLPbd         j0KJ/QbGup2m3M/Bx5eZn+764urHIu4wKeqvl3EWZuchGd39ZLONpLuqp4DiPLVkzkSt         W/S8ic221RXFj2E6ZS6iD3geuV3a6N90HeCDNYfsIrq6dKG8KqmobICEOPVFn6P6EC9H         OMzQ==
+X-Gm-Gg: AYBFou0ke0aboNr+BAiGSIMmvPq7osH4WRaW8O0xYazTpIuTIa1ctwhXBxVSc8BSQjD nCBauCr4C8vxfFkoqvzES3I+D0sn1LN7Z2v1O471pQ7W5RQgN7tAx8bE2METguBZ2U6HTMKetxU sUgo3XpV1dQUTUEktAq3kaL2r09UcEMXSdhjU1w41e6URCnraMIqt7b3ykNYHoXOvn+yLXqCVpm Apbvlat/X5g7mqEXk3Nkc0B8w0edhcH7VNOuLzchhIygxbxS8BImxfVeNWSMUQlvC0f5/RgbN8L 3wb/Sf8+3pDBXznuxGCkKmaf/JM0rN5W0e3FnHAylYncFkNsFiUT664SRWDrn4ar+I3zIkK/ggY DSxMh2b/DANiJAg==
+Mime-Version: 1.0
+Date: Fri, 04 Sep 2026 13:31:42 +0200
+X-Gm-Features: AcwNN1VupZkj226f7PlI0m9mWcn5OM2xlwE9YZ9zo-BTRazCCzcbSwC2D01Yg-4
+Message-Id: <CABR2vWsdgdzF757ZJo3pdF3DuOUnSBW6nRAVaGgjf2y2zUZu0g@mail.gmail.com>
+Subject: Billecart-Salmon : First deck & POC
+X-Pm-Spam: 0yezJI6YSpyJec91ztFGcjIwoJyLCvXBZcQniisnOkQZFNfRVijAMOslwsUjLnIjNJlb 3wiAOLAj2iIDNSXiwtJRETV9TSdUOiQURlOwsFdLjECJLSl0NBZ1XETElpbIjuTALM0VsLRkIUSf1F MVkfURSQUVitslOCMx4wiXSNFRST9FNTNVRUQFdpbIjsF0MI1kTEl0R0XSZ1fT0BVRTXh0FFRUQiU6 IBdWzSCJLQZ1EOl0X0XT1lLUEIV9RMIi6sAzWjIwI44OSyS4NMAjugUjNGbzlVkdGuGlIIdHsh1mLW azxlrcGuS5ZZQXiiwSX1UGBhFX0fE9TT9kO6ISRzWdBJTLCfEZUUFET6IyUyWw00sXXjnNIbJ3lwoj ICLzJ9yY2iWQZOAjus0HNnIyNp7IjjmFIdlGv6IibmIul94YmiiwIbxWfvN2cmciUsiOnPFJURIC61 ITLCLQJ9EUkS1BXRRUJJR1Q0Ti4AsOjTlJIIojtz4CNSNiwEiU0ujAONwCilR2XnYnVluX2im8ZOsn iPJFUCR6IJpeynWFbZ9Vul1WYjIioN0aHrWNYXZ2pfVmbHduVRfZWfHVcMAjy1AjNTMigJtLCsWlYX Nzwt9lc2blRI6bChm1IawWztIHcTLwIYwMjxTENLBn0iwiIWbpF8zbFfHJccJHv6IiYCMiwFpbWlHR beRHfi1WZWZkR5naWv21XZVGsiojIWa05xvZmvXQYbVXsslGdWan5FsdW1WULLNXtsxWYiIiw9zcFt GFcIojwwAjLTM1Ek1OD5jUMNUj53MzNzMsUBfInh3Bcb9VilNXYjIwoAwLj1TEMOkD15UjMjN5UM3N zszUMIBnfpd3cGdoNRvX3o3BXaNXon5WajIwoAwLj5DMMNQD22MzMDNwUU1MDsjQMIJn1u9lbWYl1o iIj02FdYh2s0NXaXLlNRlbmwi1cd9Vz0l2d2Yig19fXzCJLclmkiojImN5EFjYW5zEMNNTlyUjZTYw UVhZG3zQMI1n9
+X-Pm-Origin: external
+X-Pm-Transfer-Encryption: TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+X-Pm-Content-Encryption: on-delivery
+X-Pm-Spamscore: 0
+X-Pm-Spam-Action: inbox
+
+<div dir=3D"ltr"><div>Dear Team,</div><div><br></div><div>Following our=C2=
+=A0conversation with Billecart-Salmon, I would like to provide you an updat=
+e on the work done and the next steps.</div><div><br></div><div><b>Our targ=
+et: </b><a href=3D"https://docs.google.com/presentation/d/1YvTAodyrINWkM7Dp=
+knm-tX1opLNXnq1s/edit?slide=3Did.p10#slide=3Did.p10">present a PPT </a>with=
+ a community-based pilot for them to track their best customers and engage =
+with them. For this presentation, we will use the United Kingdom, second ma=
+rket of champagne in volume, where Billecart-Salmon already has a presence.=
+</div><div><br></div><div><b>The pilot: </b>I would like to present to them=
+ a Pilot tool capable of tracking the date from various external sources=C2=
+=A0+ their input to map their customers and track their habits (data visual=
+ization).</div><div>This first source should allow us to push a proposal of=
+ a &quot;Billecart Lovers&quot; Club with the same blueprint as the Whisper=
+s club from Rolls-Royce.</div><div><br></div><div>The pilot will allow BS t=
+o visualize, understand, target and deploy exclusive actions on specific ge=
+ographies. To serve this pilot, we decided with Travis to put comparison po=
+ints with matching brands such as Bollinger, Pol Roger or Petrossian.</div>=
+<div><br></div><div>Happy to cross-check ideas.</div><div><br></div><div>Th=
+e next steps : organize the pilot by EOW to be able to present them a first=
+ tool during the month of september.</div><div><br></div><div><ul><li>Valid=
+ate the framework of the pilot (Travis/Fran=C3=A7ois)</li><li>Organize the =
+next client meeting (Fran=C3=A7ois)</li></ul><div>Thank you for your help o=
+n this account,</div></div><div>Best regards</div><div><br></div><span clas=
+s=3D"gmail_signature_prefix">-- </span><br><div dir=3D"ltr" class=3D"gmail_=
+signature" data-smartmail=3D"gmail_signature"><div dir=3D"ltr"><p dir=3D"lt=
+r" style=3D"margin-top:0pt;margin-bottom:0pt;line-height:1.2"><b>Fran=C3=A7=
+ois Hoehlinger</b><br>CEO &amp; Founder, Bartholdi Labs<br>
+Tel: +33.7.70.15.90.07<br>
+We are called when failure is no longer an option.</p></div></div></div>
