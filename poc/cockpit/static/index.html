@@ -84,6 +84,7 @@
       <h3>Le club</h3>
       <div id="clubSummary" class="how">chargement</div>
       <div id="read"></div>
+      <div id="actions"></div>
       <div id="events"></div>
       <div id="partners"></div>
     </div>
@@ -94,7 +95,7 @@
 
 <script src="/static/leaflet.js"></script>
 <script>
-const S = { accounts:[], summary:null, presence:[], partners:[], events:[], filters:{type:"",region:"",partnership:"",potential:""}, overlays:{}, map:null, layer:null, ring:null, role:"" };
+const S = { accounts:[], summary:null, presence:[], partners:[], events:[], actions:[], actionLayer:null, filters:{type:"",region:"",partnership:"",potential:""}, overlays:{}, map:null, layer:null, ring:null, role:"" };
 const TYPES = {club:"Club privé", distributor:"Distributeur", hotel:"Hôtellerie", department_store:"Grand magasin", auction:"Maison de vente", network:"Réseau", merchant:"Caviste", partner:"Partenariat (signé)"};
 const VER = {verified:"Vérifié", to_confirm:"À confirmer", unverified:"Non vérifié"};
 const $ = s => document.querySelector(s);
@@ -122,6 +123,11 @@ async function loadClub(){ try { const [sum, events, partners, read] = await Pro
   if (op) { const confirmed = partners.filter(p=>p.independence_status==="confirmed");
     $("#events").insertAdjacentHTML("beforeend", `<form class="potform" style="margin-top:10px;flex-wrap:wrap" onsubmit="return newEvent(event)"><select name="partner_id" required style="flex:1 1 100%">${confirmed.length? confirmed.map(p=>`<option value="${p.partner_id}">${escapeHtml(p.name)}</option>`).join("") : "<option value=''>aucun partenaire confirmé : confirmez-en un d'abord</option>"}</select><input name="title" placeholder="titre de l'événement" required style="flex:1 1 100%"><input name="event_date" type="date" required><input name="capacity" type="number" min="1" placeholder="places" required style="max-width:80px"><button ${confirmed.length?"":"disabled"}>Créer</button></form>`); }
  } catch(e) { $("#clubSummary").textContent = "magasin opérationnel indisponible : " + e.message; } }
+function drawAction(id){ const a=S.actions.find(x=>x.action_id===id); if(!a) return; if(S.actionLayer) S.actionLayer.remove(); S.actionLayer=L.layerGroup().addTo(S.map);
+  const pts=[]; for(const acc of S.accounts){ if(a.account_ids.includes(acc.account_id) && acc.lat!=null){ pts.push([acc.lat,acc.lon]); L.circleMarker([acc.lat,acc.lon],{radius:16,color:"#1c2a45",fill:false,weight:3}).bindTooltip(`Action : ${a.title}`).addTo(S.actionLayer);} }
+  if(pts.length) S.map.fitBounds(pts,{padding:[40,40],maxZoom:13}); document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"}); }
+async function newAction(e){ e.preventDefault(); const f=e.target; const id="act-"+Date.now().toString(36);
+  try{ await api("/api/actions/"+encodeURIComponent(id),{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({title:f.title.value,geography:f.geography.value,account_ids:S.accounts.map(a=>a.account_id),partner_id:null,status:"draft"})}); await loadClub(); }catch(err){ alert("Refusé : "+err.message); } return false; }
 async function setPartner(e,id){ e.preventDefault(); const f=e.target; const st=e.submitter?e.submitter.value:"confirmed"; const p=S.partners.find(x=>x.partner_id===id);
   try{ await api("/api/partners/"+encodeURIComponent(id),{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({name:p.name,category:p.category,city:p.city||"",independence_status:st,independence_basis:f.basis.value,account_id:p.account_id||null})}); await loadClub(); }catch(err){ alert("Refusé : "+err.message); } return false; }
 async function newPartner(e){ e.preventDefault(); const f=e.target; const id=f.name.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");

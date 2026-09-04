@@ -13,6 +13,7 @@ COPY poc/requirements.txt /srv/poc/requirements.txt
 RUN pip install -r /srv/poc/requirements.txt
 COPY poc/ /srv/poc/
 COPY tools/requirements.py tools/qaw.py /srv/tools/
+COPY documents/PROCESSOR_CHAIN_*.md documents/COST_TO_HOST_*.md /srv/documents/
 RUN mkdir -p /srv/logs /srv/poc/data /home/app/.cache && chown -R app:app /srv /home/app
 USER app
 EXPOSE 8162

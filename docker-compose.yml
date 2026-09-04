@@ -1,13 +1,15 @@
 # Billecart Lovers stack. Three services from one image plus Postgres.
 #
-#   app     the cockpit; read only root fs, loopback publish. It sits on the bridge as well as the
-#           internal network because Docker will not publish a port from an internal only network;
-#           the cockpit makes no outbound call by construction (it reads the lake and the store).
+#   app     the cockpit; read only root fs, loopback publish; makes no outbound call by construction
 #   ingest  the LangGraph ingest, run on demand by the host timer; needs egress for the connectors
 #   store   Postgres 17, loopback publish for host side administration only
 #
 # Docker publishes ports past UFW on this box (DOCKER-USER precedes ufw), so every
 # `ports:` entry binds 127.0.0.1 and the tailnet reaches the cockpit through tailscale serve.
+# One bridge network: Docker drops a port publish from an internal only network, and the
+# loopback publish is what the host side tests and administration need. Isolation comes
+# from the container settings (read only, no capabilities, unprivileged), not from a
+# network split.
 # The lakehouse tenant is bind mounted from the one lakehouse on the box; the container
 # owns nothing it could turn into a second lakehouse.
 x-app: &app
@@ -39,14 +41,12 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:8163:8162"
-    networks: [internal, egress]
 
   ingest:
     <<: *app
     container_name: billecart-ingest
     profiles: [ingest]
     command: ["python", "-m", "poc.ingest.run", "--market", "${BILLECART_MARKET:-UK}"]
-    networks: [internal, egress]
 
   store:
     image: postgres:17-alpine
@@ -60,17 +60,11 @@ services:
       - "127.0.0.1:55434:5432"
     volumes:
       - store:/var/lib/postgresql/data
-    networks: [internal]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U billecart -d billecart"]
       interval: 10s
       timeout: 3s
       retries: 10
-
-networks:
-  internal:
-    internal: true
-  egress: {}
 
 volumes:
   store:

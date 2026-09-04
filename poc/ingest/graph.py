@@ -121,6 +121,8 @@ def resolve_accounts(state: IngestState) -> dict:
         client = [f for f in fs if f["source_kind"] == "client_input"]
         if ext_matched:
             ver, method = "verified", ("external fact" + (" + client input" if client else ""))
+        elif client and external:
+            ver, method = "to_confirm", "client input; external sources searched, no match"
         elif client:
             ver, method = "to_confirm", "client input only"
         elif external:

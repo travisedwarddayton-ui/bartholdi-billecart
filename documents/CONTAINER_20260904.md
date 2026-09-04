@@ -63,18 +63,18 @@ container, runs the gate, and checks the loopback rule. Result today:
 
 | state | count |
 | --- | --- |
-| verified | 64 |
+| verified | 73 (after the second pass the same evening) |
 | blocked | 3 (FR11 habits, FR27 social reconnaissance, FR30 first market) |
-| deferred | 12, each with a reason and a target in `tools/trace.py` |
+| deferred | 3 (DR-S5 and DR-N5 wait on OQ2; DR-CN4 on François), reasons in `tools/trace.py` |
 | failing, untraced | 0 |
 
 Full table: `documents/TRACEABILITY_20260904.md`.
 
 ## Not done, on purpose
 
-* The cockpit has network egress it does not use. Docker cannot publish a port from an
-  internal only network, so the cockpit sits on the bridge. Blocking its egress needs a
-  DOCKER-USER rule, which on this box is owned by the firewall guard and not by this
-  project.
+* The containers have network egress the cockpit does not use. Docker drops a port
+  publish from an internal only network (it silently unpublished the store's loopback port
+  on the first attempt), so the stack uses one bridge. Blocking the cockpit's egress needs
+  a DOCKER-USER rule, which on this box is owned by the firewall guard, not this project.
 * No image registry. The image is built on this box by `validation/all.sh`; moving it to
   a VPS is `docker compose build` there, with the same env file and a copy of the tenant.

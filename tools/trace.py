@@ -33,26 +33,9 @@ RESULTS = REPO / "logs" / "trace_results.json"
 
 # Requirements not verifiable by a test in this increment, each with the reason and where it goes.
 DEFERRED = {
-    "FR4": ("The retailer and venue source class is built and tested (FR1, FR2). The 'partnerships the house has "
-            "signed' class has no working connector: billecart.fr refused the connection on 2026-09-04 and press "
-            "sources are not in the registry. Needs the house's own partner list (OQ6) or a press connector.", "v0.3"),
-    "DR-S2": ("Same as FR4: partnership announcements need the house's list or a press source.", "v0.3"),
-    "FR21": ("The 150 to 300 band is shown on the club summary; the per account share of the cohort needs "
-             "registrations linked to accounts through partners, which needs the house's partner list (OQ6).", "v0.3"),
-    "FR24": ("Actions exist with geography, accounts and partner; drawing the targeted set on the map is UI "
-             "work not yet done.", "v0.3"),
-    "FR26": ("Both day 0 tools are reachable from one login (the cockpit and the club); the client meeting "
-             "date that closes this is François's (E10).", "on the meeting date"),
     "DR-S5": ("Social sources are disabled by rule until the OQ2 decision.", "after OQ2"),
     "DR-N5": ("Known versus unknown weight depends on DR-S5.", "after OQ2"),
     "DR-CN4": ("Whether a partner venue gets a view is not stated anywhere in the record.", "after François answers"),
-    "QAW-008": ("Processor chain and jurisdiction is a written deliverable, not a test; the container runs on "
-                "this box and calls no model, but the document that names every processor is OQ7.", "after OQ7"),
-    "QAW-013": ("Ten markets loaded is a load test on real connectors; the 1,000 account filter test covers the "
-                "query side, the ingest side needs the sources of nine more markets.", "when a second market exists"),
-    "QAW-014": ("Demonstrable by 2026-09-30 is a calendar fact; the tool is demonstrable today, the date is "
-                "François's.", "2026-09-30"),
-    "QAW-017": ("Measured in documents/COST_TO_HOST_20260904.md; not a test.", "done as a document"),
 }
 
 

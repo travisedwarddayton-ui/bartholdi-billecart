@@ -431,7 +431,17 @@ def api_club_read(role: str = Depends(current_role)):
                         "count(*) FILTER (WHERE status='held') AS events_held FROM event WHERE tenant=%s AND market=%s", (TENANT, MARKET))
         nine = [a for a in lake("accounts_projection") if a.get("tenant") == TENANT and a.get("market") == MARKET and a.get("client_status")]
         linked = {p["account_id"] for p in by_partner if p["account_id"]}
+        total = tot["registrations"] or 0
+        by_account = []
+        for a in nine:
+            regs = sum(int(p["registrations"]) for p in by_partner if p["account_id"] == a["account_id"])
+            by_account.append({"account_id": a["account_id"], "name": a["name"], "registrations": regs,
+                               "share": (round(regs / total, 3) if total else None)})
         return {
+            "cohort": {"members": store.one("SELECT count(*) AS n FROM member WHERE tenant=%s", (TENANT,))["n"], "band": [150, 300],
+                       "by_account": by_account,
+                       "how": "registrations reached through partners linked to each of the client's accounts (partner.account_id), "
+                              "divided by all registrations; the 150 to 300 band is deck slide 3 (FR21)"},
             "registrations": {"value": tot["registrations"], "how": "rows in registration for the tenant; each one a person who registered themself"},
             "attendance": {"value": att["attended"], "events_reported": att["events_reported"], "events_held": att["events_held"],
                            "how": "sum of the partners' own reported counts per held event; not derived from named people"},

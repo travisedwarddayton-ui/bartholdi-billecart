@@ -200,9 +200,9 @@
   {
    "source_id": "pall_mall_67",
    "kind": "venue_page",
-   "enabled": false,
-   "parser": "blocked",
-   "url_template": "https://www.67pallmall.com/",
+   "enabled": true,
+   "parser": "html_text_nodes",
+   "url_template": "https://www.67pallmall.com/?s={brand}",
    "brands": [
     "Billecart-Salmon"
    ],
@@ -213,7 +213,7 @@
     "city": "London",
     "region": "London"
    },
-   "disabled_reason": "Members' club; the wine list is not public. Verification must come from the club or the house, not a crawl."
+   "note": "The club's public site search. It returns nothing for the brand because the wine list is members only; the fact 'searched, no match' is recorded so the card can say so. Verification of this account must come from the club or the house."
   },
   {
    "source_id": "instagram",
@@ -224,6 +224,50 @@
    "brands": [],
    "rate_limit_s": 0,
    "disabled_reason": "Named individuals from social networks. Off until documents/DECISION_social_sources.md exists (FR27, QAW-016)."
+  },
+  {
+   "source_id": "huntsman",
+   "kind": "venue_page",
+   "enabled": true,
+   "parser": "html_text_nodes",
+   "url_template": "https://www.huntsmansavilerow.com/search?q={brand}",
+   "brands": [
+    "Billecart-Salmon",
+    "Bollinger",
+    "Pol Roger",
+    "Petrossian"
+   ],
+   "rate_limit_s": 3,
+   "account_hint": {
+    "name": "Huntsman Savile Row",
+    "account_type": "partner",
+    "city": "London",
+    "region": "London",
+    "address": "11 Savile Row, London W1S 3PS"
+   },
+   "note": "The partner's own site. On 2026-09-04 its search returned the journal post 'Huntsman And Billecart Salmon Announce New Partnership' and a co-branded product: the partnership announcement class of source (DR-S2, FR4)."
+  },
+  {
+   "source_id": "bonhams",
+   "kind": "retailer_search",
+   "enabled": true,
+   "parser": "html_text_nodes",
+   "url_template": "https://www.bonhams.com/search/?query={brand}",
+   "brands": [
+    "Billecart-Salmon",
+    "Bollinger",
+    "Pol Roger",
+    "Petrossian"
+   ],
+   "rate_limit_s": 3,
+   "account_hint": {
+    "name": "Bonhams Fine & Rare Wines",
+    "account_type": "auction",
+    "city": "London",
+    "region": "London",
+    "address": "101 New Bond Street, London W1S 1SR"
+   },
+   "note": "Auction lot search, server rendered. On 2026-09-04 it listed Billecart cuvées in past and upcoming sales; lots are the secondary market evidence the deck's 'Lots, marché secondaire' mockup pointed at."
   }
  ]
 }

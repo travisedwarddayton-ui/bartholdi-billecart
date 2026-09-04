@@ -154,7 +154,7 @@ def parse_html_brand_links(spec: dict, brand: str, ctx: dict) -> tuple[list[dict
                        extra={"n_links": len(links), "links": links[:40]})], [])
 
 
-NOT_A_PRODUCT = re.compile(r"results for|can.t find|no results|sorry|did you mean|search for|showing \\d+", re.I)
+NOT_A_PRODUCT = re.compile(r"results for|results found|^search:|you searched for|can.t find|no results|sorry|did you mean|search for|showing \\d+", re.I)
 
 
 def parse_html_text_nodes(spec: dict, brand: str, ctx: dict) -> tuple[list[dict], list[dict]]:
@@ -182,11 +182,16 @@ def parse_html_text_nodes(spec: dict, brand: str, ctx: dict) -> tuple[list[dict]
             continue  # "All results for X", "can't find any results for X", facet counts "X (7)"
         if t not in nodes:
             nodes.append(t)
+    slug = BRANDS["brands"][brand]["slug"]
+    links = sorted({htmllib.unescape(h.split("?")[0]) for h in re.findall(r'href="([^"]*)"', text)
+                    if slug in h.lower() or fold(brand).replace(" ", "-") in h.lower()})
     results_line = re.search(r"All results for[^<]{0,80}", text)
     snippet = "; ".join(nodes[:12]) if nodes else (f"page says: {htmllib.unescape(results_line.group(0))}" if results_line else f"no text node names {brand}")
+    if nodes and links:
+        snippet = (snippet + " | links: " + "; ".join(links[:6]))[:600]
     return ([make_fact(spec, brand, url, body_sha, snippet, bool(nodes), status, ctx["tenant"], ctx["market"],
                        ctx["run_id"], "html_text_nodes",
-                       extra={"n_nodes": len(nodes), "nodes": nodes[:40]})], [])
+                       extra={"n_nodes": len(nodes), "nodes": nodes[:40], "links": links[:40]})], [])
 
 
 PARSERS = {
