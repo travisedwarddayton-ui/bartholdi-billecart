@@ -1,59 +1,229 @@
 {
-  "_note": "Source registry for market UK. Every enabled source was probed on 2026-09-04 and answered a plain GET with brand results (see documents/SOURCES_probe_20260904.md). Disabled sources record WHY, so the cockpit can say 'to confirm' honestly rather than pretend.",
-  "market": "UK",
-  "sources": [
-    {"source_id": "client_input", "kind": "client_input", "enabled": true, "parser": "client_input",
-     "url_template": "", "brands": ["Billecart-Salmon"], "rate_limit_s": 0,
-     "note": "The nine accounts of deck slide 5, typed and placed from the deck. Source authority: the client (via François's deck). They load as 'to confirm' until an external fact exists."},
-
-    {"source_id": "hedonism", "kind": "retailer_search", "enabled": true, "parser": "shopify_suggest",
-     "url_template": "https://hedonism.co.uk/search/suggest.json?q={brand}&resources[type]=product&resources[limit]=10",
-     "brands": ["Billecart-Salmon", "Bollinger", "Pol Roger", "Petrossian"], "rate_limit_s": 1.5,
-     "account_hint": {"name": "Hedonism Wines", "account_type": "merchant", "city": "London", "region": "London", "address": "3-7 Davies Street, Mayfair, London W1K 3LD"}},
-
-    {"source_id": "honest_grapes", "kind": "retailer_search", "enabled": true, "parser": "shopify_suggest",
-     "url_template": "https://www.honestgrapes.co.uk/search/suggest.json?q={brand}&resources[type]=product&resources[limit]=10",
-     "brands": ["Billecart-Salmon", "Bollinger", "Pol Roger", "Petrossian"], "rate_limit_s": 1.5,
-     "account_hint": {"name": "Honest Grapes", "account_type": "merchant", "city": "London", "region": "London", "address": "London"}},
-
-    {"source_id": "tanners", "kind": "retailer_search", "enabled": true, "parser": "shopify_suggest",
-     "url_template": "https://www.tanners-wines.co.uk/search/suggest.json?q={brand}&resources[type]=product&resources[limit]=10",
-     "brands": ["Billecart-Salmon", "Bollinger", "Pol Roger", "Petrossian"], "rate_limit_s": 1.5,
-     "account_hint": {"name": "Tanners Wines", "account_type": "merchant", "city": "Shrewsbury", "region": "West Midlands", "address": "26 Wyle Cop, Shrewsbury SY1 1XD"}},
-
-    {"source_id": "philglas_swiggot", "kind": "retailer_search", "enabled": true, "parser": "shopify_suggest",
-     "url_template": "https://www.philglas-swiggot.com/search/suggest.json?q={brand}&resources[type]=product&resources[limit]=10",
-     "brands": ["Billecart-Salmon", "Bollinger", "Pol Roger", "Petrossian"], "rate_limit_s": 1.5,
-     "account_hint": {"name": "Philglas & Swiggot", "account_type": "merchant", "city": "London", "region": "London", "address": "21 Northcote Road, Battersea, London SW11 1NG"}},
-
-    {"source_id": "finest_bubble", "kind": "retailer_search", "enabled": true, "parser": "html_brand_links",
-     "url_template": "https://thefinestbubble.com/search?q={brand}",
-     "brands": ["Billecart-Salmon", "Bollinger", "Pol Roger", "Petrossian"], "rate_limit_s": 3,
-     "account_hint": {"name": "The Finest Bubble", "account_type": "merchant", "city": "London", "region": "London", "address": "London"}},
-
-    {"source_id": "bbr", "kind": "retailer_search", "enabled": false, "parser": "needs_render",
-     "url_template": "https://www.bbr.com/search?q={brand}", "brands": ["Billecart-Salmon"], "rate_limit_s": 3,
-     "account_hint": {"name": "Berry Bros & Rudd", "account_type": "distributor", "city": "London", "region": "London"},
-     "disabled_reason": "Search results are rendered by JavaScript; the plain GET returns a default product list. Needs a rendered-DOM connector (Playwright), v0.2."},
-    {"source_id": "wine_society", "kind": "retailer_search", "enabled": false, "parser": "needs_render",
-     "url_template": "https://www.thewinesociety.com/search?q={brand}", "brands": ["Billecart-Salmon"], "rate_limit_s": 3,
-     "account_hint": {"name": "The Wine Society", "account_type": "distributor", "city": "Stevenage", "region": "East of England"},
-     "disabled_reason": "Search path returns 404 to a plain GET on 2026-09-04; catalogue is an application. v0.2 rendered connector."},
-    {"source_id": "harvey_nichols", "kind": "retailer_search", "enabled": false, "parser": "needs_render",
-     "url_template": "https://www.harveynichols.com/search/?q={brand}", "brands": ["Billecart-Salmon"], "rate_limit_s": 3,
-     "account_hint": {"name": "Harvey Nichols", "account_type": "department_store", "city": "London", "region": "London"},
-     "disabled_reason": "Connection refused to a plain GET on 2026-09-04."},
-    {"source_id": "selfridges", "kind": "retailer_search", "enabled": false, "parser": "blocked",
-     "url_template": "https://www.selfridges.com/GB/en/search/{brand}/", "brands": ["Billecart-Salmon"], "rate_limit_s": 3,
-     "account_hint": {"name": "Selfridges", "account_type": "department_store", "city": "London", "region": "London"},
-     "disabled_reason": "HTTP 403 bot protection on 2026-09-04. Not scraped; ask the client for their listing instead."},
-    {"source_id": "pall_mall_67", "kind": "venue_page", "enabled": false, "parser": "blocked",
-     "url_template": "https://www.67pallmall.com/", "brands": ["Billecart-Salmon"], "rate_limit_s": 3,
-     "account_hint": {"name": "67 Pall Mall", "account_type": "club", "city": "London", "region": "London"},
-     "disabled_reason": "Members' club; the wine list is not public. Verification must come from the club or the house, not a crawl."},
-
-    {"source_id": "instagram", "kind": "social", "enabled": false, "parser": "blocked",
-     "url_template": "", "brands": [], "rate_limit_s": 0,
-     "disabled_reason": "Named individuals from social networks. Off until documents/DECISION_social_sources.md exists (FR27, QAW-016)."}
-  ]
+ "_note": "Source registry for market UK. Every enabled source was probed on 2026-09-04 and answered a plain GET with brand results (see documents/SOURCES_probe_20260904.md). Disabled sources record WHY, so the cockpit can say 'to confirm' honestly rather than pretend. 2026-09-04 later: bbr and wine_society enabled after their real, server rendered search routes were found by rendering once (documents/SOURCES_probe_20260904.md).",
+ "market": "UK",
+ "sources": [
+  {
+   "source_id": "client_input",
+   "kind": "client_input",
+   "enabled": true,
+   "parser": "client_input",
+   "url_template": "",
+   "brands": [
+    "Billecart-Salmon"
+   ],
+   "rate_limit_s": 0,
+   "note": "The nine accounts of deck slide 5, typed and placed from the deck. Source authority: the client (via François's deck). They load as 'to confirm' until an external fact exists."
+  },
+  {
+   "source_id": "hedonism",
+   "kind": "retailer_search",
+   "enabled": true,
+   "parser": "shopify_suggest",
+   "url_template": "https://hedonism.co.uk/search/suggest.json?q={brand}&resources[type]=product&resources[limit]=10",
+   "brands": [
+    "Billecart-Salmon",
+    "Bollinger",
+    "Pol Roger",
+    "Petrossian"
+   ],
+   "rate_limit_s": 1.5,
+   "account_hint": {
+    "name": "Hedonism Wines",
+    "account_type": "merchant",
+    "city": "London",
+    "region": "London",
+    "address": "3-7 Davies Street, Mayfair, London W1K 3LD"
+   }
+  },
+  {
+   "source_id": "honest_grapes",
+   "kind": "retailer_search",
+   "enabled": true,
+   "parser": "shopify_suggest",
+   "url_template": "https://www.honestgrapes.co.uk/search/suggest.json?q={brand}&resources[type]=product&resources[limit]=10",
+   "brands": [
+    "Billecart-Salmon",
+    "Bollinger",
+    "Pol Roger",
+    "Petrossian"
+   ],
+   "rate_limit_s": 1.5,
+   "account_hint": {
+    "name": "Honest Grapes",
+    "account_type": "merchant",
+    "city": "London",
+    "region": "London",
+    "address": "London"
+   }
+  },
+  {
+   "source_id": "tanners",
+   "kind": "retailer_search",
+   "enabled": true,
+   "parser": "shopify_suggest",
+   "url_template": "https://www.tanners-wines.co.uk/search/suggest.json?q={brand}&resources[type]=product&resources[limit]=10",
+   "brands": [
+    "Billecart-Salmon",
+    "Bollinger",
+    "Pol Roger",
+    "Petrossian"
+   ],
+   "rate_limit_s": 1.5,
+   "account_hint": {
+    "name": "Tanners Wines",
+    "account_type": "merchant",
+    "city": "Shrewsbury",
+    "region": "West Midlands",
+    "address": "26 Wyle Cop, Shrewsbury SY1 1XD"
+   }
+  },
+  {
+   "source_id": "philglas_swiggot",
+   "kind": "retailer_search",
+   "enabled": true,
+   "parser": "shopify_suggest",
+   "url_template": "https://www.philglas-swiggot.com/search/suggest.json?q={brand}&resources[type]=product&resources[limit]=10",
+   "brands": [
+    "Billecart-Salmon",
+    "Bollinger",
+    "Pol Roger",
+    "Petrossian"
+   ],
+   "rate_limit_s": 1.5,
+   "account_hint": {
+    "name": "Philglas & Swiggot",
+    "account_type": "merchant",
+    "city": "London",
+    "region": "London",
+    "address": "21 Northcote Road, Battersea, London SW11 1NG"
+   }
+  },
+  {
+   "source_id": "finest_bubble",
+   "kind": "retailer_search",
+   "enabled": true,
+   "parser": "html_brand_links",
+   "url_template": "https://thefinestbubble.com/search?q={brand}",
+   "brands": [
+    "Billecart-Salmon",
+    "Bollinger",
+    "Pol Roger",
+    "Petrossian"
+   ],
+   "rate_limit_s": 3,
+   "account_hint": {
+    "name": "The Finest Bubble",
+    "account_type": "merchant",
+    "city": "London",
+    "region": "London",
+    "address": "London"
+   }
+  },
+  {
+   "source_id": "bbr",
+   "kind": "retailer_search",
+   "enabled": true,
+   "parser": "html_text_nodes",
+   "url_template": "https://www.bbr.com/search?query={brand}",
+   "brands": [
+    "Billecart-Salmon",
+    "Bollinger",
+    "Pol Roger",
+    "Petrossian"
+   ],
+   "rate_limit_s": 3,
+   "account_hint": {
+    "name": "Berry Bros & Rudd",
+    "account_type": "distributor",
+    "city": "London",
+    "region": "London"
+   },
+   "note": "`search?q=` is a JavaScript page; `search?query=` is server rendered. Found 2026-09-04 by rendering once and reading the route the site's own search box navigates to."
+  },
+  {
+   "source_id": "wine_society",
+   "kind": "retailer_search",
+   "enabled": true,
+   "parser": "html_text_nodes",
+   "url_template": "https://www.thewinesociety.com/search-results/?q={brand}",
+   "brands": [
+    "Billecart-Salmon",
+    "Bollinger",
+    "Pol Roger",
+    "Petrossian"
+   ],
+   "rate_limit_s": 3,
+   "account_hint": {
+    "name": "The Wine Society",
+    "account_type": "distributor",
+    "city": "Stevenage",
+    "region": "East of England"
+   },
+   "note": "`/search` 404s; `/search-results/?q=` is the real route and is server rendered. Found the same way."
+  },
+  {
+   "source_id": "harvey_nichols",
+   "kind": "retailer_search",
+   "enabled": false,
+   "parser": "needs_render",
+   "url_template": "https://www.harveynichols.com/search/?q={brand}",
+   "brands": [
+    "Billecart-Salmon"
+   ],
+   "rate_limit_s": 3,
+   "account_hint": {
+    "name": "Harvey Nichols",
+    "account_type": "department_store",
+    "city": "London",
+    "region": "London"
+   },
+   "disabled_reason": "Connection refused to a plain GET on 2026-09-04."
+  },
+  {
+   "source_id": "selfridges",
+   "kind": "retailer_search",
+   "enabled": false,
+   "parser": "blocked",
+   "url_template": "https://www.selfridges.com/GB/en/search/{brand}/",
+   "brands": [
+    "Billecart-Salmon"
+   ],
+   "rate_limit_s": 3,
+   "account_hint": {
+    "name": "Selfridges",
+    "account_type": "department_store",
+    "city": "London",
+    "region": "London"
+   },
+   "disabled_reason": "HTTP 403 bot protection on 2026-09-04. Not scraped; ask the client for their listing instead."
+  },
+  {
+   "source_id": "pall_mall_67",
+   "kind": "venue_page",
+   "enabled": false,
+   "parser": "blocked",
+   "url_template": "https://www.67pallmall.com/",
+   "brands": [
+    "Billecart-Salmon"
+   ],
+   "rate_limit_s": 3,
+   "account_hint": {
+    "name": "67 Pall Mall",
+    "account_type": "club",
+    "city": "London",
+    "region": "London"
+   },
+   "disabled_reason": "Members' club; the wine list is not public. Verification must come from the club or the house, not a crawl."
+  },
+  {
+   "source_id": "instagram",
+   "kind": "social",
+   "enabled": false,
+   "parser": "blocked",
+   "url_template": "",
+   "brands": [],
+   "rate_limit_s": 0,
+   "disabled_reason": "Named individuals from social networks. Off until documents/DECISION_social_sources.md exists (FR27, QAW-016)."
+  }
+ ]
 }

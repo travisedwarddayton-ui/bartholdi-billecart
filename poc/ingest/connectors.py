@@ -11,6 +11,7 @@ Parsers, by name (registry `parser` field):
     client_input      the client's own account list, one fact per row
     shopify_suggest   Shopify's public /search/suggest.json, product titles
     html_brand_links  an HTML search page; product links whose slug carries the brand
+    html_text_nodes   a server rendered search page; distinct text nodes naming the brand
     needs_render      disabled: the page needs a browser; recorded, never fetched
     blocked           disabled: bot protected or not public; recorded, never fetched
 """
@@ -153,10 +154,46 @@ def parse_html_brand_links(spec: dict, brand: str, ctx: dict) -> tuple[list[dict
                        extra={"n_links": len(links), "links": links[:40]})], [])
 
 
+NOT_A_PRODUCT = re.compile(r"results for|can.t find|no results|sorry|did you mean|search for|showing \\d+", re.I)
+
+
+def parse_html_text_nodes(spec: dict, brand: str, ctx: dict) -> tuple[list[dict], list[dict]]:
+    """Server rendered search pages (Berry Bros & Rudd `search?query=`, The Wine Society
+    `search-results/?q=`, both found by rendering the page once and reading the route the
+    site itself navigates to). The evidence is the set of distinct text nodes that name
+    the brand, minus facet links, so the snippet reads as the product names the page shows."""
+    url = spec["url_template"].format(brand=quote(brand))
+    status, body = fetch(url, timeout=40.0)
+    body_sha = sha(body)
+    if status != 200:
+        return ([make_fact(spec, brand, url, body_sha, f"HTTP {status}", False, status, ctx["tenant"], ctx["market"],
+                           ctx["run_id"], "html_text_nodes")],
+                [{"node": "fetch", "source_id": spec["source_id"], "brand": brand, "problem": f"HTTP {status} {url}"}])
+    text = body.decode("utf-8", "replace")
+    text = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)
+    nodes = []
+    for m in re.finditer(r">([^<>]{3,200})<", text):
+        t = htmllib.unescape(re.sub(r"\s+", " ", m.group(1))).strip()
+        if not brand_matches(brand, t) or "searchterm=" in t or ("&" in t and "=" in t):
+            continue
+        if fold(t) in (fold(a) for a in BRANDS["brands"][brand]["aliases"]):
+            continue  # the bare brand name is a facet or heading, not a product
+        if NOT_A_PRODUCT.search(t) or re.fullmatch(r".{2,40}\(\d+\)", t):
+            continue  # "All results for X", "can't find any results for X", facet counts "X (7)"
+        if t not in nodes:
+            nodes.append(t)
+    results_line = re.search(r"All results for[^<]{0,80}", text)
+    snippet = "; ".join(nodes[:12]) if nodes else (f"page says: {htmllib.unescape(results_line.group(0))}" if results_line else f"no text node names {brand}")
+    return ([make_fact(spec, brand, url, body_sha, snippet, bool(nodes), status, ctx["tenant"], ctx["market"],
+                       ctx["run_id"], "html_text_nodes",
+                       extra={"n_nodes": len(nodes), "nodes": nodes[:40]})], [])
+
+
 PARSERS = {
     "client_input": parse_client_input,
     "shopify_suggest": parse_shopify_suggest,
     "html_brand_links": parse_html_brand_links,
+    "html_text_nodes": parse_html_text_nodes,
 }
 
 
