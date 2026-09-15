@@ -208,7 +208,8 @@ def _last_ingest() -> dict:
     if not p.exists():
         return {}
     j = json.loads(p.read_text("utf-8"))
-    out = {k: j.get(k) for k in ("run_id", "finished_at", "ok", "facts", "sources_enabled")}
+    out = {k: j.get(k) for k in ("run_id", "finished_at", "ok", "facts", "sources_enabled",
+                                 "sources_reached", "sources_unreachable", "external_information", "degraded")}
     try:
         age = (datetime.now(timezone.utc) - datetime.fromisoformat(j["finished_at"])).total_seconds() / 3600
         out["age_hours"] = round(age, 2)
@@ -472,7 +473,11 @@ def healthz():
         out["store"] = True
     except Exception:
         pass
-    ok = out["lakehouse"] and out["store"] and not out["ingest"].get("late", True)
+    # A run that reached no external source carried no information (the 14 to 15 Sep 2026
+    # outage): that is a failure, while one unreachable source among several is "degraded"
+    # and visible here without paging anyone.
+    ok = (out["lakehouse"] and out["store"] and not out["ingest"].get("late", True)
+          and out["ingest"].get("external_information", True) is not False)
     return JSONResponse(out, status_code=200 if ok else 503)
 
 

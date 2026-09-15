@@ -30,7 +30,7 @@ from . import connectors as C
 
 POC = pathlib.Path(__file__).resolve().parent.parent
 REPO = POC.parent
-GRAPH_VERSION = "0.1.0"
+GRAPH_VERSION = "0.2.0"
 LAKEHOUSE = os.environ.get("BILLECART_LAKEHOUSE", "/mnt/projects/Deathstar-Lakehouse/lance/Billecart")
 DECISION_SOCIAL = REPO / "documents" / "DECISION_social_sources.md"
 GEOCODE_CACHE = POC / "data" / "geocode_cache.json"
@@ -53,6 +53,8 @@ class IngestState(TypedDict, total=False):
     facts: Annotated[list[dict], merge_by_key]
     accounts: dict[str, dict]
     presence: list[dict]
+    unreachable_accounts: list[str]   # account_ids whose external facts all failed to reach their source
+    unreachable_pairs: list[str]      # presence_ids (account, brand) with no reached fact this run
     problems: Annotated[list[dict], add]
     report: dict
 
@@ -114,21 +116,33 @@ def resolve_accounts(state: IngestState) -> dict:
         if not f["account_name"]:
             continue
         groups.setdefault(account_id(state["tenant"], state["market"], f["account_name"]), []).append(f)
-    accounts, presence = {}, []
+    accounts, presence, unreachable_accounts, unreachable_pairs = {}, [], [], []
     for aid, fs in groups.items():
         external = [f for f in fs if f["source_kind"] != "client_input"]
-        ext_matched = [f for f in external if f["matched"]]
+        # A fact whose fetch did not return 200 never saw the source (connection refused,
+        # timeout, 429, 403): it carries no information and must not read as "no match".
+        # On 14 and 15 Sep 2026 an Ethernet outage turned every source into http 0 and
+        # the projection was rewritten to zero verified. Reached facts only, from here on.
+        reached = [f for f in external if f.get("http_status") == 200]
+        all_unreached = bool(external) and not reached
+        ext_matched = [f for f in reached if f["matched"]]
         client = [f for f in fs if f["source_kind"] == "client_input"]
         if ext_matched:
             ver, method = "verified", ("external fact" + (" + client input" if client else ""))
-        elif client and external:
+        elif client and reached:
             ver, method = "to_confirm", "client input; external sources searched, no match"
+        elif client and all_unreached:
+            ver, method = "to_confirm", "client input; external sources unreachable this run"
         elif client:
             ver, method = "to_confirm", "client input only"
-        elif external:
+        elif reached:
             ver, method = "unverified", "external sources returned no match"
+        elif all_unreached:
+            ver, method = "unverified", "external sources unreachable this run"
         else:
             ver, method = "unverified", ""
+        if all_unreached:
+            unreachable_accounts.append(aid)
         first = client[0] if client else fs[0]
         brands = sorted({f["brand"] for f in ext_matched})
         accounts[aid] = {
@@ -144,9 +158,14 @@ def resolve_accounts(state: IngestState) -> dict:
             "projected_by": f"poc/ingest/graph.py@{GRAPH_VERSION}", "projected_at": C.now_iso(), "run_id": state["run_id"],
         }
         for b in sorted({f["brand"] for f in external}):
-            bf = [f for f in external if f["brand"] == b and f["matched"]]
+            bfa = [f for f in external if f["brand"] == b]
+            b_reached = [f for f in bfa if f.get("http_status") == 200]
+            bf = [f for f in b_reached if f["matched"]]
+            pid = C.sha(f"{aid}|{b}")[:32]
+            if bfa and not b_reached:
+                unreachable_pairs.append(pid)
             presence.append({
-                "presence_id": C.sha(f"{aid}|{b}")[:32], "account_id": aid, "brand": b,
+                "presence_id": pid, "account_id": aid, "brand": b,
                 "tenant": state["tenant"], "market": state["market"],
                 "fact_count": len(bf), "present": bool(bf),
                 "first_seen": min((f["fetched_at"] for f in bf), default=""),
@@ -154,10 +173,14 @@ def resolve_accounts(state: IngestState) -> dict:
                 "fact_ids": sorted(f["fact_id"] for f in bf), "stale": False,
                 "how": (f"{len(bf)} matched fact(s) for {b} at {first['account_name']} from "
                         f"{', '.join(sorted({f['source_id'] for f in bf}))}" if bf else
-                        f"searched {', '.join(sorted({f['source_id'] for f in external if f['brand']==b}))}, no match for {b}"),
+                        (f"source(s) {', '.join(sorted({f['source_id'] for f in bfa}))} unreachable this run "
+                         f"(HTTP {', '.join(sorted({str(f.get('http_status')) for f in bfa}))}), no information"
+                         if bfa and not b_reached else
+                         f"searched {', '.join(sorted({f['source_id'] for f in b_reached}))}, no match for {b}")),
                 "projected_by": f"poc/ingest/graph.py@{GRAPH_VERSION}", "projected_at": C.now_iso(), "run_id": state["run_id"],
             })
-    return {"accounts": accounts, "presence": presence}
+    return {"accounts": accounts, "presence": presence,
+            "unreachable_accounts": unreachable_accounts, "unreachable_pairs": unreachable_pairs}
 
 
 def geocode(state: IngestState) -> dict:
@@ -232,19 +255,35 @@ def persist(state: IngestState) -> dict:
         return len(rows)
 
     n_facts = upsert("source_facts", state.get("facts", []), "fact_id")
-    n_acc = n_pres = 0
+    n_acc = n_pres = kept_acc = kept_pres = 0
     if state.get("report", {}).get("ok"):
-        n_acc = upsert("accounts_projection", list(state.get("accounts", {}).values()), "account_id")
+        # Rows whose sources were not reached this run keep their last good projection:
+        # an outage is not evidence of absence.
+        accounts = list(state.get("accounts", {}).values())
+        keep = set(state.get("unreachable_accounts", []))
+        if keep and "accounts_projection" in existing:
+            have = {r["account_id"] for r in db.open_table("accounts_projection").search()
+                    .select(["account_id"]).limit(100000).to_list()}
+            kept_acc = sum(1 for a in accounts if a["account_id"] in keep and a["account_id"] in have)
+            accounts = [a for a in accounts if not (a["account_id"] in keep and a["account_id"] in have)]
+        n_acc = upsert("accounts_projection", accounts, "account_id")
         pres = list(state.get("presence", []))
+        keep_p = set(state.get("unreachable_pairs", []))
         if "brand_presence" in existing:
+            old_rows = db.open_table("brand_presence").to_arrow().to_pylist()
+            old_by_id = {o["presence_id"]: o for o in old_rows}
+            kept_pres = sum(1 for p in pres if p["presence_id"] in keep_p and p["presence_id"] in old_by_id)
+            pres = [old_by_id[p["presence_id"]] if (p["presence_id"] in keep_p and p["presence_id"] in old_by_id) else p
+                    for p in pres]
             seen = {p["presence_id"] for p in pres}
-            for old in db.open_table("brand_presence").to_arrow().to_pylist():
+            for old in old_rows:
                 if old["presence_id"] not in seen and old.get("market") == state["market"] and old.get("present"):
                     old["stale"] = True
                     pres.append(old)
         n_pres = upsert("brand_presence", pres, "presence_id")
     return {"report": {**state.get("report", {}), "persisted": {"source_facts": n_facts, "accounts_projection": n_acc,
-                                                                 "brand_presence": n_pres}}}
+                                                                 "brand_presence": n_pres},
+                       "kept_last_good": {"accounts": kept_acc, "brand_presence": kept_pres}}}
 
 
 def report(state: IngestState) -> dict:
@@ -255,9 +294,19 @@ def report(state: IngestState) -> dict:
         d["facts"] += 1
         d["matched"] += int(f["matched"])
     accs = state.get("accounts", {}).values()
+    external = [f for f in facts if f["source_kind"] != "client_input"]
+    unreachable: dict[str, set] = {}
+    for f in external:
+        if f.get("http_status") != 200:
+            unreachable.setdefault(f["source_id"], set()).add(str(f.get("http_status")))
+    sources_reached = sorted({f["source_id"] for f in external if f.get("http_status") == 200})
     rep = {**state.get("report", {}), "run_id": state["run_id"], "tenant": state["tenant"], "market": state["market"],
            "graph_version": GRAPH_VERSION, "sources_enabled": len(state.get("registry", [])),
            "facts": len(facts), "by_source": by_source,
+           "sources_reached": sources_reached,
+           "sources_unreachable": {k: sorted(v) for k, v in sorted(unreachable.items())},
+           "external_information": bool(sources_reached),
+           "degraded": bool(unreachable),
            "accounts": {v: sum(1 for a in accs if a["verification"] == v) for v in ("verified", "to_confirm", "unverified")},
            "geocoded": sum(1 for a in accs if a.get("lat") is not None),
            "problems": state.get("problems", []), "finished_at": C.now_iso()}

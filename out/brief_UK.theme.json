@@ -1,0 +1,90 @@
+{
+  "source": "champagne-billecart.fr_style.css",
+  "source_sha256": "5359d563dbcde13dbb6f1461a5965655e1230bba6c8e1ce068f9805d002cd3ad",
+  "palette": {
+    "accent": "#c79411",
+    "accent_soft": "#c3a571",
+    "ink": "#000000",
+    "paper": "#ffffff",
+    "muted": "#808080",
+    "rule": "#cccccc",
+    "wash": "#e8edeb",
+    "wash_warm": "#efeae3"
+  },
+  "fonts": {
+    "body": {
+      "site_family": "Source Sans",
+      "family": "Source Sans 3",
+      "substitute_for": "Source Sans",
+      "why": "the site's 'Source Sans' (Source Sans Pro on Google Fonts); Source Sans 3 is its current release, SIL OFL",
+      "files": [
+        "SourceSans3-300.ttf",
+        "SourceSans3-400.ttf",
+        "SourceSans3-400i.ttf",
+        "SourceSans3-600.ttf",
+        "SourceSans3-700.ttf"
+      ]
+    },
+    "heading": {
+      "site_family": "Melior",
+      "family": "Source Serif 4",
+      "substitute_for": "Melior",
+      "why": "Melior is a licensed Linotype face not on this machine; Source Serif 4 is the same foundry family's open serif, SIL OFL",
+      "files": [
+        "SourceSerif4-400.ttf",
+        "SourceSerif4-400i.ttf",
+        "SourceSerif4-600.ttf"
+      ]
+    }
+  },
+  "top_colours": [
+    [
+      "#000000",
+      93
+    ],
+    [
+      "#ffffff",
+      46
+    ],
+    [
+      "#c79411",
+      45
+    ],
+    [
+      "#cccccc",
+      12
+    ],
+    [
+      "#201d1d",
+      11
+    ],
+    [
+      "#b1b1b1",
+      7
+    ],
+    [
+      "#828282",
+      6
+    ],
+    [
+      "#e8edeb",
+      6
+    ],
+    [
+      "#2d2e2b",
+      5
+    ],
+    [
+      "#dddddd",
+      5
+    ],
+    [
+      "#eeeeee",
+      5
+    ],
+    [
+      "#333333",
+      4
+    ]
+  ]
+}

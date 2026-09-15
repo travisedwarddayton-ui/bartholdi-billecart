@@ -1,0 +1,15 @@
+{
+  "measured_at": "2026-09-15T10:34:49+00:00",
+  "how": "sudo docker stats --no-stream, containers whose name contains 'billecart'",
+  "parts": {
+    "billecart-app": {
+      "mem_mb": 102.9,
+      "cpu_pct": "0.07%"
+    },
+    "billecart-store": {
+      "mem_mb": 11.0,
+      "cpu_pct": "0.00%"
+    }
+  },
+  "total_mb": 113.9
+}

@@ -1,0 +1,34 @@
+{
+  "note": "Public figures used on the business case and data pages, re-derived on 2026-09-15 rather than copied from earlier documents. Each entry is what the page said, verbatim, and where.",
+  "sources": {
+    "ovh_vps_2026-09-15": {
+      "url": "https://www.ovhcloud.com/fr/vps/",
+      "fetched_at": "2026-09-15",
+      "quote": "VPS-2: 4 vCores, 8 GB RAM, 75 GB SSD NVMe, À partir de 7,21 € HT/mois",
+      "note": "Page lists VPS-1 3,81, VPS-2 7,21, VPS-3 10,40, VPS-4 19,96 EUR HT per month, 'à partir de', 12 month commitment implied by the page's upfront12 pricing key. Same figures as measured on 2026-09-04.",
+      "value_eur_ht_month": 7.21,
+      "quotes": [
+        "VPS-2: 4 vCores, 8 GB RAM, 75 GB SSD NVMe, À partir de 7,21 € HT/mois"
+      ]
+    },
+    "comite_champagne_uk_2025": {
+      "url": "https://harpers.co.uk/news/fullstory.php/aid/35665/Volume_of_champagne_shipments_to_UK_saw_growth_in_2025.html",
+      "fetched_at": "2026-09-15",
+      "published": "2026-04-08, Harpers Wine & Spirit, Oliver Catchpole, citing Comité Champagne",
+      "quote": "The British market is Champagne's second-largest for exports in terms of both volume and value",
+      "figures": {
+        "uk_bottles_2025_millions": 22.7,
+        "uk_change_vs_2024_pct": 1.9,
+        "uk_share_of_exports_pct": 15.0
+      },
+      "note": "Confirms the brief's 'second market of champagne in volume' (email E3) with a public figure.",
+      "quotes": [
+        "The British market is Champagne's second-largest for exports in terms of both volume and value",
+        "the region shipped the equivalent of 22.7m bottles of wine to the UK last year",
+        "The volume of champagne shipments to the UK grew by +1.9% in 2025 compared to 2024",
+        "accounting for 15% of its export market share (compared to 14.6% in 2024)",
+        "according to figures from Comité Champagne"
+      ]
+    }
+  }
+}

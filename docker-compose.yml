@@ -48,6 +48,20 @@ services:
     profiles: [ingest]
     command: ["python", "-m", "poc.ingest.run", "--market", "${BILLECART_MARKET:-UK}"]
 
+  brief:
+    <<: *app
+    container_name: billecart-brief
+    profiles: [brief]
+    command: ["python", "-m", "poc.brief.run", "--market", "${BILLECART_MARKET:-UK}"]
+    environment:
+      BILLECART_LAKEHOUSE: /lake
+      XDG_CACHE_HOME: /tmp          # fontconfig wants a writable cache; the root fs is read only
+    volumes:
+      - /mnt/projects/Deathstar-Lakehouse/lance/Billecart:/lake
+      - ./out:/srv/out
+      - ./logs:/srv/logs
+      - ./documents:/srv/documents
+
   store:
     image: postgres:17-alpine
     container_name: billecart-store

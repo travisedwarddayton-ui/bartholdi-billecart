@@ -1,0 +1,22 @@
+{
+  "fetched_at": "2026-09-15T10:30:00Z",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/128.0",
+  "note": "Fetched with curl from the box. The home page sits behind an age gate (/fr/verification-age-legal); following /to-store set MAJORITY_CERTIFIED=true and /fr returned the real home page. style.css is the site's own stylesheet, the source of the palette and font families.",
+  "files": {
+    "champagne-billecart.fr_style.css": {
+      "url": "https://www.champagne-billecart.fr/assets/css/style.css?v=1789467859",
+      "sha256": "5359d563dbcde13dbb6f1461a5965655e1230bba6c8e1ce068f9805d002cd3ad",
+      "bytes": 60033
+    },
+    "champagne-billecart.fr_home_fr.html": {
+      "url": "https://www.champagne-billecart.fr/fr",
+      "sha256": "6e3e81778d0a3fd525c6a1a882a914857c8430e64abab4fae7bf5e51cb4228a5",
+      "bytes": 32989
+    },
+    "champagne-billecart.fr_age-gate.html": {
+      "url": "https://www.champagne-billecart.fr/",
+      "sha256": "3a83cbee08c3a1b7b7f6960d3c4b0119a04aa1e660bc2d9a3ab5fbaf91b3e0f9",
+      "bytes": 7217
+    }
+  }
+}

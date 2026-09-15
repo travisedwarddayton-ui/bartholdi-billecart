@@ -1,0 +1,38 @@
+{
+  "brief_key": "d5898a693a99cf00e3c49dbf439fc2555b0be8aa8b0bf01d6408ccfa5e4e67ec",
+  "market": "UK",
+  "as_of": "2026-09-15",
+  "inputs_sha": "416065a670ac9a086e3cb0f48f469932176ccbfb7e45969aba135c97d9c61c6c",
+  "metrics_sha": "150e86a4f13e78a20a82ff60da23bbb6db558ef433cb56abd67c5a6abd294393",
+  "pdf_sha256": "a0ded5c6f45c270bd33aedcfc88392128af10bfd125b78c736a90b3b0dac62a5",
+  "pdf_path": "/srv/out/brief_UK.pdf",
+  "pages": 4,
+  "scale": 1.0,
+  "graph_version": "0.1.0",
+  "first_run_id": "20260915T105131Z",
+  "last_run_id": "20260915T105134Z",
+  "run_count": 2,
+  "theme": {
+    "palette": {
+      "accent": "#c79411",
+      "accent_soft": "#c3a571",
+      "ink": "#000000",
+      "paper": "#ffffff",
+      "muted": "#808080",
+      "rule": "#cccccc",
+      "wash": "#e8edeb",
+      "wash_warm": "#efeae3"
+    },
+    "fonts": {
+      "body": {
+        "family": "Source Sans 3",
+        "substitute_for": "Source Sans"
+      },
+      "heading": {
+        "family": "Source Serif 4",
+        "substitute_for": "Melior"
+      }
+    },
+    "source_sha256": "5359d563dbcde13dbb6f1461a5965655e1230bba6c8e1ce068f9805d002cd3ad"
+  }
+}
