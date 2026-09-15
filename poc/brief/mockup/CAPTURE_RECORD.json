@@ -1,0 +1,32 @@
+{
+  "url": "https://deathstar.tail944d3b.ts.net:8447",
+  "role": "reviewer",
+  "captured_at": "2026-09-15T11:20:27+00:00",
+  "renderer": "ANGLE (AMD, AMD Ryzen 7 9800X3D 8-Core Processor (radeonsi raphael_mendocino LLVM 20.1.2), OpenGL ES 3.2)",
+  "viewport": [
+    1440,
+    900
+  ],
+  "device_scale_factor": 2,
+  "cards_on_screen": 14,
+  "ingest_run_id": "20260915T104007Z",
+  "healthz": {
+    "lakehouse": true,
+    "store": true,
+    "ingest": {
+      "run_id": "20260915T104007Z",
+      "finished_at": "2026-09-15T10:40:35+00:00",
+      "ok": true,
+      "facts": 46,
+      "sources_enabled": 11,
+      "age_hours": 0.66,
+      "late": false
+    }
+  },
+  "files": {
+    "cockpit_UK.png": "76956eb23b76a180ac10fcb5bc9b884b355a47b81aad21c06568e13049f27e25",
+    "club_UK.png": "147fc79aae87d03f2271234ef0147603e7678b2ee1d19a0c0c527362166984a4",
+    "cards_UK.png": "00ffde3db44f06a0ec7aaf9138cae286dbab13c3a7df7b292cdcdee5bfda11f4"
+  },
+  "how": "Playwright Chromium on the AMD iGPU via ANGLE gl-egl; reviewer session through POST /login; viewport screenshot plus the club and cards panels"
+}

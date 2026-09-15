@@ -19,6 +19,7 @@ PAGES = [
     {"page": "business_case", "title": "Business case", "kicker": "What it costs and what breaks the number",
      "sensitivity_heading": "Sensitivity: the venues that join"},
     {"page": "value", "title": "Value", "kicker": "What the house gets, in its own words"},
+    {"page": "mockup", "title": "The tool", "kicker": "The pilot as it runs today, captured, not drawn"},
 ]
 
 T = "artifacts:T:{}:0"
@@ -278,4 +279,45 @@ CLAIMS = [
      "text": "Next decision for the house: confirm the founding cohort and the geography.",
      "evidence": [D.format(11)],
      "support": ["Confirmer la cible de cohorte fondatrice et la géographie."]},
+
+    # ------------------------------------------------------------------ THE TOOL
+    {"claim_id": "tool.lede", "page": "mockup", "slot": "lede", "order": 1, "kind": "number",
+     "text": "The account cockpit as captured on {capture_text} from the running pilot, in the reviewer's view: "
+             "{accounts_total} accounts on the map, {accounts_verified} confirmed from outside the house, the benchmarks "
+             "toggled per brand, and the club panel reading zero until the first partner is confirmed.",
+     "evidence": ["metrics"]},
+    {"claim_id": "tool.hero", "page": "mockup", "slot": "shot_hero", "order": 10, "kind": "number",
+     "text": "The cockpit: map, filters and account cards, {cards_on_screen} cards on screen. [measured]",
+     "image": "cockpit_UK.png", "evidence": ["metrics"], "tag": "[measured]"},
+    {"claim_id": "tool.cards", "page": "mockup", "slot": "shot_side", "order": 20, "kind": "statement",
+     "text": "The account cards: type, city and verification status, with the facts behind each status one click away.",
+     "image": "cards_UK.png", "evidence": [D.format(6)], "tag": "[deck]",
+     "support": ["Chaque compte indique comment et quand la relation a été confirmée."]},
+    {"claim_id": "tool.cap.account", "page": "mockup", "slot": "caption", "order": 30, "kind": "statement", "tag": "[deck]",
+     "heading": "Account, not individual",
+     "text": "Every card is a club, a distributor or a hotel; no private person is named or tracked.",
+     "evidence": [D.format(6)],
+     "support": ["Chaque carte est un club, un distributeur ou un hôtel. Aucun particulier n'est nommé ni suivi."]},
+    {"claim_id": "tool.cap.status", "page": "mockup", "slot": "caption", "order": 31, "kind": "statement", "tag": "[deck]",
+     "heading": "Verification on every card",
+     "text": "Each account shows how and when the relationship was confirmed, and the facts behind its status are one click away.",
+     "evidence": [D.format(6)],
+     "support": ["Chaque compte indique comment et quand la relation a été confirmée."]},
+    {"claim_id": "tool.cap.filters", "page": "mockup", "slot": "caption", "order": 32, "kind": "statement", "tag": "[deck, mail]",
+     "heading": "Filters and benchmarks",
+     "text": "Private clubs, distributors, hospitality and auction houses filter in one click; Bollinger, Pol Roger and "
+             "Petrossian overlay the same map as comparison points.",
+     "evidence": [D.format(6), E.format(6)],
+     "support": ["Clubs privés, distributeurs, hôtellerie et maisons de vente, filtrés en un clic.",
+                 "comparison points with matching brands such as Bollinger, Pol Roger or Petrossian"]},
+    {"claim_id": "tool.cap.partner", "page": "mockup", "slot": "caption", "order": 33, "kind": "statement", "tag": "[deck]",
+     "heading": "Partners before events",
+     "text": "A partner hosts only once its independence, family or member owned, is confirmed with a written basis; "
+             "the roster shows each one as confirmed, to confirm or excluded.",
+     "evidence": [D.format(7)],
+     "support": ["Chaque partenaire est confirmé comme familial ou détenu par ses membres avant de rejoindre le répertoire."]},
+    {"claim_id": "tool.foot", "page": "mockup", "slot": "foot", "order": 50, "kind": "statement",
+     "text": "The pilot lives behind a login, built and hosted by Bartholdi Labs, never exposed to search engines or social networks.",
+     "evidence": [D.format(3)],
+     "support": ["Le pilote vit derrière une connexion, construit et hébergé par Bartholdi Labs, jamais exposé aux moteurs de recherche ou aux réseaux sociaux."]},
 ]

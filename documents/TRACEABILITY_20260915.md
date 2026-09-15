@@ -1,6 +1,6 @@
 # Traceability, 2026-09-15
 
-Source of truth for the statuses: `logs/trace_results.json` recorded 2026-09-15T10:52:12+0000 (inside the container), pytest exit status 0. A requirement is `verified` only if a test marked with its id passed in that run.
+Source of truth for the statuses: `logs/trace_results.json` recorded 2026-09-15T11:22:57+0000 (inside the container), pytest exit status 0. A requirement is `verified` only if a test marked with its id passed in that run.
 
 | state | count |
 | --- | --- |

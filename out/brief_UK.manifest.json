@@ -1,16 +1,16 @@
 {
-  "brief_key": "d5898a693a99cf00e3c49dbf439fc2555b0be8aa8b0bf01d6408ccfa5e4e67ec",
+  "brief_key": "ef653279731824e1376b472345b8d84203740d95cf8e0b5caa1fc63cda89277d",
   "market": "UK",
   "as_of": "2026-09-15",
-  "inputs_sha": "416065a670ac9a086e3cb0f48f469932176ccbfb7e45969aba135c97d9c61c6c",
+  "inputs_sha": "71ab229bd57aaf744b81ab09d13ea9e550cd83f642baa61b11ae1079eae5ca84",
   "metrics_sha": "150e86a4f13e78a20a82ff60da23bbb6db558ef433cb56abd67c5a6abd294393",
-  "pdf_sha256": "a0ded5c6f45c270bd33aedcfc88392128af10bfd125b78c736a90b3b0dac62a5",
+  "pdf_sha256": "ad4adb1a7a617c7352423aff3079f411caab977251c5f5a319399865e72a2ca6",
   "pdf_path": "/srv/out/brief_UK.pdf",
-  "pages": 4,
-  "scale": 1.0,
+  "pages": 5,
+  "scale": 0.96,
   "graph_version": "0.1.0",
-  "first_run_id": "20260915T105131Z",
-  "last_run_id": "20260915T105134Z",
+  "first_run_id": "20260915T112233Z",
+  "last_run_id": "20260915T112238Z",
   "run_count": 2,
   "theme": {
     "palette": {

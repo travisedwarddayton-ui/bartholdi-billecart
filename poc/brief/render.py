@@ -70,6 +70,14 @@ def _guard(cs: list[dict]) -> str:
     return '<div class="guard">' + "".join(f'<div><b>{esc(c["label"])}</b>{esc(c["text_rendered"])}</div>' for c in cs) + "</div>"
 
 
+MOCKUP = HERE / "mockup"
+
+
+def _shot(c: dict, cls: str) -> str:
+    src = (MOCKUP / c["image"]).as_uri()
+    return (f'<figure class="{cls}"><img src="{src}" alt=""><figcaption>{esc(c["text_rendered"])}</figcaption></figure>')
+
+
 def build_html(pages: list[dict], claims: list[dict], theme: dict, scale: float, as_of: str, footer_note: str) -> str:
     by_page: dict[str, list[dict]] = {}
     for c in claims:
@@ -87,8 +95,15 @@ def build_html(pages: list[dict], claims: list[dict], theme: dict, scale: float,
         guard = slot("guard")
         aside = slot("aside")
         foot = slot("foot")
+        hero = slot("shot_hero")
+        side = slot("shot_side")
+        captions = slot("caption")
         two_col = bool(right) or bool(sens)
-        if two_col:
+        if hero or side:
+            main = ("".join(_shot(c, "shot hero") for c in hero)
+                    + f'<div class="cols"><div class="col narrow">{"".join(_shot(c, "shot side") for c in side)}</div>'
+                    f'<div class="col">{_blocks(captions)}</div></div>')
+        elif two_col:
             main = (f'<div class="cols"><div class="col">{_blocks(left)}</div>'
                     f'<div class="col">{_sensitivity(sens, pg.get("sensitivity_heading", "Sensitivity"))}{_blocks(right)}</div></div>')
         else:

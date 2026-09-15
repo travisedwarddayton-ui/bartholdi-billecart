@@ -106,7 +106,8 @@ def renderer_fingerprint() -> str:
 
 def load_inputs(state: BriefState) -> dict:
     files = [HERE / "claims.py", HERE / "questions.py", HERE / "render.py", HERE / "verify.py", HERE / "theme.py",
-             HERE / "external_sources.json", HERE / "templates" / "brief.css", THEME_CSS] + sorted((HERE / "fonts").glob("*.ttf"))
+             HERE / "external_sources.json", HERE / "templates" / "brief.css", THEME_CSS] + sorted((HERE / "fonts").glob("*.ttf")) \
+        + sorted((HERE / "mockup").glob("*.png")) + [HERE / "mockup" / "CAPTURE_RECORD.json"]
     h = hashlib.sha256((GRAPH_VERSION + renderer_fingerprint() + _sha_files(files)).encode()).hexdigest()
     return {"inputs_sha": h, "questions": Q.QUESTIONS, "scale": 1.0, "refine_left": REFINE_BUDGET, "gates": {}, "problems": []}
 
@@ -218,7 +219,7 @@ def _rendered_texts(state: BriefState) -> list[dict]:
 def gate_copy(state: BriefState) -> dict:
     findings = V.copy_rules(_rendered_texts(state))
     order = [p["page"] for p in CL.PAGES]
-    if order != ["data", "information", "business_case", "value"]:
+    if order != ["data", "information", "business_case", "value", "mockup"]:
         findings.append({"claim_id": "pages", "problem": f"page order is {order}"})
     return {"gates": {"copy": {"ok": not findings, "findings": findings}}}
 
@@ -226,6 +227,38 @@ def gate_copy(state: BriefState) -> dict:
 def gate_business_case(state: BriefState) -> dict:
     findings = V.business_case(_rendered_texts(state))
     return {"gates": {"business_case": {"ok": not findings, "findings": findings}}}
+
+
+def mockup(state: BriefState) -> dict:
+    """The tool page's screenshots: a pinned capture of the running pilot (poc/brief/capture.py on
+    the host, on the iGPU). The graph never draws a mock-up; it refuses a missing, altered, CPU
+    rendered or stale capture."""
+    rec_path = HERE / "mockup" / "CAPTURE_RECORD.json"
+    findings = []
+    if not rec_path.exists():
+        return {"gates": {"mockup": {"ok": False, "findings": [{"claim_id": "mockup", "problem": "no capture record; run poc/brief/capture.py on the host"}]}}}
+    rec = json.loads(rec_path.read_text("utf-8"))
+    for name, digest in rec.get("files", {}).items():
+        f = HERE / "mockup" / name
+        if not f.exists():
+            findings.append({"claim_id": "mockup", "problem": f"capture file {name} missing"})
+        elif hashlib.sha256(f.read_bytes()).hexdigest() != digest:
+            findings.append({"claim_id": "mockup", "problem": f"capture file {name} does not match its record"})
+    if "SwiftShader" in rec.get("renderer", "") or not rec.get("renderer"):
+        findings.append({"claim_id": "mockup", "problem": f"capture rendered on {rec.get('renderer')!r}, not a GPU"})
+    if not rec.get("url", "").startswith("https://") or "8447" not in rec.get("url", ""):
+        findings.append({"claim_id": "mockup", "problem": f"capture url {rec.get('url')!r} is not the pilot"})
+    if rec.get("ingest_run_id") != state["metrics"]["as_of_run"]:
+        findings.append({"claim_id": "mockup", "problem": f"capture shows ingest run {rec.get('ingest_run_id')!r}, the data date is {state['metrics']['as_of_run']!r}: re-capture"})
+    cap = rec.get("captured_at", "")
+    try:
+        d = dt.date.fromisoformat(cap[:10])
+        cap_text = f"{d.day} {d.strftime('%B %Y')}"
+    except ValueError:
+        cap_text = cap
+    m = {**state["metrics"], "capture_text": cap_text, "capture_renderer": rec.get("renderer", ""),
+         "cards_on_screen": rec.get("cards_on_screen", 0)}
+    return {"metrics": m, "gates": {"mockup": {"ok": not findings, "findings": findings, "renderer": rec.get("renderer")}}}
 
 
 def theme(state: BriefState) -> dict:
@@ -362,7 +395,7 @@ def _after_layout(state: BriefState) -> str:
 
 def build_graph():
     g = StateGraph(BriefState)
-    for name, fn in (("load_inputs", load_inputs), ("metrics", metrics), ("gate_data_run", gate_data_run),
+    for name, fn in (("load_inputs", load_inputs), ("metrics", metrics), ("mockup", mockup), ("gate_data_run", gate_data_run),
                      ("research_one", research_one), ("research_pack", research_pack), ("compose_claims", compose_claims),
                      ("gate_grounding", gate_grounding), ("gate_copy", gate_copy), ("gate_business_case", gate_business_case),
                      ("theme", theme), ("gate_theme", gate_theme), ("render", render), ("gate_layout", gate_layout),
@@ -371,7 +404,8 @@ def build_graph():
         g.add_node(name, fn)
     g.add_edge(START, "load_inputs")
     g.add_edge("load_inputs", "metrics")
-    g.add_edge("metrics", "gate_data_run")
+    g.add_edge("metrics", "mockup")
+    g.add_conditional_edges("mockup", _after("mockup", "gate_data_run"), {"gate_data_run": "gate_data_run", "report": "report"})
     # the fan-out: plan_research returns one Send per question, or the report node on a failed gate
     g.add_conditional_edges("gate_data_run", lambda s: plan_research(s) if s["gates"]["data_run"]["ok"] else "report", ["research_one", "report"])
     g.add_edge("research_one", "research_pack")

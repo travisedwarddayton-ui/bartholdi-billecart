@@ -21,7 +21,7 @@ what is open). Then, in order:
 | acceptance tests | `python -m pytest -q poc/tests` | 34 tests, each marked with the requirement ids it proves |
 | traceability gate | `python tools/trace.py` | every FR, DR and QAW in one state; fails on failing or untraced |
 | health | `python -m poc.ops.healthcheck` (hourly timer `billecart-health`) | `/healthz`; mails on state change through the Bridge |
-| the CXO brief, four pages | `tools/measure_footprint.py` then `python -m poc.brief.run` (or `docker compose run --rm brief`) | `out/brief_UK.pdf` + manifest; research pack `documents/RESEARCH_cxo_<date>.md`; `Billecart.cxo_brief_*`; design `documents/DESIGN_cxo_brief_20260915.md`, as built `documents/CXO_BRIEF_20260915.md` |
+| the CXO brief, five pages | `tools/measure_footprint.py`, `~/.venvs/browser/bin/python -m poc.brief.capture` (iGPU), then `python -m poc.brief.run` (or `docker compose run --rm brief`) | `out/brief_UK.pdf` + manifest; research pack `documents/RESEARCH_cxo_<date>.md`; `Billecart.cxo_brief_*`; design `documents/DESIGN_cxo_brief_20260915.md`, as built `documents/CXO_BRIEF_20260915.md` |
 | 2048-d embeddings of all the material, on the 4090 | `tools/embed_2048.py --dry-run` then `bash tools/embed_2048_window.sh` | `Billecart.embeddings` (one row per chunk: evidence units, requirements, QAW, merchant facts, repo documents, the two later decks, the client mail), `logs/embed_2048_*.json`; design `documents/EMBEDDINGS_20260915.md` |
 
 Python: `~/.venvs/billecart` (uv, 3.12). Design: `documents/DESIGN_poc_20260904.md`.

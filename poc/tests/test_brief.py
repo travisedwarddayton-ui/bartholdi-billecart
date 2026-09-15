@@ -55,12 +55,12 @@ def test_two_runs_are_byte_identical_and_write_no_new_rows(lake):
     runs = db.open_table("cxo_brief_runs").to_arrow().to_pylist()
     assert len(runs) == 1 and runs[0]["run_count"] == 2 and runs[0]["first_run_id"] == r1["run_id"]
     assert db.open_table("cxo_brief_claims").count_rows() == len(CL.CLAIMS)
-    assert r1["pages"] == 4
+    assert r1["pages"] == len(CL.PAGES) == 5
 
 
 @pytest.mark.req("BR3")
 def test_a_misquoted_span_fails_grounding(lake):
-    m = M.compute("UK", lake)
+    m = G.mockup({"metrics": M.compute("UK", lake)})["metrics"]     # the capture adds its own figures
     texts = G._texts_for(CL.CLAIMS)
     public = json.loads((G.HERE / "external_sources.json").read_text())["sources"]
     bad = [dict(CL.CLAIMS[0], support=["Billecart holds a complete list of final buyers."])]
@@ -149,3 +149,18 @@ def test_the_pdf_embeds_the_house_type_not_a_fallback(lake):
     names = " ".join(r["fonts_embedded"]).lower()
     assert "source-serif-4" in names and "source-sans-3" in names, r["fonts_embedded"]
     assert V.fonts_gate({"fonts": {"body": {"family": "Source Sans 3"}}}, ["DejaVu-Sans"])[0]["problem"].startswith("body family")
+
+
+@pytest.mark.req("BR10")
+def test_the_tool_page_refuses_a_cpu_or_stale_capture(tmp_path, monkeypatch):
+    rec = json.loads((G.HERE / "mockup" / "CAPTURE_RECORD.json").read_text())
+    st = {"metrics": {"as_of_run": rec["ingest_run_id"]}}
+    assert G.mockup(st)["gates"]["mockup"]["ok"] is True
+    stale = G.mockup({"metrics": {"as_of_run": "someotherrun"}})["gates"]["mockup"]
+    assert stale["ok"] is False and "re-capture" in stale["findings"][0]["problem"]
+    bad = dict(rec, renderer="ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device))")
+    d = tmp_path / "mockup"; d.mkdir()
+    (d / "CAPTURE_RECORD.json").write_text(json.dumps(bad))
+    monkeypatch.setattr(G, "HERE", tmp_path)
+    g = G.mockup(st)["gates"]["mockup"]
+    assert g["ok"] is False and any("not a GPU" in f["problem"] for f in g["findings"])

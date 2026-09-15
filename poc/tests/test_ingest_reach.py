@@ -36,6 +36,13 @@ def _project_and_persist(state):
     return state
 
 
+@pytest.fixture(autouse=True)
+def _isolated_logs(tmp_path, monkeypatch):
+    # G.report writes logs/ingest_last.json, which the running cockpit reads for its freshness
+    # line; a test must never write the real one (it did once, on 2026-09-15).
+    monkeypatch.setattr(G, "REPO", tmp_path)
+
+
 @pytest.mark.req("FR7", "QAW-004")
 def test_unreachable_sources_keep_the_last_good_projection(tmp_path, monkeypatch):
     import lancedb

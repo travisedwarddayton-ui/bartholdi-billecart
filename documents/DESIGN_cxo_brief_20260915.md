@@ -352,3 +352,8 @@ special case per source:
   otherwise falls back to system fonts silently), returns the embedded font names, and
   the layout gate checks the theme's families are among them (`verify.fonts_gate`).
 * The image installs the fonts system wide as well (`/usr/share/fonts/truetype/brief`).
+* A fifth page, the tool: `mockup` node between `metrics` and `gate_data_run` reads the
+  pinned capture record (`poc/brief/capture.py`, host, AMD iGPU through ANGLE gl-egl),
+  checks file hashes, a GPU renderer, the pilot's URL and the ingest run against the
+  data date (BR10), and adds `capture_text` and `cards_on_screen` to the figures.
+  Screenshot heights scale with `--scale` so the refine loop acts on images too.
