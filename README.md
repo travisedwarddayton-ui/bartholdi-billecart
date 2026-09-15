@@ -21,6 +21,7 @@ what is open). Then, in order:
 | acceptance tests | `python -m pytest -q poc/tests` | 34 tests, each marked with the requirement ids it proves |
 | traceability gate | `python tools/trace.py` | every FR, DR and QAW in one state; fails on failing or untraced |
 | health | `python -m poc.ops.healthcheck` (hourly timer `billecart-health`) | `/healthz`; mails on state change through the Bridge |
+| 2048-d embeddings of all the material, on the 4090 | `tools/embed_2048.py --dry-run` then `bash tools/embed_2048_window.sh` | `Billecart.embeddings` (one row per chunk: evidence units, requirements, QAW, merchant facts, repo documents, the two later decks, the client mail), `logs/embed_2048_*.json`; design `documents/EMBEDDINGS_20260915.md` |
 
 Python: `~/.venvs/billecart` (uv, 3.12). Design: `documents/DESIGN_poc_20260904.md`.
 Lakehouse tenant: `Billecart` in `/mnt/projects/Deathstar-Lakehouse`, created 2026-09-04 on

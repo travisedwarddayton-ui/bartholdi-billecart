@@ -1,0 +1,77 @@
+10:11:56  stopping vllm-chat.service and beta-asr.service through systemd
+10:11:59  card free: 22446 MiB
+10:11:59  launching serve_embed.sh
+10:12:33  embedder ready on :8002
+10:12:33  embedding
+488 rows, 267118 chars, max chunk 5596 chars
+  artifacts            150
+  conversations        3
+  mail_attachments     20
+  qaw_scenarios        20
+  repo_documents       127
+  requirements         93
+  source_facts         75
+488 to embed, 0 vectors preserved, 0 stale rows in the table would remain (not deleted)
+  embedded 16/488  0.4s
+  embedded 32/488  0.7s
+  embedded 48/488  0.9s
+  embedded 64/488  1.0s
+  embedded 80/488  1.2s
+  embedded 96/488  1.3s
+  embedded 112/488  1.5s
+  embedded 128/488  1.7s
+  embedded 144/488  1.8s
+  embedded 160/488  1.9s
+  embedded 176/488  2.1s
+  embedded 192/488  2.4s
+  embedded 208/488  2.6s
+  embedded 224/488  2.7s
+  embedded 240/488  2.9s
+  embedded 256/488  3.1s
+  embedded 272/488  3.4s
+  embedded 288/488  3.6s
+  embedded 304/488  3.7s
+  embedded 320/488  4.0s
+  embedded 336/488  4.1s
+  embedded 352/488  4.6s
+  embedded 368/488  5.0s
+  embedded 384/488  5.3s
+  embedded 400/488  5.8s
+  embedded 416/488  6.2s
+  embedded 432/488  6.7s
+  embedded 448/488  7.3s
+  embedded 464/488  7.8s
+  embedded 480/488  8.3s
+  embedded 488/488  8.6s
+{
+  "run_id": "20260915T101233Z",
+  "action": "created",
+  "rows": 488,
+  "embedded": 488,
+  "preserved": 0,
+  "table_rows": 488,
+  "device": "NVIDIA GeForce RTX 4090",
+  "model": "Qwen/Qwen3-Embedding-8B",
+  "dim": 2048,
+  "method": "mrl_truncate_first_2048_l2norm_fp16",
+  "seconds": 8.6,
+  "by_table": {
+    "artifacts": 150,
+    "requirements": 93,
+    "qaw_scenarios": 20,
+    "source_facts": 75,
+    "repo_documents": 127,
+    "mail_attachments": 20,
+    "conversations": 3
+  },
+  "chars": 267118,
+  "finished_at": "2026-09-15T10:12:42+00:00"
+}
+10:12:42  embed exit 0
+10:12:42  stopping the embedder
+10:12:44  card free: 22451 MiB; starting vllm-chat.service (pulls beta-asr.service)
+10:14:11  chat ready on :8000
+10:14:11  beta-asr: active  vllm-chat: active
+3593379, python3, 608 MiB
+2139296, /mnt/projects/dev/whisper-env/bin/python, 1282 MiB
+2140174, VLLM::EngineCore, 20096 MiB
